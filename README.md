@@ -7,6 +7,17 @@ AI-powered educational platform for schools: personalized learning, dynamic asse
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 
+## At a glance
+
+- **In use:** bought and deployed by a school in Riyadh, Saudi Arabia, for about 25,000 students in Grades 7 to 10.
+- **Team project:** built with [ahmedwalid00](https://github.com/ahmedwalid00). Omar Shibl was responsible for the AI core: the retrieval pipeline and the LangGraph tutor. Most commits were pushed from one shared machine, so the commit history does not show who wrote which part.
+
+## How the tutor stays grounded in the teacher's lessons
+
+1. **Ingest:** teachers upload lesson PDFs, which are chunked, embedded and stored in PostgreSQL with pgvector.
+2. **Retrieve:** a student's question is answered from a similarity search over that teacher's lessons, so answers come from what was taught rather than the open web.
+3. **Orchestrate:** a LangGraph workflow classifies each request, routes it to tools through an MCP server, keeps session memory, and asks for human approval before generating a personalised study roadmap.
+
 ## Features
 
 | Role | What they get |
