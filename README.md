@@ -14,7 +14,6 @@ the question, and measured retrieval quality in English and Arabic.
 > Demo GIF/screenshots: not recorded yet (owner step, script in
 > [docs/demo.md](docs/demo.md)). No mock images.
 
-- **Deployment:** <!-- TODO(owner): confirm wording, e.g. "piloted at a school in Riyadh" -->
 
 ## What's interesting technically
 
@@ -158,7 +157,7 @@ commit history does not show who wrote which part.
 - [x] Citations, abstention, hybrid retrieval, Arabic support
 - [x] Tests + CI workflow, evaluation harness, demo seed + UI, usage metrics
 - [ ] Owner: activate CI workflow file, record demo GIF/screenshots
-- [ ] Owner: confirm deployment wording, review 50 eval questions,
+- [ ] Owner: review 50 eval questions,
       run paid OpenAI eval, create v1.0.0 release, repo settings
 - [ ] Caching; background lesson upload; MCP server creation rework
 - [ ] Student to teacher rating endpoint; `back_populates` in academic_term
