@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-from typing import List
+from typing import List, Optional
 
 from pydantic import BaseModel
 
@@ -11,6 +11,10 @@ class RetrievedDocument(BaseModel):
     lesson_id: str = ""
     lesson_title: str = ""
     metadata: dict = {}
+    # Set by the cross-encoder scoring pass (lesson_retrieval_server);
+    # pydantic rejects attribute assignment for undeclared fields.
+    rerank_score: Optional[float] = None
+    abstention_rerank_score: Optional[float] = None
 
 
 class VectorDBInterface(ABC):

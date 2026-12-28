@@ -12,14 +12,14 @@
       "overlap": 150,
       "mode": "dense",
       "n_chunks": 40,
-      "latency_ms_per_question": 5.63,
+      "latency_ms_per_question": 3.95,
       "metrics": {
         "en": {
-          "recall@1": 0.8533,
-          "recall@5": 0.9733,
+          "recall@1": 0.84,
+          "recall@5": 0.9667,
           "recall@10": 0.9867,
-          "mrr@10": 0.9085,
-          "ndcg@10": 0.9281
+          "mrr@10": 0.9013,
+          "ndcg@10": 0.9227
         },
         "ar": {
           "recall@1": 0.78,
@@ -29,11 +29,11 @@
           "ndcg@10": 0.8949
         },
         "all": {
-          "recall@1": 0.835,
-          "recall@5": 0.965,
+          "recall@1": 0.825,
+          "recall@5": 0.96,
           "recall@10": 0.99,
-          "mrr@10": 0.8967,
-          "ndcg@10": 0.9198
+          "mrr@10": 0.8913,
+          "ndcg@10": 0.9158
         }
       }
     },
@@ -42,7 +42,7 @@
       "overlap": 150,
       "mode": "bm25",
       "n_chunks": 40,
-      "latency_ms_per_question": 3.85,
+      "latency_ms_per_question": 3.74,
       "metrics": {
         "en": {
           "recall@1": 0.8867,
@@ -72,7 +72,7 @@
       "overlap": 150,
       "mode": "hybrid",
       "n_chunks": 40,
-      "latency_ms_per_question": 4.14,
+      "latency_ms_per_question": 4.5,
       "metrics": {
         "en": {
           "recall@1": 0.92,
@@ -102,14 +102,14 @@
       "overlap": 150,
       "mode": "hybrid_rerank",
       "n_chunks": 40,
-      "latency_ms_per_question": 4312.83,
+      "latency_ms_per_question": 5786.26,
       "metrics": {
         "en": {
-          "recall@1": 0.8467,
-          "recall@5": 0.9467,
+          "recall@1": 0.8533,
+          "recall@5": 0.9533,
           "recall@10": 0.98,
-          "mrr@10": 0.8871,
-          "ndcg@10": 0.9093
+          "mrr@10": 0.8909,
+          "ndcg@10": 0.9123
         },
         "ar": {
           "recall@1": 0.9,
@@ -119,11 +119,11 @@
           "ndcg@10": 0.9545
         },
         "all": {
-          "recall@1": 0.86,
-          "recall@5": 0.955,
+          "recall@1": 0.865,
+          "recall@5": 0.96,
           "recall@10": 0.985,
-          "mrr@10": 0.9002,
-          "ndcg@10": 0.9206
+          "mrr@10": 0.9031,
+          "ndcg@10": 0.9228
         }
       }
     },
@@ -132,14 +132,14 @@
       "overlap": 80,
       "mode": "dense",
       "n_chunks": 40,
-      "latency_ms_per_question": 4.09,
+      "latency_ms_per_question": 6.45,
       "metrics": {
         "en": {
-          "recall@1": 0.8533,
-          "recall@5": 0.9733,
+          "recall@1": 0.84,
+          "recall@5": 0.9667,
           "recall@10": 0.9867,
-          "mrr@10": 0.9085,
-          "ndcg@10": 0.9281
+          "mrr@10": 0.9013,
+          "ndcg@10": 0.9227
         },
         "ar": {
           "recall@1": 0.78,
@@ -149,11 +149,11 @@
           "ndcg@10": 0.8949
         },
         "all": {
-          "recall@1": 0.835,
-          "recall@5": 0.965,
+          "recall@1": 0.825,
+          "recall@5": 0.96,
           "recall@10": 0.99,
-          "mrr@10": 0.8967,
-          "ndcg@10": 0.9198
+          "mrr@10": 0.8913,
+          "ndcg@10": 0.9158
         }
       }
     },
@@ -162,7 +162,7 @@
       "overlap": 80,
       "mode": "bm25",
       "n_chunks": 40,
-      "latency_ms_per_question": 4.25,
+      "latency_ms_per_question": 9.44,
       "metrics": {
         "en": {
           "recall@1": 0.8867,
@@ -192,7 +192,7 @@
       "overlap": 80,
       "mode": "hybrid",
       "n_chunks": 40,
-      "latency_ms_per_question": 4.03,
+      "latency_ms_per_question": 4.75,
       "metrics": {
         "en": {
           "recall@1": 0.92,
@@ -222,14 +222,14 @@
       "overlap": 80,
       "mode": "hybrid_rerank",
       "n_chunks": 40,
-      "latency_ms_per_question": 4235.18,
+      "latency_ms_per_question": 4648.23,
       "metrics": {
         "en": {
-          "recall@1": 0.8467,
-          "recall@5": 0.9467,
+          "recall@1": 0.8533,
+          "recall@5": 0.9533,
           "recall@10": 0.98,
-          "mrr@10": 0.8871,
-          "ndcg@10": 0.9093
+          "mrr@10": 0.8909,
+          "ndcg@10": 0.9123
         },
         "ar": {
           "recall@1": 0.9,
@@ -239,11 +239,11 @@
           "ndcg@10": 0.9545
         },
         "all": {
-          "recall@1": 0.86,
-          "recall@5": 0.955,
+          "recall@1": 0.865,
+          "recall@5": 0.96,
           "recall@10": 0.985,
-          "mrr@10": 0.9002,
-          "ndcg@10": 0.9206
+          "mrr@10": 0.9031,
+          "ndcg@10": 0.9228
         }
       }
     }

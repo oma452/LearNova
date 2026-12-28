@@ -402,9 +402,15 @@ class PGVectorProvider(VectorDBInterface):
                 else:
                     # Original behavior without filtering
                     search_sql = sql_text(
-                        f"SELECT {PgVectorTableSchemeEnums.TEXT.value} as text, 1 - ({PgVectorTableSchemeEnums.VECTOR.value} <=> :vector) as score"
-                        f" FROM {collection_name}"
-                        " ORDER BY score DESC "
+                        f"SELECT v.{PgVectorTableSchemeEnums.TEXT.value} as text, "
+                        f"1 - (v.{PgVectorTableSchemeEnums.VECTOR.value} <=> :vector) as score, "
+                        f"v.{PgVectorTableSchemeEnums.CHUNK_ID.value} as chunk_id, "
+                        f"v.{PgVectorTableSchemeEnums.METADATA.value} as metadata, "
+                        f"lc.lesson_id as lesson_id, l.title as lesson_title "
+                        f"FROM {collection_name} v "
+                        f"JOIN lesson_chunks lc ON v.{PgVectorTableSchemeEnums.CHUNK_ID.value} = lc.chunk_id "
+                        f"JOIN lessons l ON lc.lesson_id = l.lesson_id "
+                        "ORDER BY score DESC "
                         "LIMIT :limit"
                     )
                     result = await session.execute(
@@ -414,7 +420,15 @@ class PGVectorProvider(VectorDBInterface):
                 records = result.fetchall()
 
                 return [
-                    RetrievedDocument(text=record.text, score=record.score) for record in records
+                    RetrievedDocument(
+                        text=record.text,
+                        score=float(record.score),
+                        chunk_id=str(record.chunk_id or ""),
+                        lesson_id=str(record.lesson_id or ""),
+                        lesson_title=record.lesson_title or "",
+                        metadata=record.metadata or {},
+                    )
+                    for record in records
                 ]
 
     async def search_by_text(self, query: str, limit: int, lesson_id=None):

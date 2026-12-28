@@ -45,13 +45,13 @@
 {"id": "en-09-q5", "language": "en", "question": "Why can removing one species matter?", "gold_chunk_ids": ["en-09", "ar-09"], "reference_answer": "It can affect the whole food web.", "answerable": true}
 {"id": "en-10-q1", "language": "en", "question": "What do waves transfer?", "gold_chunk_ids": ["en-10", "ar-10"], "reference_answer": "Energy, without transferring matter.", "answerable": true}
 {"id": "en-10-q2", "language": "en", "question": "What unit measures frequency?", "gold_chunk_ids": ["en-10", "ar-10"], "reference_answer": "Hertz.", "answerable": true}
-{"id": "en-10-q3", "language": "en", "question": "Which wave can travel through a vacuum, sound or light?", "gold_chunk_ids": ["en-10", "ar-10"], "reference_answer": "Light.", "answerable": true}
+{"id": "en-10-q3", "language": "en", "question": "What can light travel through that sound cannot?", "gold_chunk_ids": ["en-10", "ar-10"], "reference_answer": "A vacuum.", "answerable": true}
 {"id": "en-10-q4", "language": "en", "question": "What is wavelength?", "gold_chunk_ids": ["en-10", "ar-10"], "reference_answer": "Distance between two crests.", "answerable": true}
 {"id": "en-10-q5", "language": "en", "question": "What does amplitude affect in sound?", "gold_chunk_ids": ["en-10", "ar-10"], "reference_answer": "Loudness.", "answerable": true}
 {"id": "en-11-q1", "language": "en", "question": "What happens when like magnetic poles meet?", "gold_chunk_ids": ["en-11"], "reference_answer": "They repel.", "answerable": true}
 {"id": "en-11-q2", "language": "en", "question": "Where is a magnetic field strongest?", "gold_chunk_ids": ["en-11"], "reference_answer": "At the poles.", "answerable": true}
 {"id": "en-11-q3", "language": "en", "question": "How is an electromagnet made?", "gold_chunk_ids": ["en-11"], "reference_answer": "A current flowing in a coil.", "answerable": true}
-{"id": "en-11-q4", "language": "en", "question": "Name a magnetic material.", "gold_chunk_ids": ["en-11"], "reference_answer": "Iron (or nickel or cobalt).", "answerable": true}
+{"id": "en-11-q4", "language": "en", "question": "Which magnetic material is named alongside nickel and cobalt?", "gold_chunk_ids": ["en-11"], "reference_answer": "Iron.", "answerable": true}
 {"id": "en-11-q5", "language": "en", "question": "What advantage do electromagnets have?", "gold_chunk_ids": ["en-11"], "reference_answer": "They can be switched off.", "answerable": true}
 {"id": "en-12-q1", "language": "en", "question": "How are elements arranged in the periodic table?", "gold_chunk_ids": ["en-12"], "reference_answer": "By atomic number, into groups and periods.", "answerable": true}
 {"id": "en-12-q2", "language": "en", "question": "Why do group elements have similar properties?", "gold_chunk_ids": ["en-12"], "reference_answer": "Same number of outer electrons.", "answerable": true}
@@ -81,7 +81,7 @@
 {"id": "en-17-q1", "language": "en", "question": "Why is mass conserved in reactions?", "gold_chunk_ids": ["en-17"], "reference_answer": "Atoms are rearranged, not created or destroyed.", "answerable": true}
 {"id": "en-17-q2", "language": "en", "question": "What does an exothermic reaction do?", "gold_chunk_ids": ["en-17"], "reference_answer": "Releases heat.", "answerable": true}
 {"id": "en-17-q3", "language": "en", "question": "What does a catalyst do?", "gold_chunk_ids": ["en-17"], "reference_answer": "Speeds up a reaction without being used up.", "answerable": true}
-{"id": "en-17-q4", "language": "en", "question": "Name a sign of a chemical reaction.", "gold_chunk_ids": ["en-17"], "reference_answer": "Colour change, gas bubbles or temperature change.", "answerable": true}
+{"id": "en-17-q4", "language": "en", "question": "What sign of a chemical reaction involves bubbles forming?", "gold_chunk_ids": ["en-17"], "reference_answer": "Gas bubbles.", "answerable": true}
 {"id": "en-17-q5", "language": "en", "question": "What does an endothermic reaction do?", "gold_chunk_ids": ["en-17"], "reference_answer": "Takes in heat.", "answerable": true}
 {"id": "en-18-q1", "language": "en", "question": "How do particles move in a gas?", "gold_chunk_ids": ["en-18"], "reference_answer": "Freely.", "answerable": true}
 {"id": "en-18-q2", "language": "en", "question": "What is diffusion?", "gold_chunk_ids": ["en-18"], "reference_answer": "Particles spreading from high to low concentration.", "answerable": true}
@@ -94,8 +94,8 @@
 {"id": "en-19-q4", "language": "en", "question": "Where are chromosomes found?", "gold_chunk_ids": ["en-19"], "reference_answer": "In the nucleus.", "answerable": true}
 {"id": "en-19-q5", "language": "en", "question": "When does a dominant allele show?", "gold_chunk_ids": ["en-19"], "reference_answer": "Even with only one copy.", "answerable": true}
 {"id": "en-20-q1", "language": "en", "question": "Name two non-renewable fossil fuels.", "gold_chunk_ids": ["en-20"], "reference_answer": "Coal and gas.", "answerable": true}
-{"id": "en-20-q2", "language": "en", "question": "Name a renewable energy resource.", "gold_chunk_ids": ["en-20"], "reference_answer": "Solar, wind or hydroelectric.", "answerable": true}
-{"id": "en-20-q3", "language": "en", "question": "What problem does nuclear waste cause?", "gold_chunk_ids": ["en-20"], "reference_answer": "It is radioactive.", "answerable": true}
+{"id": "en-20-q2", "language": "en", "question": "Which renewable resource uses moving water?", "gold_chunk_ids": ["en-20"], "reference_answer": "Hydroelectric power.", "answerable": true}
+{"id": "en-20-q3", "language": "en", "question": "What does nuclear power create that is radioactive?", "gold_chunk_ids": ["en-20"], "reference_answer": "Radioactive waste.", "answerable": true}
 {"id": "en-20-q4", "language": "en", "question": "How does insulation save energy?", "gold_chunk_ids": ["en-20"], "reference_answer": "It reduces heat wasted from homes.", "answerable": true}
 {"id": "en-20-q5", "language": "en", "question": "What gas is released when fossil fuels burn?", "gold_chunk_ids": ["en-20"], "reference_answer": "Carbon dioxide.", "answerable": true}
 {"id": "en-21-q1", "language": "en", "question": "How is speed calculated?", "gold_chunk_ids": ["en-21"], "reference_answer": "Distance divided by time.", "answerable": true}
@@ -136,12 +136,12 @@
 {"id": "en-28-q1", "language": "en", "question": "How do igneous rocks form?", "gold_chunk_ids": ["en-28"], "reference_answer": "Magma cools and solidifies.", "answerable": true}
 {"id": "en-28-q2", "language": "en", "question": "Which rocks may contain fossils?", "gold_chunk_ids": ["en-28"], "reference_answer": "Sedimentary rocks.", "answerable": true}
 {"id": "en-28-q3", "language": "en", "question": "What forms metamorphic rocks?", "gold_chunk_ids": ["en-28"], "reference_answer": "Heat and pressure changing existing rocks.", "answerable": true}
-{"id": "en-28-q4", "language": "en", "question": "Name a type of weathering.", "gold_chunk_ids": ["en-28"], "reference_answer": "Freeze-thaw, roots or acid rain.", "answerable": true}
+{"id": "en-28-q4", "language": "en", "question": "Which type of weathering involves plant roots?", "gold_chunk_ids": ["en-28"], "reference_answer": "Weathering by roots.", "answerable": true}
 {"id": "en-28-q5", "language": "en", "question": "How do sedimentary rocks form?", "gold_chunk_ids": ["en-28"], "reference_answer": "Compressed layers of sediment.", "answerable": true}
 {"id": "en-29-q1", "language": "en", "question": "What are enzymes made of?", "gold_chunk_ids": ["en-29"], "reference_answer": "Protein.", "answerable": true}
 {"id": "en-29-q2", "language": "en", "question": "What does the lock and key model explain?", "gold_chunk_ids": ["en-29"], "reference_answer": "Each enzyme fits one substrate shape.", "answerable": true}
 {"id": "en-29-q3", "language": "en", "question": "What does high temperature do to enzymes?", "gold_chunk_ids": ["en-29"], "reference_answer": "Denatures them, changing the active site.", "answerable": true}
-{"id": "en-29-q4", "language": "en", "question": "What is the active site?", "gold_chunk_ids": ["en-29"], "reference_answer": "The part of the enzyme the substrate fits into.", "answerable": true}
+{"id": "en-29-q4", "language": "en", "question": "Why does each enzyme fit only one substrate?", "gold_chunk_ids": ["en-29"], "reference_answer": "Its active site has a specific shape.", "answerable": true}
 {"id": "en-29-q5", "language": "en", "question": "How does pH affect enzymes?", "gold_chunk_ids": ["en-29"], "reference_answer": "Each enzyme has an optimum pH.", "answerable": true}
 {"id": "en-30-q1", "language": "en", "question": "What spins the turbine in a power station?", "gold_chunk_ids": ["en-30"], "reference_answer": "Steam from heated water.", "answerable": true}
 {"id": "en-30-q2", "language": "en", "question": "How does a generator produce voltage?", "gold_chunk_ids": ["en-30"], "reference_answer": "A magnet rotating in coils induces voltage.", "answerable": true}

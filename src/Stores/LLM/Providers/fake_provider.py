@@ -68,7 +68,12 @@ class FakeLLMProvider(LLMInterface):
         lowered = text.lower()
         if "classif" in lowered and "json" in lowered:
             return json.dumps(self._classify(text))
-        context = re.findall(r"\[(\d+)\]\s*(.+)", text)
+        # Only the numbered lesson-content lines are sources; the prompt
+        # instructions also contain [1]/[2] examples and must not be quoted.
+        section = text
+        if "RELEVANT LESSON CONTENT:" in text:
+            section = text.split("RELEVANT LESSON CONTENT:", 1)[1].split("\nINSTRUCTIONS:", 1)[0]
+        context = re.findall(r"^\[(\d+)\]\s*(.+)", section, re.MULTILINE)
         if context:
             # Extractive answer: first sentence of the top context lines, cited.
             parts = []
@@ -80,7 +85,11 @@ class FakeLLMProvider(LLMInterface):
 
     @staticmethod
     def _classify(text: str) -> dict:
-        lowered = text.lower()
+        # The classification prompt itself lists "roadmap"/"weather" etc. as
+        # categories and examples; scanning the whole prompt would classify
+        # every request as roadmap. Only scan the user request segment.
+        match = re.search(r'USER REQUEST:\s*"(.*?)"', text, re.DOTALL)
+        lowered = (match.group(1) if match else text).lower()
         if any(w in lowered for w in _ROADMAP_WORDS):
             kind = "roadmap"
         elif any(w in lowered for w in _IRRELEVANT_WORDS):

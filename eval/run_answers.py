@@ -199,6 +199,19 @@ def run(
                     else None
                 ),
                 "answer": answer[:200],
+                # Cited chunks with provenance, so citation precision can
+                # be audited from the results file alone.
+                "citations": [
+                    {
+                        "marker": n,
+                        "chunk_id": ranked[n - 1].chunk.chunk_id,
+                        "lesson_title": ranked[n - 1].chunk.lesson_title,
+                        "page": ranked[n - 1].chunk.page,
+                        "gold": gold_of[ranked[n - 1].chunk.chunk_id] in question["gold_chunk_ids"],
+                    }
+                    for n in cited
+                    if 1 <= n <= len(ranked)
+                ],
             }
         )
 

@@ -273,6 +273,10 @@ class LessonRetrievalServer:
                 logger.error(f"Error searching lesson chunks: {e}")
                 return []
 
+        # Direct in-process access (search_lesson_content); the nested
+        # function above is otherwise only reachable as an MCP tool.
+        self._search_lesson_chunks_impl = search_lesson_chunks
+
     def _score_pool(self, query, results, reorder=False):
         """Cross-encoder-score the candidate pool; degrades cleanly when
         the optional sentence-transformers dependency is not installed.
@@ -302,7 +306,9 @@ class LessonRetrievalServer:
             logger.info(f"Direct search for lesson content: {query}")
 
             # Use the same logic as the MCP tool but return directly
-            results = await self.search_lesson_chunks(query, lesson_ids, limit)
+            results = await self._search_lesson_chunks_impl(
+                query, limit=limit, lesson_ids=lesson_ids
+            )
 
             logger.info(f"Direct search found {len(results)} chunks")
             return results

@@ -35,7 +35,14 @@ async def create_checkpointer(settings):
         f"@{settings.POSTGRES_HOST}:{settings.POSTGRES_PORT}"
         f"/{settings.POSTGRES_MAIN_DATABASE}"
     )
-    pool = AsyncConnectionPool(conninfo=conn_string, max_size=5, open=False)
+    from psycopg.rows import dict_row
+
+    pool = AsyncConnectionPool(
+        conninfo=conn_string,
+        max_size=5,
+        open=False,
+        kwargs={"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row},
+    )
     await pool.open()
     saver = AsyncPostgresSaver(pool)
     await saver.setup()

@@ -19,10 +19,21 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "eval"))
 
+import importlib  # noqa: E402
+import pkgutil  # noqa: E402
+
 from corpus_data import ARABIC, ENGLISH  # noqa: E402
 from sqlalchemy import select  # noqa: E402
 from sqlalchemy.ext.asyncio import AsyncSession, create_async_engine  # noqa: E402
 from sqlalchemy.orm import sessionmaker  # noqa: E402
+
+import src.Models.DBSchemes.Schemes as _schemes  # noqa: E402
+
+# Register every mapper: relationships reference classes (e.g.
+# PracticeQuestionResponse) that this script does not import directly,
+# and SQLAlchemy fails to initialise mappers without them.
+for _mod in pkgutil.iter_modules(_schemes.__path__):
+    importlib.import_module(f"src.Models.DBSchemes.Schemes.{_mod.name}")
 
 from src.Api.utils import PasswordHandler  # noqa: E402
 from src.Helpers.config import get_settings  # noqa: E402
@@ -166,6 +177,9 @@ async def main() -> int:
             )
             session.add(chunk)
             await session.flush()
+            # vectordb.insert_one uses its own session/connection, so the
+            # chunk row must be committed first or its FK check fails.
+            await session.commit()
             vector = embedder.embed_text(passage)[0]
             await vectordb.insert_one(
                 "lesson_vectors",

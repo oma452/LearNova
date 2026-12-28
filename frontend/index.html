@@ -17,13 +17,13 @@
 </head>
 <body>
 <h1>LearNova Demo</h1>
-<p>Seeded demo accounts (password <code>demo1234</code>): student1@demo.learnova,
-teacher1@demo.learnova, admin@demo.learnova. Works with
+<p>Seeded demo accounts (password <code>demo1234</code>): student unique ID 22001
+(student1@demo.learnova), teacher 11001, admin ADMIN001. Works with
 <code>GENERATION_BACKEND=fake</code> (no API key) or a real key.</p>
 
 <section class="card" id="login-card">
   <h2>Login</h2>
-  <input id="email" value="student1@demo.learnova" size="32"><br>
+  <input id="email" value="22001" size="32"><br>
   <input id="password" type="password" value="demo1234" size="32"><br>
   <button onclick="login()">Login</button>
   <span id="login-status"></span>
@@ -40,7 +40,8 @@ teacher1@demo.learnova, admin@demo.learnova. Works with
 
 <section class="card">
   <h2>Teacher: upload lesson PDF</h2>
-  <input type="file" id="lesson-file" accept=".pdf,.txt">
+  <input id="lesson-title" value="Water Cycle Notes (Demo)" size="32"><br>
+  <input type="file" id="lesson-file" accept=".pdf">
   <button onclick="upload()">Upload</button>
   <span id="upload-status"></span>
 </section>
@@ -63,7 +64,7 @@ async function api(path, options = {}) {
 async function login() {
   try {
     const data = await api("/api/v1/auth/login", {method: "POST",
-      body: JSON.stringify({email: $("email").value, password: $("password").value})});
+      body: JSON.stringify({unique_id: $("email").value, password: $("password").value})});
     token = data.access_token || data.token || "";
     $("login-status").textContent = token ? "Logged in." : "Login response had no token.";
   } catch (e) { $("login-status").textContent = "Login failed: " + e.message; }
@@ -107,9 +108,15 @@ async function upload() {
   const file = $("lesson-file").files[0];
   if (!file) return;
   const form = new FormData(); form.append("file", file);
-  const res = await fetch("/api/v1/teacher/lessons/upload", {method: "POST",
+  // Upload requires title/subject_id/term_id; subject and term come from
+  // the logged-in teacher's profile.
+  const profile = await api("/api/v1/teachers/me/profile");
+  const params = new URLSearchParams({title: $("lesson-title").value,
+    subject_id: profile.subject_id, term_id: profile.term_id});
+  const res = await fetch("/api/v1/teacher/lessons/upload?" + params, {method: "POST",
     headers: {Authorization: "Bearer " + token}, body: form});
-  $("upload-status").textContent = "Upload -> " + res.status;
+  const body = await res.text();
+  $("upload-status").textContent = "Upload -> " + res.status + " " + body.slice(0, 200);
 }
 async function analytics() {
   try {

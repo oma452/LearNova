@@ -11,8 +11,14 @@ the question, and measured retrieval quality in English and Arabic.
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 
-> Demo GIF/screenshots: not recorded yet (owner step, script in
-> [docs/demo.md](docs/demo.md)). No mock images.
+![LearNova demo: login, cited answer, abstention, teacher upload, analytics](docs/assets/demo.gif)
+
+Real capture of the seeded demo (fake generation, local MiniLM
+embeddings + cross-encoder abstention), recorded 2026-12-28 against
+Postgres/pgvector; no mock images. Screenshots:
+[student chat](docs/assets/student-chat.png),
+[teacher upload](docs/assets/teacher-upload.png),
+[analytics](docs/assets/analytics.png). Script: [docs/demo.md](docs/demo.md).
 
 
 ## What's interesting technically
@@ -44,18 +50,18 @@ Measured 2026-12-28 with backend `local` (embedding `sentence-transformers/parap
 
 | Chunking | Mode | Recall@1 | Recall@5 | Recall@10 | MRR@10 | nDCG@10 | R@5 EN | R@5 AR |
 |---|---|---|---|---|---|---|---|---|
-| 700/150 | dense | 0.835 | 0.965 | 0.990 | 0.897 | 0.920 | 0.973 | 0.940 |
+| 700/150 | dense | 0.825 | 0.960 | 0.990 | 0.891 | 0.916 | 0.967 | 0.940 |
 | 700/150 | bm25 | 0.895 | 0.975 | 0.980 | 0.931 | 0.944 | 0.967 | 1.000 |
 | 700/150 | hybrid | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
-| 700/150 | hybrid_rerank | 0.860 | 0.955 | 0.985 | 0.900 | 0.921 | 0.947 | 0.980 |
-| 400/80 | dense | 0.835 | 0.965 | 0.990 | 0.897 | 0.920 | 0.973 | 0.940 |
+| 700/150 | hybrid_rerank | 0.865 | 0.960 | 0.985 | 0.903 | 0.923 | 0.953 | 0.980 |
+| 400/80 | dense | 0.825 | 0.960 | 0.990 | 0.891 | 0.916 | 0.967 | 0.940 |
 | 400/80 | bm25 | 0.895 | 0.975 | 0.980 | 0.931 | 0.944 | 0.967 | 1.000 |
 | 400/80 | hybrid | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
-| 400/80 | hybrid_rerank | 0.860 | 0.955 | 0.985 | 0.900 | 0.921 | 0.947 | 0.980 |
+| 400/80 | hybrid_rerank | 0.865 | 0.960 | 0.985 | 0.903 | 0.923 | 0.953 | 0.980 |
 
-Answers (hybrid, rerank signal, threshold 0.32): correctness 0.358, citation precision 0.657, abstention on unanswerable 0.833, false abstention 0.120, latency p50 0.03 ms / p95 0.05 ms, cost per 1,000 questions $0.0.
+Answers (hybrid, rerank signal, threshold 0.32): correctness 0.386, citation precision 0.382, abstention on unanswerable 0.833, false abstention 0.105, latency p50 0.04 ms / p95 0.06 ms, cost per 1,000 questions $0.0.
 
-Honest notes: Hybrid (Recall@5 0.990) matches or beats BM25 (0.975) and dense (0.965) at 700/150 on this set, and both chunking settings score identically because passages are shorter than one chunk. Questions share vocabulary with gold passages, so scores are an upper bound, and all 230 questions were audited against the corpus on 2026-12-28 (13 fixed, 14 flagged for owner spot-check, which is still pending; that audit is not an independent human review). Mirrored EN/AR passages both count as gold, and the 30 unanswerable questions are on-topic near-misses; abstention uses the signal/threshold calibrated on this frozen set (see eval/README.md). Method and reproduction: [eval/README.md](eval/README.md).
+Honest notes: Hybrid (Recall@5 0.990) matches or beats BM25 (0.975) and dense (0.960) at 700/150 on this set, and both chunking settings score identically because passages are shorter than one chunk. Questions share vocabulary with gold passages, so scores are an upper bound, and all 230 questions were audited against the corpus on 2026-12-28 (13 fixed; the 14 flagged were adjudicated the same day, 7 fixed and 7 kept as trivially entailed; that audit is not an independent human review, and owner spot-check is still pending). Mirrored EN/AR passages both count as gold, and the 30 unanswerable questions are on-topic near-misses; abstention uses the signal/threshold calibrated on this frozen set (see eval/README.md). Method and reproduction: [eval/README.md](eval/README.md).
 <!-- EVAL-TABLE-END -->
 
 ## Architecture
@@ -111,8 +117,8 @@ cp .env.example .env.docker   # POSTGRES_HOST=db, REDIS_HOST=redis,
 docker compose -f Docker/docker-compose.yml --profile demo up --build
 ```
 
-Open http://localhost:8001/demo, log in as `student1@demo.learnova` /
-`demo1234` (also teacher1@, admin@). Ask a lesson question for cited
+Open http://localhost:8001/demo, log in with unique ID `22001` /
+`demo1234` (teacher `11001`, admin `ADMIN001`). Ask a lesson question for cited
 sources, an off-syllabus question for abstention, or request a roadmap
 and approve it. See [docs/demo.md](docs/demo.md).
 
@@ -160,8 +166,8 @@ commit history does not show who wrote which part.
 - [x] CORS/middleware; JWT expiry from settings; file-type validation
 - [x] Citations, abstention, hybrid retrieval, Arabic support
 - [x] Tests + CI workflow, evaluation harness, demo seed + UI, usage metrics
-- [ ] Owner: activate CI workflow file, record demo GIF/screenshots
-- [ ] Owner: spot-check 14 flagged eval questions (2026-12-28 audit),
+- [x] CI workflow active; demo GIF/screenshots recorded 2026-12-28
+- [ ] Owner: spot-check eval audit adjudications (2026-12-28),
       create v1.0.0 release, repo settings (paid OpenAI eval optional;
       free local-embeddings eval done 2026-12-28)
 - [ ] Caching; background lesson upload; MCP server creation rework

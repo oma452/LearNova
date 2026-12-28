@@ -58,3 +58,37 @@ async def test_pdf_extraction_and_garbage_pdf():
         await PDFProcessor.extract_text_from_pdf(b"not a pdf at all")
     text = await PDFProcessor.extract_text_from_txt("التمثيل الضوئي".encode())
     assert "التمثيل" in text
+
+
+def test_extractive_generation_ignores_prompt_instruction_markers():
+    """[1]/[2] examples in prompt instructions must not be quoted as sources."""
+    from src.Stores.LLM.Providers.fake_provider import FakeLLMProvider
+
+    prompt = (
+        "Answer only from the numbered lesson content. Cite claims like [1].\n"
+        "Question: Where does photosynthesis happen?\n"
+        "RELEVANT LESSON CONTENT:\n"
+        "[1] Photosynthesis happens inside chloroplasts. Oxygen is released.\n"
+        "[2] The water cycle includes evaporation.\n"
+        "\nINSTRUCTIONS:\nCite every claim like [1] or [2]."
+    )
+    answer = FakeLLMProvider().generate_text(prompt)
+    assert "chloroplasts" in answer
+    assert "Cite claims" not in answer
+    assert "INSTRUCTIONS" not in answer
+
+
+def test_classifier_scans_only_user_request():
+    """Category words in the classification prompt must not force 'roadmap'."""
+    import json
+
+    from src.Stores.LLM.Providers.fake_provider import FakeLLMProvider
+
+    prompt = (
+        "Classify the request. Categories: roadmap, weather, lesson_question. "
+        "Example: a roadmap request asks for a study plan.\n"
+        'USER REQUEST: "Where does photosynthesis happen?"\n'
+        "Reply with JSON."
+    )
+    result = json.loads(FakeLLMProvider().generate_text(prompt))
+    assert result["request_type"] != "roadmap"
