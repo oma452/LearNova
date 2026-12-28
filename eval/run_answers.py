@@ -15,9 +15,24 @@ import time
 from datetime import date
 from pathlib import Path
 
-from common import chunk_corpus, enforce_caps, estimate_cost, load_jsonl, make_backend, percentile
+from common import (
+    chunk_corpus,
+    enforce_caps,
+    estimate_cost,
+    load_jsonl,
+    make_backend,
+    make_reranker,
+    percentile,
+)
 
-from src.Chatbot.retrieval import ABSTENTION_AR, ABSTENTION_EN, Chunk, detect_language, search
+from src.Chatbot.retrieval import (
+    ABSTENTION_AR,
+    ABSTENTION_EN,
+    Chunk,
+    abstention_signal,
+    detect_language,
+    search,
+)
 
 JUDGE_PROMPT = """You are grading a student's answer against a reference.
 Reply with only YES or NO: does the answer contain the reference fact?
@@ -35,12 +50,13 @@ def overlap_correct(answer: str, reference: str) -> bool:
 
 
 def calibrate_threshold(scored: list[tuple[float, bool]]) -> dict:
-    """Pick the dense-score threshold maximising Youden J (recall - false-abstention rate).
+    """Pick the score threshold maximising Youden J (recall - false-abstention rate).
 
-    scored: (best_dense_score, answerable). Abstain when score < threshold.
+    scored: (best_signal_score, answerable). Abstain when score < threshold.
+    Same 0.01 grid for every signal so the comparison is fair.
     """
-    best = {"threshold": 0.0, "f1": 0.0}
-    for candidate in [i / 100 for i in range(0, 81, 2)]:
+    best = {"threshold": 0.0, "f1": -1.0}
+    for candidate in [i / 100 for i in range(0, 101)]:
         tp = sum(1 for s, a in scored if s < candidate and not a)
         fp = sum(1 for s, a in scored if s < candidate and a)
         fn = sum(1 for s, a in scored if s >= candidate and not a)
@@ -74,6 +90,8 @@ def run(
         questions = questions[:limit_questions]
     cost = enforce_caps(backend, len(questions), len(corpus), max_questions, max_cost_usd, yes)
     embed, generate, labels = make_backend(backend)
+    reranker = make_reranker(backend)
+    labels = {**labels, "reranker": reranker.model_id if reranker else None}
     rows = chunk_corpus(corpus, 700, 150)
     embeddings = embed([r["text"] for r in rows])
     chunks = [
@@ -83,16 +101,41 @@ def run(
     gold_of = {r["chunk_id"]: r["gold_id"] for r in rows}
     q_embeddings = embed([q["question"] for q in questions])
 
-    # First pass: calibrate abstention threshold on best dense scores.
-    retrieved, scored = [], []
+    # First pass: hybrid candidate pool (top 20). The cross-encoder
+    # scores the pool for the abstention signal but does not reorder the
+    # answer context: measured hybrid_rerank ranking is worse than
+    # hybrid on this set (see run_retrieval), while its top score is the
+    # stronger abstention signal. Signals compared on the same pool:
+    # dense, rerank, combined.
+    retrieved, pools = [], []
+    signal_scores = {"dense": [], "rerank": [], "combined": []}
+    rerank_latencies = []
     for question, q_emb in zip(questions, q_embeddings, strict=True):
-        ranked = search(question["question"], chunks, q_emb, mode=mode, limit=5)
-        retrieved.append(ranked)
-        scored.append((max((r.dense_score for r in ranked), default=0.0), question["answerable"]))
-    calibration = calibrate_threshold(scored)
+        pool = search(question["question"], chunks, q_emb, mode=mode, limit=20)
+        if reranker is not None:
+            start = time.perf_counter()
+            reranker(question["question"], pool)
+            rerank_latencies.append((time.perf_counter() - start) * 1000)
+        pools.append(pool)
+        retrieved.append(pool[:5])
+        for signal in signal_scores:
+            signal_scores[signal].append((abstention_signal(pool, signal), question["answerable"]))
+    signal_comparison = {
+        signal: calibrate_threshold(scored) for signal, scored in signal_scores.items()
+    }
+    if reranker is None:
+        chosen_signal = "dense"
+    else:
+        chosen_signal = max(signal_comparison, key=lambda sig: signal_comparison[sig]["f1"])
+    calibration = signal_comparison[chosen_signal]
     if threshold is None:
         threshold = calibration["threshold"]
-    print(f"Calibrated abstention threshold: {threshold} (F1={calibration['f1']})")
+    for signal, cal in signal_comparison.items():
+        print(
+            f"Signal {signal}: threshold {cal['threshold']} YoudenJ {cal['f1']} "
+            f"abstention {cal['recall']} false-abstention {cal['false_abstention_rate']}"
+        )
+    print(f"Chosen abstention signal: {chosen_signal} threshold {threshold}")
 
     stats = {
         "answerable": 0,
@@ -104,9 +147,9 @@ def run(
         "false_abstentions": 0,
     }
     latencies, records = [], []
-    for question, ranked in zip(questions, retrieved, strict=True):
+    for question, ranked, pool in zip(questions, retrieved, pools, strict=True):
         start = time.perf_counter()
-        best = max((r.dense_score for r in ranked), default=0.0)
+        best = abstention_signal(pool, chosen_signal)
         abstain = not ranked or best < threshold
         if abstain:
             answer = (
@@ -148,7 +191,13 @@ def run(
             {
                 "id": question["id"],
                 "abstained": abstain,
-                "best_dense_score": round(best, 4),
+                "best_signal_score": round(best, 4),
+                "best_dense_score": round(abstention_signal(pool, "dense"), 4),
+                "best_rerank_score": (
+                    round(max(r.rerank_score for r in pool if r.rerank_score is not None), 4)
+                    if any(r.rerank_score is not None for r in pool)
+                    else None
+                ),
                 "answer": answer[:200],
             }
         )
@@ -159,8 +208,16 @@ def run(
         "models": labels,
         "date": str(date.today()),
         "mode": mode,
+        "abstention_signal": chosen_signal,
         "threshold": threshold,
         "calibration": calibration,
+        "signal_comparison": signal_comparison,
+        "rerank_latency_p50_ms": round(percentile(rerank_latencies, 50), 2)
+        if rerank_latencies
+        else None,
+        "rerank_latency_p95_ms": round(percentile(rerank_latencies, 95), 2)
+        if rerank_latencies
+        else None,
         "answer_correctness": round(stats["correct"] / answered, 4) if answered else 0.0,
         "citation_precision": round(stats["citations_supported"] / stats["citations"], 4)
         if stats["citations"]

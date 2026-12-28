@@ -44,8 +44,9 @@ def honest_notes(retrieval: dict) -> str:
         "(13 fixed, 14 flagged for owner spot-check, which is still "
         "pending; that audit is not an independent human review). "
         "Mirrored EN/AR passages both count as gold, and the 30 "
-        "unanswerable questions are on-topic near-misses, which made "
-        "abstention much harder (see eval/README.md). "
+        "unanswerable questions are on-topic near-misses; abstention "
+        "uses the signal/threshold calibrated on this frozen set "
+        "(see eval/README.md). "
         "Method and reproduction: [eval/README.md](eval/README.md)."
     )
 
@@ -61,7 +62,13 @@ def main() -> None:
     lines = [
         f"Measured {retrieval['date']} with backend `{args.backend}` "
         f"(embedding `{retrieval['models']['embedding']}`, generation "
-        f"`{retrieval['models']['generation']}`).",
+        f"`{retrieval['models']['generation']}`"
+        + (
+            f", reranker `{retrieval['models']['reranker']}`"
+            if retrieval["models"].get("reranker")
+            else ""
+        )
+        + ").",
     ]
     if args.backend == "fake":
         lines.append(
@@ -93,7 +100,9 @@ def main() -> None:
         )
     lines += [
         "",
-        f"Answers (hybrid, threshold {answers['threshold']}): correctness "
+        f"Answers ({answers.get('mode', 'hybrid')}, "
+        f"{answers.get('abstention_signal', 'dense')} signal, "
+        f"threshold {answers['threshold']}): correctness "
         f"{answers['answer_correctness']:.3f}, citation precision "
         f"{answers['citation_precision']:.3f}, abstention on unanswerable "
         f"{answers['abstention_rate_unanswerable']:.3f}, false abstention "

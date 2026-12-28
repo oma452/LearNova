@@ -96,11 +96,27 @@ class LessonQANode(BaseNode):
             # Use MCP tool to retrieve relevant lesson content
             lesson_context = await self._retrieve_lesson_content(user_message, student_lesson_ids)
 
-            threshold = get_settings().ABSTENTION_THRESHOLD
-            best_score = max(
+            settings = get_settings()
+            dense_best = max(
                 (float(c.get("similarity_score", 0) or 0) for c in lesson_context),
                 default=0.0,
             )
+            rerank_scores = [
+                float(c.get("abstention_rerank_score") or c["rerank_score"])
+                for c in lesson_context
+                if c.get("abstention_rerank_score") is not None or c.get("rerank_score") is not None
+            ]
+            signal = str(settings.ABSTENTION_SIGNAL).lower()
+            if signal in ("rerank", "combined") and rerank_scores:
+                # Calibrated signal; combined is the geometric mean.
+                best_score = max(rerank_scores)
+                if signal == "combined":
+                    best_score = (max(dense_best, 0.0) * best_score) ** 0.5
+                threshold = settings.ABSTENTION_THRESHOLD
+            else:
+                # No rerank score (reranker absent/disabled): dense fallback.
+                best_score = dense_best
+                threshold = settings.ABSTENTION_DENSE_THRESHOLD
             if not lesson_context or best_score < threshold:
                 self.logger.info(f"Abstaining: best retrieval score {best_score:.3f} < {threshold}")
                 state["lesson_response"] = (

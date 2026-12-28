@@ -166,6 +166,20 @@ def chunk_corpus(corpus, chunk_size, overlap):
     return chunks
 
 
+def make_reranker(backend: str):
+    """Local cross-encoder reranker for the local backend, else None.
+
+    Fake/openai runs keep hybrid_rerank == hybrid (no reranker), labelled
+    as such in the results. The local reranker is free (CPU) and uses the
+    same optional sentence-transformers dependency as the embedder.
+    """
+    if backend != "local":
+        return None
+    from src.Chatbot.reranker import CrossEncoderReranker
+
+    return CrossEncoderReranker()
+
+
 def percentile(values, pct):
     if not values:
         return 0.0

@@ -167,6 +167,12 @@ class LessonRetrievalServer:
                     logger.warning(f"Collection '{collection_name}' does not exist")
                     return []
 
+                mode = str(get_settings().RETRIEVAL_MODE).lower()
+                # Cross-encoder scores the candidate pool for abstention
+                # in hybrid modes; it reorders only in hybrid_rerank mode
+                # (measured ranking is worse than hybrid, see eval/README).
+                score_pool = mode in ("hybrid", "hybrid_rerank") and get_settings().RERANKER_ENABLED
+                candidate_limit = limit * 4 if score_pool else limit
                 lesson_filter = None
                 # Search with lesson_ids filter if provided
                 if lesson_uuid_ids and len(lesson_uuid_ids) > 0:
@@ -178,23 +184,24 @@ class LessonRetrievalServer:
                     search_results = await self.vectordb_client.search_by_vector(
                         collection_name=collection_name,
                         vector=embedding_vector,
-                        limit=limit,
+                        limit=candidate_limit,
                         lesson_id=lesson_filter,
                     )
                 else:
                     # Search without lesson filter
                     search_results = await self.vectordb_client.search_by_vector(
-                        collection_name=collection_name, vector=embedding_vector, limit=limit
+                        collection_name=collection_name,
+                        vector=embedding_vector,
+                        limit=candidate_limit,
                     )
 
                 # Hybrid retrieval: fuse dense + full-text with RRF (k=60).
-                mode = str(get_settings().RETRIEVAL_MODE).lower()
                 if mode in ("bm25", "hybrid", "hybrid_rerank") and hasattr(
                     self.vectordb_client, "search_by_text"
                 ):
                     text_results = await self.vectordb_client.search_by_text(
                         query=normalize_arabic(query_text.strip()),
-                        limit=limit * 2,
+                        limit=candidate_limit * 2,
                         lesson_id=lesson_filter if lesson_uuid_ids else None,
                     )
                     if mode == "bm25":
@@ -220,12 +227,25 @@ class LessonRetrievalServer:
                         # Keep the dense score for abstention calibration.
                         dense_scores = {r.chunk_id: float(r.score) for r in search_results}
                         search_results = []
-                        for i in order[:limit]:
+                        for i in order[:candidate_limit]:
                             r = by_id[ids[i]]
                             r.score = dense_scores.get(r.chunk_id, 0.0)
                             search_results.append(r)
-                    if mode == "hybrid_rerank" and get_settings().RERANKER_ENABLED:
-                        search_results = self._rerank(query_text, search_results)
+                    if score_pool:
+                        search_results = self._score_pool(
+                            query_text, search_results, reorder=mode == "hybrid_rerank"
+                        )
+                    search_results = search_results[:limit]
+                else:
+                    search_results = search_results[:limit]
+                pool_rerank_best = max(
+                    (
+                        r.rerank_score
+                        for r in search_results
+                        if getattr(r, "rerank_score", None) is not None
+                    ),
+                    default=None,
+                )
 
                 # Convert results to the expected format
                 formatted_results = []
@@ -237,6 +257,10 @@ class LessonRetrievalServer:
                         "chunk_id": getattr(result, "chunk_id", f"chunk_{i}"),
                         "content": result.text,
                         "similarity_score": float(result.score),
+                        "rerank_score": getattr(result, "rerank_score", None),
+                        "abstention_rerank_score": getattr(
+                            result, "abstention_rerank_score", pool_rerank_best
+                        ),
                         "page": metadata.get("page"),
                         "metadata": metadata,
                     }
@@ -249,16 +273,25 @@ class LessonRetrievalServer:
                 logger.error(f"Error searching lesson chunks: {e}")
                 return []
 
-    def _rerank(self, query, results):
-        """Optional cross-encoder rerank (off by default, lazy import)."""
-        try:
-            from sentence_transformers import CrossEncoder
-        except ImportError:
+    def _score_pool(self, query, results, reorder=False):
+        """Cross-encoder-score the candidate pool; degrades cleanly when
+        the optional sentence-transformers dependency is not installed.
+        Sets rerank_score per result and abstention_rerank_score (pool
+        best) on each; reorders only when asked."""
+        from src.Chatbot.reranker import get_reranker
+
+        reranker = get_reranker(get_settings().RERANKER_MODEL_ID)
+        if reranker is None:
             logger.warning("RERANKER_ENABLED but sentence-transformers not installed")
             return results
-        model = CrossEncoder(get_settings().RERANKER_MODEL_ID)
-        scores = model.predict([(query, r.text) for r in results])
-        return [r for _, r in sorted(zip(scores, results), key=lambda x: x[0], reverse=True)]
+        scores = reranker.score_pairs([(query, r.text) for r in results])
+        best = max(scores, default=None)
+        for result, score in zip(results, scores, strict=True):
+            result.rerank_score = score
+            result.abstention_rerank_score = best
+        if reorder:
+            return sorted(results, key=lambda r: r.rerank_score, reverse=True)
+        return results
 
     async def search_lesson_content(self, query: str, lesson_ids: list = None, limit: int = 5):
         """

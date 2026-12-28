@@ -59,9 +59,19 @@ class Settings(BaseSettings):
     GENERATION_DEFAULT_TEMPERATURE: float
     # Upgrade settings (all optional with safe defaults)
     CORS_ORIGINS: str = "http://localhost:3000,http://localhost:8000"
+    # Ranking stays hybrid: measured hybrid_rerank ranking is worse on
+    # the eval set, so the cross-encoder only scores the candidate pool
+    # for abstention (and reorders only in hybrid_rerank mode). Without
+    # the optional reranker dependency everything degrades to hybrid +
+    # dense abstention.
     RETRIEVAL_MODE: str = "hybrid"  # dense|bm25|hybrid|hybrid_rerank
-    ABSTENTION_THRESHOLD: float = 0.5  # near-miss MiniLM calibration 2026-12-28
-    RERANKER_ENABLED: bool = False
+    # Threshold for ABSTENTION_SIGNAL, calibrated on the frozen eval set
+    # (see eval/README.md). ABSTENTION_DENSE_THRESHOLD is the fallback
+    # used when no rerank score exists (reranker absent/disabled).
+    ABSTENTION_SIGNAL: str = "rerank"  # dense|rerank|combined
+    ABSTENTION_THRESHOLD: float = 0.32  # rerank-signal calibration 2026-12-28 (frozen set)
+    ABSTENTION_DENSE_THRESHOLD: float = 0.5  # near-miss MiniLM calibration 2026-12-28
+    RERANKER_ENABLED: bool = True
     LOCAL_EMBEDDING_MODEL_ID: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     RERANKER_MODEL_ID: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
     ADMIN_METRICS_TOKEN: str = ""

@@ -69,6 +69,7 @@ class RetrievedChunk:
     score: float
     dense_score: float = 0.0
     bm25_score: float = 0.0
+    rerank_score: float | None = None
 
     def source(self, snippet_chars: int = 240) -> dict:
         return {
@@ -180,16 +181,42 @@ ABSTENTION_EN = (
 ABSTENTION_AR = "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
 
 
-def should_abstain(results: list[RetrievedChunk], threshold: float) -> bool:
-    """Abstain when nothing was retrieved or the best dense score is weak.
+ABSTENTION_SIGNALS = ("dense", "rerank", "combined")
 
-    The threshold is calibrated on the evaluation set (see eval/README.md),
-    not guessed; it applies to the dense cosine score in every mode so the
-    meaning stays stable when the ranking mode changes.
+
+def abstention_signal(results: list[RetrievedChunk], signal: str = "dense") -> float:
+    """Best relevance score under the named signal, in [0, 1].
+
+    ``dense``: best dense cosine. ``rerank``: best sigmoid cross-encoder
+    score (falls back to dense when no result was reranked, e.g. the
+    optional reranker dependency is absent). ``combined``: geometric mean
+    of the two best scores.
+    """
+    if signal not in ABSTENTION_SIGNALS:
+        raise ValueError(f"Unknown abstention signal: {signal!r} (expected {ABSTENTION_SIGNALS})")
+    if not results:
+        return 0.0
+    dense = max(r.dense_score for r in results)
+    if signal == "dense":
+        return dense
+    reranked = [r.rerank_score for r in results if r.rerank_score is not None]
+    if not reranked:
+        return dense
+    rerank = max(reranked)
+    if signal == "rerank":
+        return rerank
+    return math.sqrt(max(dense, 0.0) * rerank)
+
+
+def should_abstain(results: list[RetrievedChunk], threshold: float, signal: str = "dense") -> bool:
+    """Abstain when nothing was retrieved or the best score is weak.
+
+    The threshold is calibrated on the evaluation set for the named
+    signal (see eval/README.md), not guessed.
     """
     if not results:
         return True
-    return max(r.dense_score for r in results) < threshold
+    return abstention_signal(results, signal) < threshold
 
 
 def build_cited_answer(answer_text: str, results: list[RetrievedChunk]) -> dict:

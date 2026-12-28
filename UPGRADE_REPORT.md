@@ -38,29 +38,35 @@ on-topic near-misses, then the set was frozen and rerun once.
 | 700/150 | dense | 0.835 | 0.965 | 0.990 | 0.897 | 0.920 | 0.973 | 0.940 |
 | 700/150 | bm25 | 0.895 | 0.975 | 0.980 | 0.931 | 0.944 | 0.967 | 1.000 |
 | 700/150 | hybrid | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
-| 700/150 | hybrid_rerank | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
+| 700/150 | hybrid_rerank | 0.860 | 0.955 | 0.985 | 0.900 | 0.921 | 0.947 | 0.980 |
 | 400/80 | dense | 0.835 | 0.965 | 0.990 | 0.897 | 0.920 | 0.973 | 0.940 |
 | 400/80 | bm25 | 0.895 | 0.975 | 0.980 | 0.931 | 0.944 | 0.967 | 1.000 |
 | 400/80 | hybrid | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
-| 400/80 | hybrid_rerank | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
+| 400/80 | hybrid_rerank | 0.860 | 0.955 | 0.985 | 0.900 | 0.921 | 0.947 | 0.980 |
 
-Answers (hybrid, calibrated threshold 0.50): correctness 0.387, citation
-precision 0.674, abstention on unanswerable 0.733, false abstention 0.290,
-latency p50 0.03 ms / p95 0.04 ms, cost $0. Near-miss unanswerable
-questions made abstention much harder (was 0.933 / 0.065 at threshold
-0.32 against off-topic questions); dense scores overlap heavily. Config
-default `ABSTENTION_THRESHOLD` updated 0.32 -> 0.50 from this calibration.
+Answers (hybrid ranking, rerank abstention signal, threshold 0.32):
+correctness 0.358, citation precision 0.657, abstention on
+unanswerable 0.833, false abstention 0.120, cost $0. Signal comparison
+on the hybrid top-20 pool (Youden J on the frozen set): dense 0.353
+(threshold 0.60, false abstention 0.480), rerank 0.713 (0.32, 0.120),
+combined 0.687 (0.58, 0.280). The previous dense-threshold run scored
+abstention 0.733 / false 0.290 at threshold 0.50. Config defaults:
+`ABSTENTION_SIGNAL=rerank`, `ABSTENTION_THRESHOLD=0.32`,
+`ABSTENTION_DENSE_THRESHOLD=0.50` fallback. Scoring 20 candidates per
+question cost p50 2,198 ms on the shared CPU of the eval run.
 
 Honest negatives: chunking settings tie because passages fit in one
 chunk; questions share vocabulary with gold passages, so scores are an
-upper bound; hybrid_rerank equals hybrid because the reranker is off by
-default and not installed in the eval run; dense alone (0.965) does not
-beat BM25 (0.975) on Recall@5, hybrid is what wins; abstention against
-near-miss questions is weak (0.733 at 0.290 false abstention).
+upper bound; cross-encoder rerank ranking measured worse than hybrid
+(Recall@5 0.955 vs 0.990), so the reranker only scores the pool for
+abstention and hybrid stays the default ranking; dense alone (0.965)
+does not beat BM25 (0.975) on Recall@5; abstention improved to 0.833
+at 0.120 false abstention with the rerank signal but costs ~2.2 s per
+question on the eval CPU.
 
 ## Tests and coverage (measured locally, 2026-12-28)
 
-- `pytest -q`: **36 passed**, zero OpenAI/network calls (fake backend).
+- `pytest -q`: **42 passed**, zero OpenAI/network calls (fake backend).
   Includes cross-classroom access control, citation provenance, Arabic
   abstention, roadmap resume across graph instances, SQL identifier
   fuzzing, metrics privacy.
@@ -115,7 +121,8 @@ the working VM):
 5. ~~Run the paid eval~~ Done free instead on 2026-12-28: local
    multilingual MiniLM embeddings (`make eval-full BACKEND=local`, $0, no
    key), README table regenerated, abstention threshold recalibrated
-   0.15 -> 0.32, then 0.32 -> 0.50 after the near-miss set. An OpenAI run remains optional
+   0.15 -> 0.32, then 0.32 -> 0.50 after the near-miss set, then the
+   rerank signal at 0.32 after the cross-encoder comparison. An OpenAI run remains optional
    (`--backend openai --yes`, est. $0.04, caps apply).
 6. Record demo GIF + 3 screenshots per `docs/demo.md`; embed in README.
 7. Create GitHub release `v1.0.0` after merging (notes in CHANGELOG.md).
@@ -132,9 +139,10 @@ the working VM):
   earlier fake-backend smoke run had BM25 beating the lexical fake
   embedder, reported honestly at the time.
 - Made a LangGraph tutor trustworthy: per-answer citations with lesson/page
-  provenance, calibrated abstention (threshold 0.50 by Youden-J sweep on
-  the local-embeddings run against on-topic near-miss unanswerable
-  questions; abstention 73.3%, false-abstention 29.0%), and
+  provenance, calibrated abstention (local cross-encoder rerank signal,
+  threshold 0.32 by Youden-J sweep against on-topic near-miss
+  unanswerable questions; abstention 83.3%, false-abstention 12.0%,
+  vs 73.3% / 29.0% for the dense signal), and
   enrollment-scoped retrieval
   verified by a cross-classroom access-control test.
 - Fixed human-in-the-loop roadmap approval with a persistent Postgres

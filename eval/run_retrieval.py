@@ -14,7 +14,7 @@ import time
 from datetime import date
 from pathlib import Path
 
-from common import chunk_corpus, enforce_caps, load_jsonl, make_backend
+from common import chunk_corpus, enforce_caps, load_jsonl, make_backend, make_reranker
 
 from src.Chatbot.retrieval import Chunk, search
 
@@ -39,6 +39,8 @@ def run(backend="fake", max_questions=250, max_cost_usd=1.0, yes=False, limit_qu
         questions = questions[:limit_questions]
     enforce_caps(backend, len(questions), len(corpus), max_questions, max_cost_usd, yes)
     embed, _generate, labels = make_backend(backend)
+    reranker = make_reranker(backend)
+    labels = {**labels, "reranker": reranker.model_id if reranker else None}
 
     results = {"backend": backend, "models": labels, "date": str(date.today()), "runs": []}
     for chunk_size, overlap in ((700, 150), (400, 80)):
@@ -54,7 +56,9 @@ def run(backend="fake", max_questions=250, max_cost_usd=1.0, yes=False, limit_qu
             per_lang: dict[str, list[dict]] = {"en": [], "ar": [], "all": []}
             start = time.perf_counter()
             for question, q_emb in zip(questions, q_embeddings, strict=True):
-                ranked = search(question["question"], chunks, q_emb, mode=mode, limit=10)
+                ranked = search(
+                    question["question"], chunks, q_emb, mode=mode, limit=10, reranker=reranker
+                )
                 hits = [gold_of[r.chunk.chunk_id] in question["gold_chunk_ids"] for r in ranked]
                 m = metrics(hits)
                 per_lang[question["language"]].append(m)

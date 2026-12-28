@@ -1,5 +1,5 @@
-# Optional, only for the free local-embeddings eval backend
-# (EMBEDDING_BACKEND=local / --backend local). Kept out of
+# Optional, only for the free local eval backend (--backend local):
+# multilingual MiniLM embedder + mmarco cross-encoder reranker. Kept out of
 # src/requirements.txt and requirements-dev.txt so the app image and CI
 # stay light; CI always uses the fake backend and never downloads a model.
 sentence-transformers==6.3.0
