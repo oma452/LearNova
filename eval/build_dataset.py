@@ -1,8 +1,9 @@
 """Build eval/data/corpus.jsonl and questions.jsonl from corpus_data.py.
 
 Deterministic: rerunning produces byte-identical files. Questions were
-written alongside the passages; the owner must still review a random
-sample of at least 50 before treating results as final (see eval/README.md).
+written alongside the passages and audited against the corpus on
+2026-12-28; owner spot-check of flagged items is still pending
+(see eval/README.md).
 """
 
 import json

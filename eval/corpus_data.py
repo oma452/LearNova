@@ -10,7 +10,7 @@ ENGLISH = [
         "Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. It happens inside chloroplasts, which contain the green pigment chlorophyll. Oxygen is released as a by-product. The rate increases with light intensity until another factor, such as carbon dioxide concentration, becomes limiting.",
         [
             ("Where does photosynthesis happen in a plant cell?", "Inside chloroplasts."),
-            ("What pigment makes leaves green and absorbs sunlight?", "Chlorophyll."),
+            ("What green pigment do chloroplasts contain?", "Chlorophyll."),
             ("What gas is released as a by-product of photosynthesis?", "Oxygen."),
             (
                 "What three inputs do plants use to make glucose?",
@@ -177,7 +177,10 @@ ENGLISH = [
         "Conduction transfers heat through solids by vibrating particles. Convection currents carry heat in liquids and gases as warm fluid rises. Radiation transfers heat by infrared waves and needs no medium. Dark matt surfaces absorb and emit radiation better than shiny ones.",
         [
             ("How does conduction transfer heat?", "Through vibrating particles in solids."),
-            ("Why does warm fluid rise in convection?", "It is less dense."),
+            (
+                "How do convection currents carry heat?",
+                "Warm fluid rises, carrying heat in liquids and gases.",
+            ),
             ("Which heat transfer needs no medium?", "Radiation."),
             ("Which surfaces absorb radiation best?", "Dark matt surfaces."),
             ("In which states does convection happen?", "Liquids and gases."),
@@ -188,12 +191,18 @@ ENGLISH = [
         "The heart pumps blood around the body in a double circulation. Arteries carry blood away from the heart under high pressure with thick walls. Veins return blood at low pressure and contain valves. Capillaries exchange oxygen and glucose with cells through thin walls.",
         [
             ("Which vessels carry blood away from the heart?", "Arteries."),
-            ("Why do veins contain valves?", "To stop blood flowing backwards at low pressure."),
-            ("Where does exchange with cells happen?", "In capillaries."),
-            ("Why are artery walls thick?", "To withstand high pressure."),
             (
-                "What does double circulation mean?",
-                "Blood passes through the heart twice per circuit.",
+                "What do veins contain, and at what pressure do they return blood?",
+                "Valves; they return blood at low pressure.",
+            ),
+            ("Where does exchange with cells happen?", "In capillaries."),
+            (
+                "How are artery walls described, and under what pressure do arteries carry blood?",
+                "Thick walls; under high pressure.",
+            ),
+            (
+                "In what type of circulation does the heart pump blood around the body?",
+                "A double circulation.",
             ),
         ],
     ),
@@ -229,7 +238,7 @@ ENGLISH = [
         "States of matter",
         "In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they move freely. Melting and boiling need energy to overcome forces between particles. Diffusion is the spreading of particles from high to low concentration. Gas pressure comes from particles colliding with container walls.",
         [
-            ("How do particles move in a gas?", "Freely and randomly."),
+            ("How do particles move in a gas?", "Freely."),
             ("What is diffusion?", "Particles spreading from high to low concentration."),
             ("What causes gas pressure?", "Particles colliding with container walls."),
             ("Why does boiling need energy?", "To overcome forces between particles."),
@@ -252,8 +261,8 @@ ENGLISH = [
         "Fossil fuels such as coal and gas are non-renewable and release carbon dioxide when burned. Solar, wind and hydroelectric power are renewable but depend on weather. Nuclear power produces no carbon dioxide but creates radioactive waste. Insulation reduces energy wasted from homes.",
         [
             (
-                "Why are fossil fuels non-renewable?",
-                "They will run out and cannot be replaced quickly.",
+                "Name two non-renewable fossil fuels.",
+                "Coal and gas.",
             ),
             ("Name a renewable energy resource.", "Solar, wind or hydroelectric."),
             ("What problem does nuclear waste cause?", "It is radioactive."),
@@ -325,8 +334,8 @@ ENGLISH = [
             ("What is shared in covalent bonding?", "Pairs of electrons."),
             ("Why do metals conduct electricity?", "Delocalised electrons can move."),
             (
-                "Why do ionic compounds have high melting points?",
-                "Strong attractions in a giant lattice.",
+                "What melting points do giant ionic lattices have?",
+                "High melting points.",
             ),
             ("What particles form in ionic bonding?", "Charged ions."),
         ],
@@ -342,8 +351,8 @@ ENGLISH = [
                 "The body makes memory cells against weakened pathogens.",
             ),
             (
-                "Why do antibiotics not cure colds?",
-                "Colds are viruses and antibiotics only kill bacteria.",
+                "Why do antibiotics not work on viruses?",
+                "Antibiotics kill bacteria but do not work on viruses.",
             ),
             ("How do white blood cells destroy pathogens directly?", "They engulf them."),
         ],
@@ -399,8 +408,8 @@ ENGLISH = [
             ("Why is electricity transmitted at high voltage?", "To reduce energy loss in cables."),
             ("What do transformers do?", "Step voltage up or down."),
             (
-                "What is the national grid?",
-                "The network transmitting electricity around the country.",
+                "What does the national grid do?",
+                "It transmits electricity at high voltage to reduce energy loss in cables.",
             ),
         ],
     ),
@@ -415,7 +424,7 @@ ARABIC = [
             ("ما الصبغة الخضراء في أوراق النبات؟", "الكلوروفيل."),
             ("ما الغاز المنطلق من التمثيل الضوئي؟", "الأكسجين."),
             (
-                "ما المواد التي يستخدمها النبات لصنع الجلوكوز؟",
+                "ما الذي يستخدمه النبات لصنع الجلوكوز؟",
                 "ضوء الشمس والماء وثاني أكسيد الكربون.",
             ),
             (
@@ -452,7 +461,7 @@ ARABIC = [
         [
             ("بم تقاس القوة؟", "بالنيوتن."),
             ("ماذا يفعل الاحتكاك بالأجسام المتحركة؟", "يقاوم حركتها."),
-            ("كم تبلغ جاذبية الأرض تقريبا؟", "عشرة نيوتن لكل كيلوجرام."),
+            ("كم تبلغ شدة مجال جاذبية الأرض تقريبا؟", "عشرة نيوتن لكل كيلوجرام."),
             ("ماذا يحدث عند توازن القوى؟", "يبقى الجسم بسرعة ثابتة."),
             ("ما الذي يسبب التسارع؟", "القوة المحصلة."),
         ],
@@ -503,11 +512,11 @@ ARABIC = [
     ),
     (
         "النظم البيئية",
-        "الموطن هو مكان عيش الكائن، والمجتمع الحيوي أفراد النوع الواحد فيه. وتصنع المنتجات غذاءها بالتمثيل الضوئي وتتغذى المستهلكات على كائنات أخرى. وتحلل البكتيريا المواد الميتة وتعيد العناصر الغذائية. وقد يؤثر اختفاء نوع واحد في الشبكة الغذائية كلها.",
+        "الموطن هو مكان عيش الكائن، والجماعة الحيوية أفراد النوع الواحد فيه. وتصنع المنتجات غذاءها بالتمثيل الضوئي وتتغذى المستهلكات على كائنات أخرى. وتحلل البكتيريا المواد الميتة وتعيد العناصر الغذائية. وقد يؤثر اختفاء نوع واحد في الشبكة الغذائية كلها.",
         [
             ("ما الموطن؟", "مكان عيش الكائن."),
             ("كيف تصنع المنتجات غذاءها؟", "بالتمثيل الضوئي."),
-            ("ماذا تفعل المحللات؟", "تحلل المواد الميتة وتعيد العناصر."),
+            ("ماذا تفعل البكتيريا بالمواد الميتة؟", "تحللها وتعيد العناصر الغذائية."),
             ("على ماذا تتغذى المستهلكات؟", "على كائنات أخرى."),
             ("لماذا يؤثر اختفاء نوع واحد؟", "قد يؤثر في الشبكة الغذائية كلها."),
         ],

@@ -1,5 +1,5 @@
 {"id": "en-01-q1", "language": "en", "question": "Where does photosynthesis happen in a plant cell?", "gold_chunk_ids": ["en-01"], "reference_answer": "Inside chloroplasts.", "answerable": true}
-{"id": "en-01-q2", "language": "en", "question": "What pigment makes leaves green and absorbs sunlight?", "gold_chunk_ids": ["en-01"], "reference_answer": "Chlorophyll.", "answerable": true}
+{"id": "en-01-q2", "language": "en", "question": "What green pigment do chloroplasts contain?", "gold_chunk_ids": ["en-01"], "reference_answer": "Chlorophyll.", "answerable": true}
 {"id": "en-01-q3", "language": "en", "question": "What gas is released as a by-product of photosynthesis?", "gold_chunk_ids": ["en-01"], "reference_answer": "Oxygen.", "answerable": true}
 {"id": "en-01-q4", "language": "en", "question": "What three inputs do plants use to make glucose?", "gold_chunk_ids": ["en-01"], "reference_answer": "Sunlight, water and carbon dioxide.", "answerable": true}
 {"id": "en-01-q5", "language": "en", "question": "What can limit the rate of photosynthesis when light is bright?", "gold_chunk_ids": ["en-01"], "reference_answer": "Carbon dioxide concentration (a limiting factor).", "answerable": true}
@@ -64,15 +64,15 @@
 {"id": "en-13-q4", "language": "en", "question": "What keeps planets in orbit?", "gold_chunk_ids": ["en-13"], "reference_answer": "Gravity.", "answerable": true}
 {"id": "en-13-q5", "language": "en", "question": "What causes day and night?", "gold_chunk_ids": ["en-13"], "reference_answer": "Earth rotating on its axis.", "answerable": true}
 {"id": "en-14-q1", "language": "en", "question": "How does conduction transfer heat?", "gold_chunk_ids": ["en-14"], "reference_answer": "Through vibrating particles in solids.", "answerable": true}
-{"id": "en-14-q2", "language": "en", "question": "Why does warm fluid rise in convection?", "gold_chunk_ids": ["en-14"], "reference_answer": "It is less dense.", "answerable": true}
+{"id": "en-14-q2", "language": "en", "question": "How do convection currents carry heat?", "gold_chunk_ids": ["en-14"], "reference_answer": "Warm fluid rises, carrying heat in liquids and gases.", "answerable": true}
 {"id": "en-14-q3", "language": "en", "question": "Which heat transfer needs no medium?", "gold_chunk_ids": ["en-14"], "reference_answer": "Radiation.", "answerable": true}
 {"id": "en-14-q4", "language": "en", "question": "Which surfaces absorb radiation best?", "gold_chunk_ids": ["en-14"], "reference_answer": "Dark matt surfaces.", "answerable": true}
 {"id": "en-14-q5", "language": "en", "question": "In which states does convection happen?", "gold_chunk_ids": ["en-14"], "reference_answer": "Liquids and gases.", "answerable": true}
 {"id": "en-15-q1", "language": "en", "question": "Which vessels carry blood away from the heart?", "gold_chunk_ids": ["en-15"], "reference_answer": "Arteries.", "answerable": true}
-{"id": "en-15-q2", "language": "en", "question": "Why do veins contain valves?", "gold_chunk_ids": ["en-15"], "reference_answer": "To stop blood flowing backwards at low pressure.", "answerable": true}
+{"id": "en-15-q2", "language": "en", "question": "What do veins contain, and at what pressure do they return blood?", "gold_chunk_ids": ["en-15"], "reference_answer": "Valves; they return blood at low pressure.", "answerable": true}
 {"id": "en-15-q3", "language": "en", "question": "Where does exchange with cells happen?", "gold_chunk_ids": ["en-15"], "reference_answer": "In capillaries.", "answerable": true}
-{"id": "en-15-q4", "language": "en", "question": "Why are artery walls thick?", "gold_chunk_ids": ["en-15"], "reference_answer": "To withstand high pressure.", "answerable": true}
-{"id": "en-15-q5", "language": "en", "question": "What does double circulation mean?", "gold_chunk_ids": ["en-15"], "reference_answer": "Blood passes through the heart twice per circuit.", "answerable": true}
+{"id": "en-15-q4", "language": "en", "question": "How are artery walls described, and under what pressure do arteries carry blood?", "gold_chunk_ids": ["en-15"], "reference_answer": "Thick walls; under high pressure.", "answerable": true}
+{"id": "en-15-q5", "language": "en", "question": "In what type of circulation does the heart pump blood around the body?", "gold_chunk_ids": ["en-15"], "reference_answer": "A double circulation.", "answerable": true}
 {"id": "en-16-q1", "language": "en", "question": "Why do plants need nitrates?", "gold_chunk_ids": ["en-16"], "reference_answer": "For making proteins.", "answerable": true}
 {"id": "en-16-q2", "language": "en", "question": "Which mineral is needed for chlorophyll?", "gold_chunk_ids": ["en-16"], "reference_answer": "Magnesium.", "answerable": true}
 {"id": "en-16-q3", "language": "en", "question": "What do root hair cells absorb?", "gold_chunk_ids": ["en-16"], "reference_answer": "Water and mineral ions.", "answerable": true}
@@ -83,7 +83,7 @@
 {"id": "en-17-q3", "language": "en", "question": "What does a catalyst do?", "gold_chunk_ids": ["en-17"], "reference_answer": "Speeds up a reaction without being used up.", "answerable": true}
 {"id": "en-17-q4", "language": "en", "question": "Name a sign of a chemical reaction.", "gold_chunk_ids": ["en-17"], "reference_answer": "Colour change, gas bubbles or temperature change.", "answerable": true}
 {"id": "en-17-q5", "language": "en", "question": "What does an endothermic reaction do?", "gold_chunk_ids": ["en-17"], "reference_answer": "Takes in heat.", "answerable": true}
-{"id": "en-18-q1", "language": "en", "question": "How do particles move in a gas?", "gold_chunk_ids": ["en-18"], "reference_answer": "Freely and randomly.", "answerable": true}
+{"id": "en-18-q1", "language": "en", "question": "How do particles move in a gas?", "gold_chunk_ids": ["en-18"], "reference_answer": "Freely.", "answerable": true}
 {"id": "en-18-q2", "language": "en", "question": "What is diffusion?", "gold_chunk_ids": ["en-18"], "reference_answer": "Particles spreading from high to low concentration.", "answerable": true}
 {"id": "en-18-q3", "language": "en", "question": "What causes gas pressure?", "gold_chunk_ids": ["en-18"], "reference_answer": "Particles colliding with container walls.", "answerable": true}
 {"id": "en-18-q4", "language": "en", "question": "Why does boiling need energy?", "gold_chunk_ids": ["en-18"], "reference_answer": "To overcome forces between particles.", "answerable": true}
@@ -93,7 +93,7 @@
 {"id": "en-19-q3", "language": "en", "question": "What is an allele?", "gold_chunk_ids": ["en-19"], "reference_answer": "A different version of the same gene.", "answerable": true}
 {"id": "en-19-q4", "language": "en", "question": "Where are chromosomes found?", "gold_chunk_ids": ["en-19"], "reference_answer": "In the nucleus.", "answerable": true}
 {"id": "en-19-q5", "language": "en", "question": "When does a dominant allele show?", "gold_chunk_ids": ["en-19"], "reference_answer": "Even with only one copy.", "answerable": true}
-{"id": "en-20-q1", "language": "en", "question": "Why are fossil fuels non-renewable?", "gold_chunk_ids": ["en-20"], "reference_answer": "They will run out and cannot be replaced quickly.", "answerable": true}
+{"id": "en-20-q1", "language": "en", "question": "Name two non-renewable fossil fuels.", "gold_chunk_ids": ["en-20"], "reference_answer": "Coal and gas.", "answerable": true}
 {"id": "en-20-q2", "language": "en", "question": "Name a renewable energy resource.", "gold_chunk_ids": ["en-20"], "reference_answer": "Solar, wind or hydroelectric.", "answerable": true}
 {"id": "en-20-q3", "language": "en", "question": "What problem does nuclear waste cause?", "gold_chunk_ids": ["en-20"], "reference_answer": "It is radioactive.", "answerable": true}
 {"id": "en-20-q4", "language": "en", "question": "How does insulation save energy?", "gold_chunk_ids": ["en-20"], "reference_answer": "It reduces heat wasted from homes.", "answerable": true}
@@ -121,12 +121,12 @@
 {"id": "en-25-q1", "language": "en", "question": "What happens to electrons in ionic bonding?", "gold_chunk_ids": ["en-25"], "reference_answer": "They transfer from metal to non-metal.", "answerable": true}
 {"id": "en-25-q2", "language": "en", "question": "What is shared in covalent bonding?", "gold_chunk_ids": ["en-25"], "reference_answer": "Pairs of electrons.", "answerable": true}
 {"id": "en-25-q3", "language": "en", "question": "Why do metals conduct electricity?", "gold_chunk_ids": ["en-25"], "reference_answer": "Delocalised electrons can move.", "answerable": true}
-{"id": "en-25-q4", "language": "en", "question": "Why do ionic compounds have high melting points?", "gold_chunk_ids": ["en-25"], "reference_answer": "Strong attractions in a giant lattice.", "answerable": true}
+{"id": "en-25-q4", "language": "en", "question": "What melting points do giant ionic lattices have?", "gold_chunk_ids": ["en-25"], "reference_answer": "High melting points.", "answerable": true}
 {"id": "en-25-q5", "language": "en", "question": "What particles form in ionic bonding?", "gold_chunk_ids": ["en-25"], "reference_answer": "Charged ions.", "answerable": true}
 {"id": "en-26-q1", "language": "en", "question": "What causes infectious disease?", "gold_chunk_ids": ["en-26"], "reference_answer": "Pathogens such as bacteria and viruses.", "answerable": true}
 {"id": "en-26-q2", "language": "en", "question": "What do white blood cells produce?", "gold_chunk_ids": ["en-26"], "reference_answer": "Antibodies.", "answerable": true}
 {"id": "en-26-q3", "language": "en", "question": "How do vaccines protect us?", "gold_chunk_ids": ["en-26"], "reference_answer": "The body makes memory cells against weakened pathogens.", "answerable": true}
-{"id": "en-26-q4", "language": "en", "question": "Why do antibiotics not cure colds?", "gold_chunk_ids": ["en-26"], "reference_answer": "Colds are viruses and antibiotics only kill bacteria.", "answerable": true}
+{"id": "en-26-q4", "language": "en", "question": "Why do antibiotics not work on viruses?", "gold_chunk_ids": ["en-26"], "reference_answer": "Antibiotics kill bacteria but do not work on viruses.", "answerable": true}
 {"id": "en-26-q5", "language": "en", "question": "How do white blood cells destroy pathogens directly?", "gold_chunk_ids": ["en-26"], "reference_answer": "They engulf them.", "answerable": true}
 {"id": "en-27-q1", "language": "en", "question": "What are the angles in reflection?", "gold_chunk_ids": ["en-27"], "reference_answer": "Angle of incidence equals angle of reflection.", "answerable": true}
 {"id": "en-27-q2", "language": "en", "question": "What is refraction?", "gold_chunk_ids": ["en-27"], "reference_answer": "Light bending when it changes speed between materials.", "answerable": true}
@@ -147,11 +147,11 @@
 {"id": "en-30-q2", "language": "en", "question": "How does a generator produce voltage?", "gold_chunk_ids": ["en-30"], "reference_answer": "A magnet rotating in coils induces voltage.", "answerable": true}
 {"id": "en-30-q3", "language": "en", "question": "Why is electricity transmitted at high voltage?", "gold_chunk_ids": ["en-30"], "reference_answer": "To reduce energy loss in cables.", "answerable": true}
 {"id": "en-30-q4", "language": "en", "question": "What do transformers do?", "gold_chunk_ids": ["en-30"], "reference_answer": "Step voltage up or down.", "answerable": true}
-{"id": "en-30-q5", "language": "en", "question": "What is the national grid?", "gold_chunk_ids": ["en-30"], "reference_answer": "The network transmitting electricity around the country.", "answerable": true}
+{"id": "en-30-q5", "language": "en", "question": "What does the national grid do?", "gold_chunk_ids": ["en-30"], "reference_answer": "It transmits electricity at high voltage to reduce energy loss in cables.", "answerable": true}
 {"id": "ar-01-q1", "language": "ar", "question": "أين تحدث عملية التمثيل الضوئي؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "داخل البلاستيدات الخضراء.", "answerable": true}
 {"id": "ar-01-q2", "language": "ar", "question": "ما الصبغة الخضراء في أوراق النبات؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "الكلوروفيل.", "answerable": true}
 {"id": "ar-01-q3", "language": "ar", "question": "ما الغاز المنطلق من التمثيل الضوئي؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "الأكسجين.", "answerable": true}
-{"id": "ar-01-q4", "language": "ar", "question": "ما المواد التي يستخدمها النبات لصنع الجلوكوز؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "ضوء الشمس والماء وثاني أكسيد الكربون.", "answerable": true}
+{"id": "ar-01-q4", "language": "ar", "question": "ما الذي يستخدمه النبات لصنع الجلوكوز؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "ضوء الشمس والماء وثاني أكسيد الكربون.", "answerable": true}
 {"id": "ar-01-q5", "language": "ar", "question": "ماذا يحدث لسرعة التمثيل الضوئي عند زيادة شدة الضوء؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "تزداد حتى يصبح عامل آخر محدودا.", "answerable": true}
 {"id": "ar-02-q1", "language": "ar", "question": "أين تحرر الطاقة من الجلوكوز؟", "gold_chunk_ids": ["ar-02"], "reference_answer": "داخل الميتوكوندريا.", "answerable": true}
 {"id": "ar-02-q2", "language": "ar", "question": "ما نواتج التنفس الهوائي؟", "gold_chunk_ids": ["ar-02"], "reference_answer": "ثاني أكسيد الكربون والماء والطاقة.", "answerable": true}
@@ -165,7 +165,7 @@
 {"id": "ar-03-q5", "language": "ar", "question": "من أين يتبخر الماء؟", "gold_chunk_ids": ["ar-03"], "reference_answer": "من البحار والبحيرات.", "answerable": true}
 {"id": "ar-04-q1", "language": "ar", "question": "بم تقاس القوة؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "بالنيوتن.", "answerable": true}
 {"id": "ar-04-q2", "language": "ar", "question": "ماذا يفعل الاحتكاك بالأجسام المتحركة؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "يقاوم حركتها.", "answerable": true}
-{"id": "ar-04-q3", "language": "ar", "question": "كم تبلغ جاذبية الأرض تقريبا؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "عشرة نيوتن لكل كيلوجرام.", "answerable": true}
+{"id": "ar-04-q3", "language": "ar", "question": "كم تبلغ شدة مجال جاذبية الأرض تقريبا؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "عشرة نيوتن لكل كيلوجرام.", "answerable": true}
 {"id": "ar-04-q4", "language": "ar", "question": "ماذا يحدث عند توازن القوى؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "يبقى الجسم بسرعة ثابتة.", "answerable": true}
 {"id": "ar-04-q5", "language": "ar", "question": "ما الذي يسبب التسارع؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "القوة المحصلة.", "answerable": true}
 {"id": "ar-05-q1", "language": "ar", "question": "بم يقاس التيار الكهربائي؟", "gold_chunk_ids": ["ar-05"], "reference_answer": "بالأمبير.", "answerable": true}
@@ -190,7 +190,7 @@
 {"id": "ar-08-q5", "language": "ar", "question": "لماذا تكسر جزيئات الطعام؟", "gold_chunk_ids": ["ar-08"], "reference_answer": "لتصبح صغيرة وذائبة قابلة للامتصاص.", "answerable": true}
 {"id": "ar-09-q1", "language": "ar", "question": "ما الموطن؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "مكان عيش الكائن.", "answerable": true}
 {"id": "ar-09-q2", "language": "ar", "question": "كيف تصنع المنتجات غذاءها؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "بالتمثيل الضوئي.", "answerable": true}
-{"id": "ar-09-q3", "language": "ar", "question": "ماذا تفعل المحللات؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "تحلل المواد الميتة وتعيد العناصر.", "answerable": true}
+{"id": "ar-09-q3", "language": "ar", "question": "ماذا تفعل البكتيريا بالمواد الميتة؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "تحللها وتعيد العناصر الغذائية.", "answerable": true}
 {"id": "ar-09-q4", "language": "ar", "question": "على ماذا تتغذى المستهلكات؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "على كائنات أخرى.", "answerable": true}
 {"id": "ar-09-q5", "language": "ar", "question": "لماذا يؤثر اختفاء نوع واحد؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "قد يؤثر في الشبكة الغذائية كلها.", "answerable": true}
 {"id": "ar-10-q1", "language": "ar", "question": "ماذا تنقل الموجات؟", "gold_chunk_ids": ["ar-10"], "reference_answer": "الطاقة دون المادة.", "answerable": true}

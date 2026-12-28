@@ -40,7 +40,9 @@ def honest_notes(retrieval: dict) -> str:
     return (
         f"Honest notes: {ranking}, and {chunking}. Questions share "
         "vocabulary with gold passages, so scores are an upper bound, and "
-        "the owner review of a 50-question sample is still pending. "
+        "all 230 questions were audited against the corpus on 2026-12-28 "
+        "(13 fixed, 14 flagged for owner spot-check, which is still "
+        "pending; that audit is not an independent human review). "
         "Method and reproduction: [eval/README.md](eval/README.md)."
     )
 
