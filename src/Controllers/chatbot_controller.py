@@ -6,6 +6,7 @@ human-in-the-loop approval handling, and session management.
 """
 
 import logging
+import time
 import uuid
 from datetime import datetime
 from typing import Optional
@@ -88,6 +89,7 @@ class ChatbotController:
         Returns:
             ChatResponse: Response from the chatbot
         """
+        started = time.perf_counter()
         try:
             # Generate or use existing session ID
             session_id = chat_request.session_id or str(uuid.uuid4())
@@ -168,6 +170,18 @@ class ChatbotController:
                 "revision_count": result.get("revision_count", 0),
             }
 
+            from src.Helpers.config import get_settings
+            from src.Models.services.usage_metrics_service import record_chat_metric
+
+            await record_chat_metric(
+                self.session,
+                user_id=student_unique_id,
+                request_type=result.get("request_type", "unknown"),
+                retrieval_mode=get_settings().RETRIEVAL_MODE,
+                abstained=bool(result.get("abstained")),
+                cited_sources=len(result.get("sources") or []),
+                latency_ms=(time.perf_counter() - started) * 1000,
+            )
             return ChatResponse(
                 message=response_message,
                 session_id=session_id,
