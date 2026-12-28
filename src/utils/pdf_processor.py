@@ -7,8 +7,7 @@ from typing import Any, Dict, List, Tuple
 from uuid import UUID
 
 import pypdf as PyPDF2
-from langchain.schema import Document
-from langchain.text_splitter import RecursiveCharacterTextSplitter, TokenTextSplitter
+from langchain_text_splitters import RecursiveCharacterTextSplitter, TokenTextSplitter
 
 
 class PDFProcessor:
@@ -179,7 +178,7 @@ class TextChunker:
             chunk_size=chunk_size,
             chunk_overlap=chunk_overlap,
             length_function=len,
-            separators=["\\n\\n", "\\n", ". ", "! ", "? ", ", ", " ", ""],
+            separators=["\n\n", "\n", ". ", "! ", "? ", ", ", " ", ""],
         )
 
     @classmethod
@@ -236,11 +235,7 @@ class TextChunker:
                 raise ValueError(f"Unknown chunking strategy: {strategy}")
 
             # Create a document and split it
-            doc = Document(page_content=text, metadata={})
-            chunks = splitter.split_documents([doc])
-
-            # Extract text from documents and filter out empty chunks
-            chunk_texts = [chunk.page_content for chunk in chunks if chunk.page_content.strip()]
+            chunk_texts = [c for c in splitter.split_text(text) if c.strip()]
 
             # Filter chunks by size
             filtered_chunks = []
