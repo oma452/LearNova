@@ -111,3 +111,18 @@ async def test_roadmap_approve_resumes_across_graph_instances():
             result = list(output.values())[-1]
     assert result is not None
     assert result.get("roadmap_approved") is True
+
+
+async def test_demo_ui_is_served():
+    import httpx
+
+    from src.main import app
+
+    transport = httpx.ASGITransport(app=app)
+    async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        res = await client.get("/demo/")
+        assert res.status_code == 200
+        assert "LearNova Demo" in res.text
+        routes = {r.path for r in app.routes}
+        assert "/api/v1/students/chatbot/roadmap/{session_id}/approve" in routes
+        assert "/api/v1/students/chatbot/roadmap/{session_id}/deny" in routes

@@ -88,6 +88,15 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Demo UI (single-page, seeded accounts; see scripts/seed_demo.py)
+from pathlib import Path as _Path
+
+from fastapi.staticfiles import StaticFiles as _StaticFiles
+
+_frontend = _Path(__file__).resolve().parents[1] / "frontend"
+if _frontend.is_dir():
+    app.mount("/demo", _StaticFiles(directory=_frontend, html=True), name="demo")
+
 # Include routers
 app.include_router(auth_router)
 app.include_router(admin_router)

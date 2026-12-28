@@ -101,6 +101,23 @@ services:
     command: celery -A src.celery_app flower --port=5555
     restart: unless-stopped
 
+  demo-seed:
+    profiles: ["demo"]
+    build:
+      context: ..
+      dockerfile: Docker/Dockerfile
+    container_name: learnova_demo_seed
+    volumes:
+      - ..:/app
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - ../.env.docker
+    command: sh -c "alembic upgrade head && python scripts/seed_demo.py"
+
 networks:
   default:
     name: learnova_network

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearNova Demo</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 760px; padding: 0 1rem; }
+  .card { border: 1px solid #ddd; border-radius: 12px; padding: 1rem; margin: 1rem 0; }
+  input, button { font-size: 1rem; padding: .5rem; margin: .25rem 0; }
+  button { cursor: pointer; }
+  .source { background: #f6f6f6; border-radius: 8px; padding: .5rem; margin: .25rem 0; cursor: pointer; }
+  .snippet { display: none; white-space: pre-wrap; }
+  .abstained { color: #8a5a00; }
+  [dir="rtl"] { text-align: right; }
+</style>
+</head>
+<body>
+<h1>LearNova Demo</h1>
+<p>Seeded demo accounts (password <code>demo1234</code>): student1@demo.learnova,
+teacher1@demo.learnova, admin@demo.learnova. Works with
+<code>GENERATION_BACKEND=fake</code> (no API key) or a real key.</p>
+
+<section class="card" id="login-card">
+  <h2>Login</h2>
+  <input id="email" value="student1@demo.learnova" size="32"><br>
+  <input id="password" type="password" value="demo1234" size="32"><br>
+  <button onclick="login()">Login</button>
+  <span id="login-status"></span>
+</section>
+
+<section class="card">
+  <h2>Ask your tutor</h2>
+  <div id="chat"></div>
+  <input id="question" size="60" placeholder="How does photosynthesis work? / كيف يعمل التمثيل الضوئي؟">
+  <button onclick="ask()">Ask</button>
+  <button onclick="roadmap()">Request roadmap</button>
+  <span id="approval"></span>
+</section>
+
+<section class="card">
+  <h2>Teacher: upload lesson PDF</h2>
+  <input type="file" id="lesson-file" accept=".pdf,.txt">
+  <button onclick="upload()">Upload</button>
+  <span id="upload-status"></span>
+</section>
+
+<section class="card">
+  <h2>Analytics</h2>
+  <button onclick="analytics()">Load usage analytics (admin)</button>
+  <pre id="analytics-out"></pre>
+</section>
+
+<script>
+let token = "", sessionId = null;
+const $ = id => document.getElementById(id);
+async function api(path, options = {}) {
+  const res = await fetch(path, {headers: {"Content-Type": "application/json",
+    ...(token ? {Authorization: "Bearer " + token} : {})}, ...options});
+  if (!res.ok) throw new Error(path + " -> " + res.status);
+  return res.json();
+}
+async function login() {
+  try {
+    const data = await api("/api/v1/auth/login", {method: "POST",
+      body: JSON.stringify({email: $("email").value, password: $("password").value})});
+    token = data.access_token || data.token || "";
+    $("login-status").textContent = token ? "Logged in." : "Login response had no token.";
+  } catch (e) { $("login-status").textContent = "Login failed: " + e.message; }
+}
+function renderAnswer(data) {
+  const div = document.createElement("div");
+  div.className = data.abstained ? "abstained" : "";
+  div.textContent = data.message;
+  (data.sources || []).forEach((s, i) => {
+    const src = document.createElement("div");
+    src.className = "source";
+    src.textContent = `[${i + 1}] ${s.lesson_title || s.lesson_id} (page ${s.page ?? "?"})`;
+    const snip = document.createElement("div");
+    snip.className = "snippet"; snip.textContent = s.snippet || "";
+    src.onclick = () => snip.style.display = snip.style.display === "block" ? "none" : "block";
+    src.appendChild(snip); div.appendChild(src);
+  });
+  $("chat").appendChild(div);
+  if (data.needs_approval) {
+    $("approval").innerHTML =
+      `<button onclick="decide(true)">Approve roadmap</button>
+       <button onclick="decide(false)">Deny</button>`;
+  }
+}
+async function ask() {
+  const data = await api("/api/v1/students/chatbot/chat", {method: "POST",
+    body: JSON.stringify({message: $("question").value, session_id: sessionId})});
+  sessionId = data.session_id; renderAnswer(data);
+}
+async function roadmap() {
+  $("question").value = "Make me a roadmap for biology";
+  await ask();
+}
+async function decide(approved) {
+  const action = approved ? "approve" : "deny";
+  const data = await api(`/api/v1/students/chatbot/roadmap/${sessionId}/${action}`,
+    {method: "POST", body: "{}"});
+  $("approval").textContent = data.status + ": " + data.message;
+}
+async function upload() {
+  const file = $("lesson-file").files[0];
+  if (!file) return;
+  const form = new FormData(); form.append("file", file);
+  const res = await fetch("/api/v1/teacher/lessons/upload", {method: "POST",
+    headers: {Authorization: "Bearer " + token}, body: form});
+  $("upload-status").textContent = "Upload -> " + res.status;
+}
+async function analytics() {
+  try {
+    const data = await api("/api/v1/admin/analytics/usage");
+    $("analytics-out").textContent = JSON.stringify(data, null, 2);
+  } catch (e) { $("analytics-out").textContent = e.message; }
+}
+</script>
+</body>
+</html>

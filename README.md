@@ -55,6 +55,22 @@ scripts/            # e.g. create_admin.py
 
 ## Quick Start
 
+### Demo (seeded, fake backend works without an API key)
+
+```bash
+git clone https://github.com/oma452/LearNova.git
+cd LearNova
+cp .env.example .env.docker   # set POSTGRES_HOST=db, REDIS_HOST=redis,
+                              # GENERATION_BACKEND=fake, EMBEDDING_BACKEND=fake,
+                              # EMBEDDING_MODEL_SIZE=256 for the free demo
+docker compose -f Docker/docker-compose.yml --profile demo up --build
+```
+
+Then open http://localhost:8001/demo and log in as
+`student1@demo.learnova` / `demo1234` (also teacher1@ and admin@).
+Ask a lesson question to see cited sources, ask something off-syllabus to
+see abstention, or request a roadmap and approve it.
+
 ### Option A: Docker Compose (full stack)
 
 ```bash
