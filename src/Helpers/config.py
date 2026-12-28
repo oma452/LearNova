@@ -64,7 +64,7 @@ class Settings(BaseSettings):
     RERANKER_ENABLED: bool = False
     RERANKER_MODEL_ID: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
     ADMIN_METRICS_TOKEN: str = ""
-    CHECKPOINTER_BACKEND: str = "redis"  # redis|memory (memory only for tests)
+    CHECKPOINTER_BACKEND: str = "postgres"  # postgres|memory (memory only for tests)
 
     class Config:
         env_file = ".env"

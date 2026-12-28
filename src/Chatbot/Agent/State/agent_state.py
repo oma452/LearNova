@@ -13,9 +13,13 @@ class ChatbotState(TypedDict):
     # Lesson Q&A
     lesson_context: Optional[List[Dict[str, Any]]]
     lesson_response: Optional[str]
+    sources: Optional[List[Dict[str, Any]]]
+    abstained: bool
 
     # Roadmap Generation
     roadmap_approved: Optional[bool]
+    approval_feedback: Optional[str]
+    approval_timestamp: Optional[str]
     roadmap_content: Optional[str]
 
     # Reflection & Quality Control

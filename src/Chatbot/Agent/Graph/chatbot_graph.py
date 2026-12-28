@@ -117,7 +117,7 @@ class ChatbotGraph(BaseGraph):
             logger.error(f"Error extracting MCP tool: {e}")
             return None
 
-    def build_graph(self) -> StateGraph:
+    def build_graph(self, checkpointer=None) -> StateGraph:
         """
         Build the complete chatbot workflow graph.
 
@@ -137,11 +137,17 @@ class ChatbotGraph(BaseGraph):
         # Set entry point
         graph.add_edge(START, GraphNodeType.REQUEST_CLASSIFIER_NODE.value)
 
-        # Add memory saver for checkpoints (human-in-the-loop)
-        memory = MemorySaver()
-
-        # Compile the graph
-        compiled_graph = graph.compile(checkpointer=memory)
+        # Persistent checkpointer (Postgres in production, see
+        # src/Chatbot/checkpointer.py) so roadmap approval can resume
+        # across requests and restarts. MemorySaver is only a fallback
+        # for tests/local runs without a database.
+        if checkpointer is None:
+            logger.warning("No persistent checkpointer supplied; using MemorySaver")
+            checkpointer = MemorySaver()
+        compiled_graph = graph.compile(
+            checkpointer=checkpointer,
+            interrupt_before=[GraphNodeType.HUMAN_APPROVAL_GATE_NODE.value],
+        )
 
         logger.info("Chatbot graph compiled successfully")
         return compiled_graph

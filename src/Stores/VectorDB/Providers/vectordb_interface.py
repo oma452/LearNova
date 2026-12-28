@@ -7,6 +7,10 @@ from pydantic import BaseModel
 class RetrievedDocument(BaseModel):
     text: str
     score: float
+    chunk_id: str = ""
+    lesson_id: str = ""
+    lesson_title: str = ""
+    metadata: dict = {}
 
 
 class VectorDBInterface(ABC):

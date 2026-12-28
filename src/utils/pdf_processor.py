@@ -3,6 +3,7 @@ PDF processing and text chunking utilities for lesson content.
 """
 
 import io
+import re
 from typing import Any, Dict, List, Tuple
 from uuid import UUID
 
@@ -87,10 +88,10 @@ class PDFProcessor:
                 try:
                     page_text = page.extract_text()
                     if page_text.strip():  # Only add non-empty pages
-                        text_content.append(f"--- Page {page_num + 1} ---\\n{page_text}")
+                        text_content.append(f"--- Page {page_num + 1} ---\n{page_text}")
                 except Exception:
                     # Skip problematic pages but continue processing
-                    text_content.append(f"--- Page {page_num + 1} (Error reading page) ---\\n")
+                    text_content.append(f"--- Page {page_num + 1} (Error reading page) ---\n")
                     continue
 
             if not text_content:
@@ -350,6 +351,14 @@ class LessonProcessor:
                     chunk_text=chunk_text,
                 )
 
+                # Page number from the last "--- Page N ---" marker before
+                # this chunk in the extracted text (citations need it).
+                pos = full_text.find(chunk_text[:80])
+                page = None
+                if pos >= 0:
+                    markers = re.findall(r"--- Page (\d+) ---", full_text[: pos + 1])
+                    page = int(markers[-1]) if markers else None
+                chunk_metadata["page"] = page
                 chunk_data_list.append(
                     {
                         "chunk_number": i + 1,

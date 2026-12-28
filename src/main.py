@@ -57,6 +57,14 @@ async def lifespan(app: FastAPI):
         decode_responses=True,
     )
     app.state.redis = redis
+    # Persistent checkpointer for roadmap approval resume (built once).
+    from src.Chatbot.checkpointer import create_checkpointer
+
+    try:
+        app.state.checkpointer = await create_checkpointer(settings)
+    except Exception:
+        logger.exception("Checkpointer unavailable; roadmap approval will not persist")
+        app.state.checkpointer = None
 
     logger.info("--- DB connection established ---")
     yield
