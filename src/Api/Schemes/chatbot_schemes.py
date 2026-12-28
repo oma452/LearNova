@@ -5,7 +5,7 @@ Pydantic models for chatbot-related API requests and responses.
 """
 
 from datetime import datetime
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 from uuid import UUID
 
 from pydantic import BaseModel, validator
@@ -33,6 +33,8 @@ class ChatResponse(BaseModel):
     session_id: str
     request_type: str
     needs_approval: bool
+    sources: List[Dict[str, Any]] = []
+    abstained: bool = False
     metadata: Optional[Dict[str, Any]] = None
     timestamp: datetime
 

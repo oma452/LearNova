@@ -75,6 +75,7 @@ async def chat_with_bot(
             llm_provider=request_obj.app.generation_client,
             redis_client=request_obj.app.state.redis,
             mcp_server=lesson_retrieval_server,
+            checkpointer=getattr(request_obj.app.state, "checkpointer", None),
         )
 
         # Process the chat message
@@ -133,6 +134,7 @@ async def handle_approval(
             llm_provider=request.app.generation_client,
             redis_client=request.app.state.redis,
             mcp_server=mcp_server,
+            checkpointer=getattr(request.app.state, "checkpointer", None),
         )
 
         # Process the approval decision
@@ -187,6 +189,7 @@ async def refresh_chat_session(
             llm_provider=request.app.generation_client,
             redis_client=request.app.state.redis,
             mcp_server=mcp_server,
+            checkpointer=getattr(request.app.state, "checkpointer", None),
         )
 
         # Refresh the session
@@ -203,3 +206,45 @@ async def refresh_chat_session(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail="Failed to refresh chat session",
         )
+
+
+@router.post("/roadmap/{session_id}/approve", response_model=ApprovalResponse)
+async def approve_roadmap(
+    session_id: str,
+    request: Request,
+    current_user: dict = Depends(get_current_user),
+    _: bool = Depends(student_admin_checker),
+    db_session: AsyncSession = Depends(get_db_session),
+):
+    """Approve a pending roadmap; resumes the interrupted graph by session_id."""
+    return await _roadmap_decision(session_id, True, request, db_session)
+
+
+@router.post("/roadmap/{session_id}/deny", response_model=ApprovalResponse)
+async def deny_roadmap(
+    session_id: str,
+    request: Request,
+    current_user: dict = Depends(get_current_user),
+    _: bool = Depends(student_admin_checker),
+    db_session: AsyncSession = Depends(get_db_session),
+):
+    """Deny a pending roadmap; resumes the interrupted graph by session_id."""
+    return await _roadmap_decision(session_id, False, request, db_session)
+
+
+async def _roadmap_decision(session_id, approved, request, db_session):
+    mcp_server = LessonRetrievalServer(
+        llm_client=request.app.embedding_client,
+        vectordb_client=request.app.vectordb_client,
+        session_factory=request.app.state.db_session_factory,
+    )
+    controller = ChatbotController(
+        session=db_session,
+        llm_provider=request.app.generation_client,
+        redis_client=request.app.state.redis,
+        mcp_server=mcp_server,
+        checkpointer=getattr(request.app.state, "checkpointer", None),
+    )
+    return await controller.handle_approval_decision(
+        approval_request=ApprovalRequest(session_id=session_id, approved=approved)
+    )

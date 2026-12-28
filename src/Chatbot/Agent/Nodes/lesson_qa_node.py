@@ -11,6 +11,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from src.Chatbot.Agent.Nodes.base_node import BaseNode
 from src.Chatbot.Agent.Prompts.lesson_prompts import LESSON_QA_PROMPT
 from src.Chatbot.Agent.State.agent_state import ChatbotState
+from src.Chatbot.retrieval import ABSTENTION_AR, ABSTENTION_EN, detect_language
+from src.Helpers.config import get_settings
 from src.Models.repositories.lesson_repository import LessonRepository
 from src.Models.services.classroom_service import ClassRoomService
 from src.Models.services.lesson_service import LessonService
@@ -94,13 +96,19 @@ class LessonQANode(BaseNode):
             # Use MCP tool to retrieve relevant lesson content
             lesson_context = await self._retrieve_lesson_content(user_message, student_lesson_ids)
 
-            if not lesson_context:
-                self.logger.info("No relevant lesson content found")
+            threshold = get_settings().ABSTENTION_THRESHOLD
+            best_score = max(
+                (float(c.get("similarity_score", 0) or 0) for c in lesson_context),
+                default=0.0,
+            )
+            if not lesson_context or best_score < threshold:
+                self.logger.info(f"Abstaining: best retrieval score {best_score:.3f} < {threshold}")
                 state["lesson_response"] = (
-                    "I couldn't find specific information about that topic in your current lessons. "
-                    "Could you try rephrasing your question or ask about a different topic from your coursework?"
+                    ABSTENTION_AR if detect_language(user_message) == "ar" else ABSTENTION_EN
                 )
-                state["lesson_context"] = []
+                state["lesson_context"] = lesson_context
+                state["sources"] = []
+                state["abstained"] = True
                 return state
 
             # Generate response based on lesson context
@@ -117,6 +125,8 @@ class LessonQANode(BaseNode):
             # Update state with results
             state["lesson_context"] = lesson_context
             state["lesson_response"] = lesson_response
+            state["sources"] = [self._source_of(c) for c in lesson_context]
+            state["abstained"] = False
 
             self.logger.info(
                 f"Successfully generated lesson response with {len(lesson_context)} context chunks"
@@ -271,14 +281,23 @@ class LessonQANode(BaseNode):
         formatted_chunks = []
         for i, chunk in enumerate(lesson_context, 1):
             content = chunk.get("content", "").strip()
-            similarity_score = chunk.get("similarity_score", 0)
+            chunk.get("similarity_score", 0)
 
             if content:
-                formatted_chunks.append(
-                    f"Lesson Content {i} (Relevance: {similarity_score:.2f}):\n{content}"
-                )
+                formatted_chunks.append(f"[{i}] {content}")
 
         return "\n\n".join(formatted_chunks)
+
+    @staticmethod
+    def _source_of(chunk: Dict[str, Any]) -> Dict[str, Any]:
+        metadata = chunk.get("metadata") or {}
+        return {
+            "lesson_id": str(chunk.get("lesson_id") or metadata.get("lesson_id") or ""),
+            "lesson_title": chunk.get("lesson_title") or metadata.get("lesson_title") or "",
+            "chunk_id": str(chunk.get("chunk_id") or metadata.get("chunk_id") or ""),
+            "page": chunk.get("page", metadata.get("page")),
+            "snippet": (chunk.get("content") or "")[:240],
+        }
 
     async def _handle_general_lesson_qa(
         self, state: ChatbotState, user_message: str

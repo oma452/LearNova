@@ -25,6 +25,8 @@ from src.Stores.VectorDB.vectordb_factory import VectorDBProviderFactory
 
 # Set up logging
 logging.basicConfig(level=logging.INFO)
+from src.Chatbot.retrieval import normalize_arabic, reciprocal_rank_fusion
+
 logger = logging.getLogger(__name__)
 
 
@@ -165,6 +167,7 @@ class LessonRetrievalServer:
                     logger.warning(f"Collection '{collection_name}' does not exist")
                     return []
 
+                lesson_filter = None
                 # Search with lesson_ids filter if provided
                 if lesson_uuid_ids and len(lesson_uuid_ids) > 0:
                     # Convert UUIDs to strings for the vectordb client
@@ -184,15 +187,58 @@ class LessonRetrievalServer:
                         collection_name=collection_name, vector=embedding_vector, limit=limit
                     )
 
+                # Hybrid retrieval: fuse dense + full-text with RRF (k=60).
+                mode = str(get_settings().RETRIEVAL_MODE).lower()
+                if mode in ("bm25", "hybrid", "hybrid_rerank") and hasattr(
+                    self.vectordb_client, "search_by_text"
+                ):
+                    text_results = await self.vectordb_client.search_by_text(
+                        query=normalize_arabic(query_text.strip()),
+                        limit=limit * 2,
+                        lesson_id=lesson_filter if lesson_uuid_ids else None,
+                    )
+                    if mode == "bm25":
+                        search_results = text_results[:limit]
+                    else:
+                        by_id = {}
+                        dense_rank, text_rank = [], []
+                        for r in search_results:
+                            by_id.setdefault(r.chunk_id, r)
+                            dense_rank.append(r.chunk_id)
+                        for r in text_results:
+                            by_id.setdefault(r.chunk_id, r)
+                            text_rank.append(r.chunk_id)
+                        ids = list(by_id)
+                        fused = reciprocal_rank_fusion(
+                            [
+                                [ids.index(c) for c in dense_rank],
+                                [ids.index(c) for c in text_rank],
+                            ],
+                            k=60,
+                        )
+                        order = sorted(fused, key=lambda i: fused[i], reverse=True)
+                        # Keep the dense score for abstention calibration.
+                        dense_scores = {r.chunk_id: float(r.score) for r in search_results}
+                        search_results = []
+                        for i in order[:limit]:
+                            r = by_id[ids[i]]
+                            r.score = dense_scores.get(r.chunk_id, 0.0)
+                            search_results.append(r)
+                    if mode == "hybrid_rerank" and get_settings().RERANKER_ENABLED:
+                        search_results = self._rerank(query_text, search_results)
+
                 # Convert results to the expected format
                 formatted_results = []
                 for i, result in enumerate(search_results):
+                    metadata = getattr(result, "metadata", {}) or {}
                     formatted_result = {
-                        "lesson_id": "unknown",  # Will be resolved from chunk_id
+                        "lesson_id": getattr(result, "lesson_id", "") or "unknown",
+                        "lesson_title": getattr(result, "lesson_title", ""),
                         "chunk_id": getattr(result, "chunk_id", f"chunk_{i}"),
                         "content": result.text,
                         "similarity_score": float(result.score),
-                        "metadata": getattr(result, "metadata", {}),
+                        "page": metadata.get("page"),
+                        "metadata": metadata,
                     }
                     formatted_results.append(formatted_result)
 
@@ -202,6 +248,17 @@ class LessonRetrievalServer:
             except Exception as e:
                 logger.error(f"Error searching lesson chunks: {e}")
                 return []
+
+    def _rerank(self, query, results):
+        """Optional cross-encoder rerank (off by default, lazy import)."""
+        try:
+            from sentence_transformers import CrossEncoder
+        except ImportError:
+            logger.warning("RERANKER_ENABLED but sentence-transformers not installed")
+            return results
+        model = CrossEncoder(get_settings().RERANKER_MODEL_ID)
+        scores = model.predict([(query, r.text) for r in results])
+        return [r for _, r in sorted(zip(scores, results), key=lambda x: x[0], reverse=True)]
 
     async def search_lesson_content(self, query: str, lesson_ids: list = None, limit: int = 5):
         """

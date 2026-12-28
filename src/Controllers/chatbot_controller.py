@@ -43,6 +43,7 @@ class ChatbotController:
         llm_provider: OpenAIProvider,
         redis_client: aioredis.Redis,
         mcp_server: LessonRetrievalServer,
+        checkpointer=None,
     ):
         """
         Initialize the chatbot controller.
@@ -67,7 +68,7 @@ class ChatbotController:
         )
 
         # Compile the graph
-        self.compiled_graph = self.chatbot_graph.build_graph()
+        self.compiled_graph = self.chatbot_graph.build_graph(checkpointer=checkpointer)
 
         # Initialize session manager
         self.session_manager = ChatSessionManager(redis_client)
@@ -172,6 +173,8 @@ class ChatbotController:
                 session_id=session_id,
                 request_type=result.get("request_type", "unknown"),
                 needs_approval=needs_approval,
+                sources=result.get("sources") or [],
+                abstained=bool(result.get("abstained")),
                 metadata=metadata,
                 timestamp=datetime.now(),
             )
@@ -214,9 +217,8 @@ class ChatbotController:
             # Resume the graph execution with approval decision
             result = None
             try:
-                async for output in self.compiled_graph.astream(
-                    approval_state, config=thread_config
-                ):
+                await self.compiled_graph.aupdate_state(thread_config, approval_state)
+                async for output in self.compiled_graph.astream(None, config=thread_config):
                     if output:
                         result = list(output.values())[-1]
 

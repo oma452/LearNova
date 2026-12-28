@@ -366,9 +366,11 @@ class PGVectorProvider(VectorDBInterface):
                             f"SELECT v.{PgVectorTableSchemeEnums.TEXT.value} as text, "
                             f"1 - (v.{PgVectorTableSchemeEnums.VECTOR.value} <=> :vector) as score, "
                             f"v.{PgVectorTableSchemeEnums.CHUNK_ID.value} as chunk_id, "
-                            f"v.{PgVectorTableSchemeEnums.METADATA.value} as metadata "
+                            f"v.{PgVectorTableSchemeEnums.METADATA.value} as metadata, "
+                            f"lc.lesson_id as lesson_id, l.title as lesson_title "
                             f"FROM {collection_name} v "
                             f"JOIN lesson_chunks lc ON v.{PgVectorTableSchemeEnums.CHUNK_ID.value} = lc.chunk_id "
+                            f"JOIN lessons l ON lc.lesson_id = l.lesson_id "
                             f"WHERE lc.lesson_id IN ({lesson_ids_placeholder}) "
                             f"ORDER BY score DESC "
                             "LIMIT :limit"
@@ -384,9 +386,11 @@ class PGVectorProvider(VectorDBInterface):
                             f"SELECT v.{PgVectorTableSchemeEnums.TEXT.value} as text, "
                             f"1 - (v.{PgVectorTableSchemeEnums.VECTOR.value} <=> :vector) as score, "
                             f"v.{PgVectorTableSchemeEnums.CHUNK_ID.value} as chunk_id, "
-                            f"v.{PgVectorTableSchemeEnums.METADATA.value} as metadata "
+                            f"v.{PgVectorTableSchemeEnums.METADATA.value} as metadata, "
+                            f"lc.lesson_id as lesson_id, l.title as lesson_title "
                             f"FROM {collection_name} v "
                             f"JOIN lesson_chunks lc ON v.{PgVectorTableSchemeEnums.CHUNK_ID.value} = lc.chunk_id "
+                            f"JOIN lessons l ON lc.lesson_id = l.lesson_id "
                             f"WHERE lc.lesson_id = :lesson_id "
                             f"ORDER BY score DESC "
                             "LIMIT :limit"
@@ -412,3 +416,39 @@ class PGVectorProvider(VectorDBInterface):
                 return [
                     RetrievedDocument(text=record.text, score=record.score) for record in records
                 ]
+
+    async def search_by_text(self, query: str, limit: int, lesson_id=None):
+        """PostgreSQL full-text search (tsvector, 'simple' config).
+
+        Arabic normalisation is applied by the caller. Access control:
+        lesson_id allowlist is a bound parameter, applied in WHERE.
+        """
+        params = {"query": query, "limit": int(limit)}
+        where = "lc.search_vector @@ plainto_tsquery('simple', :query)"
+        if lesson_id is not None:
+            ids = list(lesson_id) if isinstance(lesson_id, (list, tuple)) else [lesson_id]
+            placeholders = ",".join(f":lesson_id_{i}" for i in range(len(ids)))
+            where += f" AND lc.lesson_id IN ({placeholders})"
+            for i, lid in enumerate(ids):
+                params[f"lesson_id_{i}"] = str(lid)
+        sql = sql_text(
+            "SELECT lc.chunk_text as text, "
+            "ts_rank(lc.search_vector, plainto_tsquery('simple', :query)) as score, "
+            "lc.chunk_id as chunk_id, lc.chunk_metadata as metadata, "
+            "lc.lesson_id as lesson_id, l.title as lesson_title "
+            "FROM lesson_chunks lc JOIN lessons l ON lc.lesson_id = l.lesson_id "
+            f"WHERE {where} ORDER BY score DESC LIMIT :limit"
+        )
+        async with self.db_client() as session:
+            result = await session.execute(sql, params)
+            return [
+                RetrievedDocument(
+                    text=r.text,
+                    score=float(r.score),
+                    chunk_id=str(r.chunk_id),
+                    lesson_id=str(r.lesson_id),
+                    lesson_title=r.lesson_title or "",
+                    metadata=r.metadata or {},
+                )
+                for r in result.fetchall()
+            ]

@@ -11,16 +11,17 @@ RELEVANT LESSON CONTENT:
 {lesson_context}
 
 INSTRUCTIONS:
-1. Base your answer primarily on the provided lesson content
-2. If the lesson content doesn't fully address the question, use your educational knowledge to supplement
+1. Answer ONLY from the provided lesson content; do not use outside knowledge
+2. Mark every claim with its source number like [1] or [2], matching the numbered content below
 3. Make your explanation clear and appropriate for the student's level
 4. Use examples and analogies when helpful
 5. Encourage further learning and curiosity
-6. If the question cannot be answered with the available content, acknowledge this honestly
+6. If the content does not answer the question, say you could not find it in the student's lessons and suggest asking the teacher
+7. Answer in the same language as the student's question
 
 RESPONSE GUIDELINES:
 - Start by directly addressing the student's question
-- Reference specific information from the lesson content when possible
+- Cite sources with [1], [2] markers; never invent a source number
 - Break down complex concepts into understandable parts
 - Provide practical examples or applications
 - End with encouragement or suggestions for further study
