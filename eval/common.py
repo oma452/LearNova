@@ -79,6 +79,15 @@ def make_backend(name: str):
             lambda prompt: fake.generate_text(prompt),
             {"generation": "fake-extractive", "embedding": "fake-hashed-bow"},
         )
+    if name == "local":
+        from src.Stores.LLM.Providers.local_provider import LocalEmbedderProvider
+
+        local = LocalEmbedderProvider()
+        return (
+            lambda texts: local.embed_text(texts),
+            lambda prompt: local.generate_text(prompt),
+            {"generation": "fake-extractive", "embedding": local.embedding_model_id},
+        )
     if name == "openai":
         api_key = os.environ.get("OPENAI_API_KEY", "")
         if not api_key or api_key == "eval-not-a-real-key":
@@ -98,12 +107,12 @@ def make_backend(name: str):
             lambda prompt: provider.generate_text(prompt),
             {"generation": "gpt-4o-mini", "embedding": "text-embedding-3-small"},
         )
-    raise SystemExit(f"Unknown backend: {name} (expected fake|openai)")
+    raise SystemExit(f"Unknown backend: {name} (expected fake|local|openai)")
 
 
 def estimate_cost(backend: str, n_questions: int, n_chunks: int) -> float:
     """Printed estimate before any run; fake backend is always $0."""
-    if backend == "fake":
+    if backend in ("fake", "local"):
         return 0.0
     embed_tokens = (n_chunks * 120 + n_questions * 20) / 1e6
     gen_in = n_questions * 600 / 1e6
@@ -125,7 +134,7 @@ def enforce_caps(backend, n_questions, n_chunks, max_questions, max_cost_usd, ye
     print(f"Estimated cost: ${cost:.4f} (hard cap ${max_cost_usd:.2f})")
     if cost > max_cost_usd:
         raise SystemExit("Refusing: estimate exceeds --max-cost-usd cap")
-    if backend != "fake" and not yes:
+    if backend not in ("fake", "local") and not yes:
         raise SystemExit("Paid backend: re-run with --yes after checking the estimate")
     return cost
 

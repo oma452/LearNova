@@ -7,6 +7,44 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def honest_notes(retrieval: dict) -> str:
+    """Notes derived from the results themselves, never hand-typed claims."""
+    runs = {(r["chunk_size"], r["mode"]): r["metrics"]["all"] for r in retrieval["runs"]}
+    bm25 = runs[(700, "bm25")]["recall@5"]
+    dense = runs[(700, "dense")]["recall@5"]
+    hybrid = runs[(700, "hybrid")]["recall@5"]
+    if bm25 > hybrid and bm25 > dense:
+        ranking = (
+            f"BM25 (Recall@5 {bm25:.3f}) still beats hybrid ({hybrid:.3f}) and "
+            f"dense ({dense:.3f}) at 700/150 on this set"
+        )
+    elif hybrid >= bm25 and hybrid >= dense:
+        ranking = (
+            f"Hybrid (Recall@5 {hybrid:.3f}) matches or beats BM25 ({bm25:.3f}) "
+            f"and dense ({dense:.3f}) at 700/150 on this set"
+        )
+    else:
+        ranking = (
+            f"Dense (Recall@5 {dense:.3f}) leads hybrid ({hybrid:.3f}) and "
+            f"BM25 ({bm25:.3f}) at 700/150 on this set"
+        )
+    same_chunking = all(
+        runs[(700, mode)] == runs[(400, mode)]
+        for mode in ("dense", "bm25", "hybrid", "hybrid_rerank")
+    )
+    chunking = (
+        "both chunking settings score identically because passages are shorter than one chunk"
+        if same_chunking
+        else "the two chunking settings differ; see the table"
+    )
+    return (
+        f"Honest notes: {ranking}, and {chunking}. Questions share "
+        "vocabulary with gold passages, so scores are an upper bound, and "
+        "the owner review of a 50-question sample is still pending. "
+        "Method and reproduction: [eval/README.md](eval/README.md)."
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--backend", default="fake")
@@ -24,8 +62,16 @@ def main() -> None:
         lines.append(
             "**Fake-backend smoke numbers**: hashed bag-of-words embedder and "
             "extractive generation. They verify the pipeline end to end; they "
-            "are not model quality. The paid OpenAI run is an owner step "
-            "(see `eval/README.md`)."
+            "are not model quality. A free local-embeddings run is available "
+            "with `--backend local` (see `eval/README.md`)."
+        )
+    if args.backend == "local":
+        lines.append(
+            "**Free local run**: real multilingual embeddings on CPU, no API "
+            "key and no cost; generation is still extractive, so answer "
+            "numbers measure the pipeline, not an LLM. Reproduce with "
+            "`pip install -r eval/requirements.txt` then "
+            "`make eval-full BACKEND=local`."
         )
     lines += [
         "",
@@ -50,11 +96,7 @@ def main() -> None:
         f"{answers['latency_p50_ms']} ms / p95 {answers['latency_p95_ms']} ms, "
         f"cost per 1,000 questions ${answers['cost_per_1000_questions_usd']}.",
         "",
-        "Honest notes: BM25 beats dense and hybrid with the fake embedder "
-        "(expected - hashed bag-of-words is lexical), and both chunking "
-        "settings score identically because passages are shorter than one "
-        "chunk. Questions share vocabulary with gold passages, so scores are "
-        "an upper bound. Method and reproduction: [eval/README.md](eval/README.md).",
+        honest_notes(retrieval),
     ]
     table = "\n".join(lines)
     readme = ROOT / "README.md"

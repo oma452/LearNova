@@ -178,7 +178,7 @@ def run(
         "estimated_cost_usd": round(cost, 4),
         "cost_per_1000_questions_usd": round(estimate_cost(backend, 1000, len(corpus)), 4),
         "counts": stats,
-        "judge": "llm-rubric" if backend == "openai" else "token-overlap (fake backend)",
+        "judge": "llm-rubric" if backend == "openai" else "token-overlap (extractive generation)",
     }
     out_dir = Path(__file__).parent / "results" / summary["date"]
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -191,7 +191,7 @@ def run(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--backend", default="fake", choices=["fake", "openai"])
+    parser.add_argument("--backend", default="fake", choices=["fake", "local", "openai"])
     parser.add_argument("--max-questions", type=int, default=250)
     parser.add_argument("--max-cost-usd", type=float, default=1.0)
     parser.add_argument("--limit-questions", type=int, default=None)

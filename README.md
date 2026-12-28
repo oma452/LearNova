@@ -35,23 +35,23 @@ the question, and measured retrieval quality in English and Arabic.
 ## Evaluation
 
 <!-- EVAL-TABLE-START -->
-Measured 2026-12-28 with backend `fake` (embedding `fake-hashed-bow`, generation `fake-extractive`).
-**Fake-backend smoke numbers**: hashed bag-of-words embedder and extractive generation. They verify the pipeline end to end; they are not model quality. The paid OpenAI run is an owner step (see `eval/README.md`).
+Measured 2026-12-28 with backend `local` (embedding `sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, generation `fake-extractive`).
+**Free local run**: real multilingual embeddings on CPU, no API key and no cost; generation is still extractive, so answer numbers measure the pipeline, not an LLM. Reproduce with `pip install -r eval/requirements.txt` then `make eval-full BACKEND=local`.
 
 | Chunking | Mode | Recall@1 | Recall@5 | Recall@10 | MRR@10 | nDCG@10 | R@5 EN | R@5 AR |
 |---|---|---|---|---|---|---|---|---|
-| 700/150 | dense | 0.545 | 0.825 | 0.920 | 0.667 | 0.728 | 0.820 | 0.840 |
+| 700/150 | dense | 0.730 | 0.960 | 0.990 | 0.836 | 0.874 | 0.973 | 0.920 |
 | 700/150 | bm25 | 0.895 | 0.960 | 0.965 | 0.924 | 0.935 | 0.967 | 0.940 |
-| 700/150 | hybrid | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
-| 700/150 | hybrid_rerank | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
-| 400/80 | dense | 0.545 | 0.825 | 0.920 | 0.667 | 0.728 | 0.820 | 0.840 |
+| 700/150 | hybrid | 0.910 | 0.975 | 0.990 | 0.941 | 0.953 | 0.987 | 0.940 |
+| 700/150 | hybrid_rerank | 0.910 | 0.975 | 0.990 | 0.941 | 0.953 | 0.987 | 0.940 |
+| 400/80 | dense | 0.730 | 0.960 | 0.990 | 0.836 | 0.874 | 0.973 | 0.920 |
 | 400/80 | bm25 | 0.895 | 0.960 | 0.965 | 0.924 | 0.935 | 0.967 | 0.940 |
-| 400/80 | hybrid | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
-| 400/80 | hybrid_rerank | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
+| 400/80 | hybrid | 0.910 | 0.975 | 0.990 | 0.941 | 0.953 | 0.987 | 0.940 |
+| 400/80 | hybrid_rerank | 0.910 | 0.975 | 0.990 | 0.941 | 0.953 | 0.987 | 0.940 |
 
-Answers (hybrid, threshold 0.14): correctness 0.306, citation precision 0.538, abstention on unanswerable 0.233, false abstention 0.135, latency p50 0.02 ms / p95 0.04 ms, cost per 1,000 questions $0.0.
+Answers (hybrid, threshold 0.32): correctness 0.349, citation precision 0.633, abstention on unanswerable 0.933, false abstention 0.070, latency p50 0.03 ms / p95 0.04 ms, cost per 1,000 questions $0.0.
 
-Honest notes: BM25 beats dense and hybrid with the fake embedder (expected - hashed bag-of-words is lexical), and both chunking settings score identically because passages are shorter than one chunk. Questions share vocabulary with gold passages, so scores are an upper bound. Method and reproduction: [eval/README.md](eval/README.md).
+Honest notes: Hybrid (Recall@5 0.975) matches or beats BM25 (0.960) and dense (0.960) at 700/150 on this set, and both chunking settings score identically because passages are shorter than one chunk. Questions share vocabulary with gold passages, so scores are an upper bound, and the owner review of a 50-question sample is still pending. Method and reproduction: [eval/README.md](eval/README.md).
 <!-- EVAL-TABLE-END -->
 
 ## Architecture
@@ -158,7 +158,8 @@ commit history does not show who wrote which part.
 - [x] Tests + CI workflow, evaluation harness, demo seed + UI, usage metrics
 - [ ] Owner: activate CI workflow file, record demo GIF/screenshots
 - [ ] Owner: review 50 eval questions,
-      run paid OpenAI eval, create v1.0.0 release, repo settings
+      create v1.0.0 release, repo settings (paid OpenAI eval optional;
+      free local-embeddings eval done 2026-12-28)
 - [ ] Caching; background lesson upload; MCP server creation rework
 - [ ] Student to teacher rating endpoint; `back_populates` in academic_term
 

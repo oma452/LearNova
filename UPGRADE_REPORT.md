@@ -19,35 +19,37 @@ GitHub write approvals used: per phase one branch creation + one snapshot
 push + one PR creation, plus 7 single-file deletions in phase 1 and one
 extra docs push in phase 2. Each approval covered exactly that write.
 
-## Evaluation table (generated, fake backend)
+## Evaluation table (generated, free local embeddings)
 
-Measured 2026-12-28 with backend `fake` (embedding `fake-hashed-bow`,
-generation `fake-extractive`). **Fake-backend smoke numbers**: hashed
-bag-of-words embedder and extractive generation. They verify the pipeline
-end to end; they are not model quality. The paid OpenAI run is an owner
-step (estimated $0.04 for the full set at the list prices in
-`eval/common.py`, hard caps `--max-questions`/`--max-cost-usd`).
+Measured 2026-12-28 with backend `local` (embedding
+`sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2`, generation
+`fake-extractive`). Real multilingual embeddings on CPU, no API key, $0.
+Generation is still extractive, so answer numbers measure the pipeline,
+not an LLM. This supersedes the earlier fake-backend smoke table
+(BM25 0.960 beat hybrid 0.915 there because the fake embedder is lexical);
+an OpenAI run remains optional, not required.
 
 | Chunking | Mode | Recall@1 | Recall@5 | Recall@10 | MRR@10 | nDCG@10 | R@5 EN | R@5 AR |
 |---|---|---|---|---|---|---|---|---|
-| 700/150 | dense | 0.545 | 0.825 | 0.920 | 0.667 | 0.728 | 0.820 | 0.840 |
+| 700/150 | dense | 0.730 | 0.960 | 0.990 | 0.836 | 0.874 | 0.973 | 0.920 |
 | 700/150 | bm25 | 0.895 | 0.960 | 0.965 | 0.924 | 0.935 | 0.967 | 0.940 |
-| 700/150 | hybrid | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
-| 700/150 | hybrid_rerank | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
-| 400/80 | dense | 0.545 | 0.825 | 0.920 | 0.667 | 0.728 | 0.820 | 0.840 |
+| 700/150 | hybrid | 0.910 | 0.975 | 0.990 | 0.941 | 0.953 | 0.987 | 0.940 |
+| 700/150 | hybrid_rerank | 0.910 | 0.975 | 0.990 | 0.941 | 0.953 | 0.987 | 0.940 |
+| 400/80 | dense | 0.730 | 0.960 | 0.990 | 0.836 | 0.874 | 0.973 | 0.920 |
 | 400/80 | bm25 | 0.895 | 0.960 | 0.965 | 0.924 | 0.935 | 0.967 | 0.940 |
-| 400/80 | hybrid | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
-| 400/80 | hybrid_rerank | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
+| 400/80 | hybrid | 0.910 | 0.975 | 0.990 | 0.941 | 0.953 | 0.987 | 0.940 |
+| 400/80 | hybrid_rerank | 0.910 | 0.975 | 0.990 | 0.941 | 0.953 | 0.987 | 0.940 |
 
-Answers (hybrid, calibrated threshold 0.14): correctness 0.306, citation
-precision 0.538, abstention on unanswerable 0.233, false abstention 0.135,
-latency p50 0.02 ms / p95 0.04 ms (in-memory fake), cost $0.
+Answers (hybrid, calibrated threshold 0.32): correctness 0.349, citation
+precision 0.633, abstention on unanswerable 0.933, false abstention 0.070,
+latency p50 0.03 ms / p95 0.05 ms, cost $0. Config default
+`ABSTENTION_THRESHOLD` updated 0.15 -> 0.32 from this calibration.
 
-Honest negatives: BM25 beats dense and hybrid with the fake embedder
-(expected, it is lexical); chunking settings tie because passages fit in
-one chunk; questions share vocabulary with gold passages, so scores are an
+Honest negatives: chunking settings tie because passages fit in one
+chunk; questions share vocabulary with gold passages, so scores are an
 upper bound; hybrid_rerank equals hybrid because the reranker is off by
-default and not installed in the eval run.
+default and not installed in the eval run; dense alone (0.960) does not
+beat BM25 (0.960) on Recall@5, hybrid is what wins.
 
 ## Tests and coverage (measured locally, 2026-12-28)
 
@@ -101,9 +103,11 @@ the working VM):
    green and coverage badge data.
 4. Review a random sample of ≥50 eval questions; do the 30-item manual
    citation check and record judge agreement in `eval/README.md`.
-5. Run the paid eval (`cd eval && python run_retrieval.py --backend openai
-   --yes`, same for answers; est. $0.04, caps apply), regenerate the README
-   table with `--backend openai`, recalibrate the abstention threshold.
+5. ~~Run the paid eval~~ Done free instead on 2026-12-28: local
+   multilingual MiniLM embeddings (`make eval-full BACKEND=local`, $0, no
+   key), README table regenerated, abstention threshold recalibrated
+   0.15 -> 0.32. An OpenAI run remains optional
+   (`--backend openai --yes`, est. $0.04, caps apply).
 6. Record demo GIF + 3 screenshots per `docs/demo.md`; embed in README.
 7. Create GitHub release `v1.0.0` after merging (notes in CHANGELOG.md).
 8. Repo settings: description, topics `rag, langgraph, pgvector, fastapi,
@@ -114,12 +118,14 @@ the working VM):
 
 - Built a reproducible RAG evaluation harness (230 questions: 150 EN,
   50 AR, 30 unanswerable) with hard cost caps; hybrid dense+BM25 retrieval
-  reached Recall@5 0.915 overall (EN 0.920, AR 0.900) on the fake-backend
-  smoke run, with BM25 (0.960) honestly beating the lexical fake embedder's
-  dense mode (0.825) - paid-model run pending.
+  reached Recall@5 0.975 overall (EN 0.987, AR 0.940) with free local
+  multilingual MiniLM embeddings, ahead of BM25 (0.960) and dense (0.960);
+  earlier fake-backend smoke run had BM25 beating the lexical fake
+  embedder, reported honestly at the time.
 - Made a LangGraph tutor trustworthy: per-answer citations with lesson/page
-  provenance, calibrated abstention (threshold 0.14 by Youden-J sweep;
-  false-abstention 13.5% on the smoke run), and enrollment-scoped retrieval
+  provenance, calibrated abstention (threshold 0.32 by Youden-J sweep on
+  the local-embeddings run; abstention on unanswerable 93.3%,
+  false-abstention 7.0%), and enrollment-scoped retrieval
   verified by a cross-classroom access-control test.
 - Fixed human-in-the-loop roadmap approval with a persistent Postgres
   checkpointer (resume across requests, tested), and added privacy-safe

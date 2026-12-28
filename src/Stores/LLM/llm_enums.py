@@ -4,6 +4,7 @@ from enum import Enum
 class LLMEnums(Enum):
     OPENAI = "OPENAI"
     FAKE = "FAKE"
+    LOCAL = "LOCAL"
 
 
 class OpenAIEnums(Enum):

@@ -109,7 +109,7 @@ def render_table(results: dict) -> str:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--backend", default="fake", choices=["fake", "openai"])
+    parser.add_argument("--backend", default="fake", choices=["fake", "local", "openai"])
     parser.add_argument("--max-questions", type=int, default=250)
     parser.add_argument("--max-cost-usd", type=float, default=1.0)
     parser.add_argument("--limit-questions", type=int, default=None)
