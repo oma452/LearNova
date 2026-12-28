@@ -31,3 +31,4 @@ langgraph-checkpoint-postgres==1.0.9
 psycopg[binary,pool]==3.2.3
 python-magic==0.4.27
 mcp[cli]==1.2.0
+prometheus-fastapi-instrumentator==7.0.0

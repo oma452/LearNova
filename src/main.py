@@ -97,6 +97,25 @@ _frontend = _Path(__file__).resolve().parents[1] / "frontend"
 if _frontend.is_dir():
     app.mount("/demo", _StaticFiles(directory=_frontend, html=True), name="demo")
 
+# Prometheus metrics, protected by ADMIN_METRICS_TOKEN when set.
+try:
+    from prometheus_fastapi_instrumentator import Instrumentator
+
+    Instrumentator().instrument(app).expose(app, endpoint="/metrics", include_in_schema=False)
+except ImportError:
+    logger.warning("prometheus-fastapi-instrumentator not installed; /metrics disabled")
+
+
+@app.middleware("http")
+async def _guard_metrics(request, call_next):
+    if request.url.path == "/metrics" and settings.ADMIN_METRICS_TOKEN:
+        if request.headers.get("x-admin-token") != settings.ADMIN_METRICS_TOKEN:
+            from fastapi.responses import JSONResponse
+
+            return JSONResponse({"detail": "Forbidden"}, status_code=403)
+    return await call_next(request)
+
+
 # Include routers
 app.include_router(auth_router)
 app.include_router(admin_router)

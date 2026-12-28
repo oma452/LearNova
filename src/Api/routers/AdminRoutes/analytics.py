@@ -119,3 +119,11 @@ async def delete_analytics_report(report_id: UUID, session: AsyncSession = Depen
     return {
         "message": "Analytics report deleted successfully" if result else "Failed to delete report"
     }
+
+
+@router.get("/usage", dependencies=[Depends(admin_required)])
+async def get_usage_analytics(session: AsyncSession = Depends(get_db_session)):
+    """Aggregate usage metrics (counts/rates only, no personal data)."""
+    from src.Models.services.usage_metrics_service import usage_aggregates
+
+    return await usage_aggregates(session)
