@@ -80,7 +80,7 @@ def upgrade() -> None:
     op.create_index(
         op.f("ix_teacher_ratings_term_id"), "teacher_ratings", ["term_id"], unique=False
     )
-    op.drop_table("lesson_vectors")
+    op.drop_table("lesson_vectors", if_exists=True)
     # ### end Alembic commands ###
 
 
