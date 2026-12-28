@@ -223,11 +223,17 @@ def upgrade() -> None:
         ["student_id", "practice_id"],
         unique=True,
     )
-    op.drop_index("ixz_celery_task_id", table_name="celery_task_executions")
-    op.drop_index("ixz_task_execution_completed_at", table_name="celery_task_executions")
-    op.drop_index("ixz_task_execution_started_at", table_name="celery_task_executions")
-    op.drop_index("ixz_task_execution_status", table_name="celery_task_executions")
-    op.drop_index("ixz_task_name_args_celery_hash", table_name="celery_task_executions")
+    op.drop_index("ixz_celery_task_id", table_name="celery_task_executions", if_exists=True)
+    op.drop_index(
+        "ixz_task_execution_completed_at", table_name="celery_task_executions", if_exists=True
+    )
+    op.drop_index(
+        "ixz_task_execution_started_at", table_name="celery_task_executions", if_exists=True
+    )
+    op.drop_index("ixz_task_execution_status", table_name="celery_task_executions", if_exists=True)
+    op.drop_index(
+        "ixz_task_name_args_celery_hash", table_name="celery_task_executions", if_exists=True
+    )
     op.drop_table("celery_task_executions")
     op.create_index("ix_classroom_term_id", "classrooms", ["term_id"], unique=False)
     # ### end Alembic commands ###
