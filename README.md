@@ -93,6 +93,28 @@ Endpoints live under `/api/v1/auth/`: `sign-up`, `login`, `logout`, `verify-emai
 
 Users get human-readable role-based IDs (students `22xxx`, teachers `11xxx`, parents `P22xxx`, admins `ADMINxxx`).
 
+## Evaluation
+
+<!-- EVAL-TABLE-START -->
+Measured 2026-12-28 with backend `fake` (embedding `fake-hashed-bow`, generation `fake-extractive`).
+**Fake-backend smoke numbers**: hashed bag-of-words embedder and extractive generation. They verify the pipeline end to end; they are not model quality. The paid OpenAI run is an owner step (see `eval/README.md`).
+
+| Chunking | Mode | Recall@1 | Recall@5 | Recall@10 | MRR@10 | nDCG@10 | R@5 EN | R@5 AR |
+|---|---|---|---|---|---|---|---|---|
+| 700/150 | dense | 0.545 | 0.825 | 0.920 | 0.667 | 0.728 | 0.820 | 0.840 |
+| 700/150 | bm25 | 0.895 | 0.960 | 0.965 | 0.924 | 0.935 | 0.967 | 0.940 |
+| 700/150 | hybrid | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
+| 700/150 | hybrid_rerank | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
+| 400/80 | dense | 0.545 | 0.825 | 0.920 | 0.667 | 0.728 | 0.820 | 0.840 |
+| 400/80 | bm25 | 0.895 | 0.960 | 0.965 | 0.924 | 0.935 | 0.967 | 0.940 |
+| 400/80 | hybrid | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
+| 400/80 | hybrid_rerank | 0.755 | 0.915 | 0.965 | 0.827 | 0.860 | 0.920 | 0.900 |
+
+Answers (hybrid, threshold 0.14): correctness 0.306, citation precision 0.538, abstention on unanswerable 0.233, false abstention 0.135, latency p50 0.02 ms / p95 0.04 ms, cost per 1,000 questions $0.0.
+
+Honest notes: BM25 beats dense and hybrid with the fake embedder (expected - hashed bag-of-words is lexical), and both chunking settings score identically because passages are shorter than one chunk. Questions share vocabulary with gold passages, so scores are an upper bound. Method and reproduction: [eval/README.md](eval/README.md).
+<!-- EVAL-TABLE-END -->
+
 ## Roadmap / Known Issues
 
 - [ ] Use Redis for the chatbot memory saver

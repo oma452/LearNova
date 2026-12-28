@@ -1,0 +1,1419 @@
+{
+  "summary": {
+    "backend": "fake",
+    "models": {
+      "generation": "fake-extractive",
+      "embedding": "fake-hashed-bow"
+    },
+    "date": "2026-12-28",
+    "mode": "hybrid",
+    "threshold": 0.14,
+    "calibration": {
+      "threshold": 0.14,
+      "f1": 0.0983,
+      "precision": 0.2059,
+      "recall": 0.2333,
+      "false_abstention_rate": 0.135
+    },
+    "answer_correctness": 0.3064,
+    "citation_precision": 0.5376,
+    "abstention_rate_unanswerable": 0.2333,
+    "false_abstention_rate": 0.135,
+    "latency_p50_ms": 0.02,
+    "latency_p95_ms": 0.04,
+    "estimated_cost_usd": 0.0,
+    "cost_per_1000_questions_usd": 0.0,
+    "counts": {
+      "answerable": 200,
+      "correct": 53,
+      "citations": 519,
+      "citations_supported": 279,
+      "unanswerable": 30,
+      "abstained_unanswerable": 7,
+      "false_abstentions": 27
+    },
+    "judge": "token-overlap (fake backend)"
+  },
+  "records": [
+    {
+      "id": "en-01-q1",
+      "abstained": false,
+      "best_dense_score": 0.2917,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] Power stations burn fuel to heat water into steam that spins turbines. [2]"
+    },
+    {
+      "id": "en-01-q2",
+      "abstained": false,
+      "best_dense_score": 0.2132,
+      "answer": ". [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [1] Magnets have north and south poles, and like poles repel while opposite poles attract. [2]"
+    },
+    {
+      "id": "en-01-q3",
+      "abstained": false,
+      "best_dense_score": 0.3674,
+      "answer": ". [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [1] A habitat is where an organism lives, and a population is all the members of one species there. [2]"
+    },
+    {
+      "id": "en-01-q4",
+      "abstained": false,
+      "best_dense_score": 0.1945,
+      "answer": ". [1] Plants need mineral ions from the soil, including nitrates for making proteins. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-01-q5",
+      "abstained": false,
+      "best_dense_score": 0.3133,
+      "answer": ". [1] Waves transfer energy without transferring matter. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-02-q1",
+      "abstained": false,
+      "best_dense_score": 0.3812,
+      "answer": ". [1] Cellular respiration releases energy from glucose inside mitochondria. [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they move freely. ["
+    },
+    {
+      "id": "en-02-q2",
+      "abstained": false,
+      "best_dense_score": 0.1833,
+      "answer": ". [1] Cellular respiration releases energy from glucose inside mitochondria. [1] Power stations burn fuel to heat water into steam that spins turbines. [2]"
+    },
+    {
+      "id": "en-02-q3",
+      "abstained": false,
+      "best_dense_score": 0.2449,
+      "answer": ". [1] Cellular respiration releases energy from glucose inside mitochondria. [1] In a chemical reaction, atoms are rearranged but never created or destroyed, so mass is conserved. [2]"
+    },
+    {
+      "id": "en-02-q4",
+      "abstained": true,
+      "best_dense_score": 0.1021,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-02-q5",
+      "abstained": false,
+      "best_dense_score": 0.3638,
+      "answer": ". [1] Cellular respiration releases energy from glucose inside mitochondria. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-03-q1",
+      "abstained": false,
+      "best_dense_score": 0.4486,
+      "answer": ". [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-03-q2",
+      "abstained": false,
+      "best_dense_score": 0.1667,
+      "answer": ". [1] Igneous rocks form when magma cools and solidifies. [1] Pathogens such as bacteria and viruses cause infectious disease. [2]"
+    },
+    {
+      "id": "en-03-q3",
+      "abstained": false,
+      "best_dense_score": 0.1491,
+      "answer": ". [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [1] Cellular respiration releases energy from glucose inside mitochondria. [2]"
+    },
+    {
+      "id": "en-03-q4",
+      "abstained": false,
+      "best_dense_score": 0.5383,
+      "answer": ". [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [1] The periodic table arranges elements by atomic number into groups and periods. [2]"
+    },
+    {
+      "id": "en-03-q5",
+      "abstained": false,
+      "best_dense_score": 0.189,
+      "answer": ". [1] Power stations burn fuel to heat water into steam that spins turbines. [1] A habitat is where an organism lives, and a population is all the members of one species there. [2]"
+    },
+    {
+      "id": "en-04-q1",
+      "abstained": true,
+      "best_dense_score": 0.1132,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-04-q2",
+      "abstained": false,
+      "best_dense_score": 0.1905,
+      "answer": ". [1] A force is a push or a pull measured in newtons. [1] Power stations burn fuel to heat water into steam that spins turbines. [2]"
+    },
+    {
+      "id": "en-04-q3",
+      "abstained": false,
+      "best_dense_score": 0.1712,
+      "answer": ". [1] A force is a push or a pull measured in newtons. [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [2]"
+    },
+    {
+      "id": "en-04-q4",
+      "abstained": false,
+      "best_dense_score": 0.2134,
+      "answer": ". [1] Fossil fuels such as coal and gas are non-renewable and release carbon dioxide when burned. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-04-q5",
+      "abstained": false,
+      "best_dense_score": 0.2074,
+      "answer": ". [1] A force is a push or a pull measured in newtons. [1] Neurones carry electrical impulses around the body. [2]"
+    },
+    {
+      "id": "en-05-q1",
+      "abstained": false,
+      "best_dense_score": 0.2543,
+      "answer": ". [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [1] A habitat is where an organism lives, and a population is all the members of one species there. [2]"
+    },
+    {
+      "id": "en-05-q2",
+      "abstained": false,
+      "best_dense_score": 0.5307,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they"
+    },
+    {
+      "id": "en-05-q3",
+      "abstained": false,
+      "best_dense_score": 0.2858,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-05-q4",
+      "abstained": false,
+      "best_dense_score": 0.4596,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-05-q5",
+      "abstained": false,
+      "best_dense_score": 0.4158,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] Digestion breaks large food molecules into small soluble ones. [2]"
+    },
+    {
+      "id": "en-06-q1",
+      "abstained": false,
+      "best_dense_score": 0.305,
+      "answer": ". [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they move freely. [1] DNA is a double helix that carries genes, which are sections coding for "
+    },
+    {
+      "id": "en-06-q2",
+      "abstained": false,
+      "best_dense_score": 0.3758,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] The periodic table arranges elements by atomic number into groups and periods. [2]"
+    },
+    {
+      "id": "en-06-q3",
+      "abstained": false,
+      "best_dense_score": 0.2789,
+      "answer": ". [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [1] Filtration separates an insoluble solid from a liquid. [2]"
+    },
+    {
+      "id": "en-06-q4",
+      "abstained": false,
+      "best_dense_score": 0.239,
+      "answer": ". [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [1] Enzymes are biological catalysts made of protein with a specific active site shape. [2]"
+    },
+    {
+      "id": "en-06-q5",
+      "abstained": false,
+      "best_dense_score": 0.3984,
+      "answer": ". [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [1] DNA is a double helix that carries genes, which are sections coding for proteins. [2]"
+    },
+    {
+      "id": "en-07-q1",
+      "abstained": false,
+      "best_dense_score": 0.3462,
+      "answer": ". [1] Acids have a pH below 7 and alkalis have a pH above 7, while neutral solutions are pH 7. [1] Enzymes are biological catalysts made of protein with a specific active site shape. [2]"
+    },
+    {
+      "id": "en-07-q2",
+      "abstained": false,
+      "best_dense_score": 0.1759,
+      "answer": ". [1] Cellular respiration releases energy from glucose inside mitochondria. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-07-q3",
+      "abstained": false,
+      "best_dense_score": 0.3029,
+      "answer": ". [1] Acids have a pH below 7 and alkalis have a pH above 7, while neutral solutions are pH 7. [1] Filtration separates an insoluble solid from a liquid. [2]"
+    },
+    {
+      "id": "en-07-q4",
+      "abstained": false,
+      "best_dense_score": 0.3674,
+      "answer": ". [1] Waves transfer energy without transferring matter. [1] Enzymes are biological catalysts made of protein with a specific active site shape. [2]"
+    },
+    {
+      "id": "en-07-q5",
+      "abstained": false,
+      "best_dense_score": 0.3887,
+      "answer": ". [1] Acids have a pH below 7 and alkalis have a pH above 7, while neutral solutions are pH 7. [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [2]"
+    },
+    {
+      "id": "en-08-q1",
+      "abstained": true,
+      "best_dense_score": 0.1127,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-08-q2",
+      "abstained": true,
+      "best_dense_score": 0.1305,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-08-q3",
+      "abstained": false,
+      "best_dense_score": 0.1957,
+      "answer": ". [1] Digestion breaks large food molecules into small soluble ones. [1] Pathogens such as bacteria and viruses cause infectious disease. [2]"
+    },
+    {
+      "id": "en-08-q4",
+      "abstained": false,
+      "best_dense_score": 0.3674,
+      "answer": ". [1] Digestion breaks large food molecules into small soluble ones. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-08-q5",
+      "abstained": false,
+      "best_dense_score": 0.1833,
+      "answer": ". [1] A habitat is where an organism lives, and a population is all the members of one species there. [1] Digestion breaks large food molecules into small soluble ones. [2]"
+    },
+    {
+      "id": "en-09-q1",
+      "abstained": false,
+      "best_dense_score": 0.3397,
+      "answer": ". [1] A habitat is where an organism lives, and a population is all the members of one species there. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-09-q2",
+      "abstained": false,
+      "best_dense_score": 0.1627,
+      "answer": ". [1] A habitat is where an organism lives, and a population is all the members of one species there. [1] Digestion breaks large food molecules into small soluble ones. [2]"
+    },
+    {
+      "id": "en-09-q3",
+      "abstained": true,
+      "best_dense_score": 0.1191,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-09-q4",
+      "abstained": false,
+      "best_dense_score": 0.3397,
+      "answer": ". [1] A habitat is where an organism lives, and a population is all the members of one species there. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-09-q5",
+      "abstained": false,
+      "best_dense_score": 0.3466,
+      "answer": ". [1] A habitat is where an organism lives, and a population is all the members of one species there. [1] Enzymes are biological catalysts made of protein with a specific active site shape. [2]"
+    },
+    {
+      "id": "en-10-q1",
+      "abstained": false,
+      "best_dense_score": 0.1987,
+      "answer": ". [1] Conduction transfers heat through solids by vibrating particles. [1] Waves transfer energy without transferring matter. [2]"
+    },
+    {
+      "id": "en-10-q2",
+      "abstained": true,
+      "best_dense_score": 0.0577,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-10-q3",
+      "abstained": false,
+      "best_dense_score": 0.3286,
+      "answer": ". [1] Waves transfer energy without transferring matter. [1] Light travels in straight lines and reflects off surfaces with equal angles of incidence and reflection. [2]"
+    },
+    {
+      "id": "en-10-q4",
+      "abstained": false,
+      "best_dense_score": 0.2667,
+      "answer": ". [1] Waves transfer energy without transferring matter. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-10-q5",
+      "abstained": false,
+      "best_dense_score": 0.2828,
+      "answer": ". [1] Waves transfer energy without transferring matter. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-11-q1",
+      "abstained": false,
+      "best_dense_score": 0.5394,
+      "answer": ". [1] Magnets have north and south poles, and like poles repel while opposite poles attract. [1] Igneous rocks form when magma cools and solidifies. [2]"
+    },
+    {
+      "id": "en-11-q2",
+      "abstained": false,
+      "best_dense_score": 0.3693,
+      "answer": ". [1] Magnets have north and south poles, and like poles repel while opposite poles attract. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-11-q3",
+      "abstained": false,
+      "best_dense_score": 0.1789,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-11-q4",
+      "abstained": false,
+      "best_dense_score": 0.3015,
+      "answer": ". [1] Magnets have north and south poles, and like poles repel while opposite poles attract. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-11-q5",
+      "abstained": true,
+      "best_dense_score": 0.1185,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-12-q1",
+      "abstained": false,
+      "best_dense_score": 0.3405,
+      "answer": ". [1] The periodic table arranges elements by atomic number into groups and periods. [1] DNA is a double helix that carries genes, which are sections coding for proteins. [2]"
+    },
+    {
+      "id": "en-12-q2",
+      "abstained": false,
+      "best_dense_score": 0.364,
+      "answer": ". [1] The periodic table arranges elements by atomic number into groups and periods. [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [2]"
+    },
+    {
+      "id": "en-12-q3",
+      "abstained": false,
+      "best_dense_score": 0.1966,
+      "answer": ". [1] The periodic table arranges elements by atomic number into groups and periods. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-12-q4",
+      "abstained": false,
+      "best_dense_score": 0.2692,
+      "answer": ". [1] The periodic table arranges elements by atomic number into groups and periods. [1] DNA is a double helix that carries genes, which are sections coding for proteins. [2]"
+    },
+    {
+      "id": "en-12-q5",
+      "abstained": false,
+      "best_dense_score": 0.344,
+      "answer": ". [1] The periodic table arranges elements by atomic number into groups and periods. [1] Neurones carry electrical impulses around the body. [2]"
+    },
+    {
+      "id": "en-13-q1",
+      "abstained": false,
+      "best_dense_score": 0.3682,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [2]"
+    },
+    {
+      "id": "en-13-q2",
+      "abstained": false,
+      "best_dense_score": 0.3682,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [2]"
+    },
+    {
+      "id": "en-13-q3",
+      "abstained": false,
+      "best_dense_score": 0.3758,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [2]"
+    },
+    {
+      "id": "en-13-q4",
+      "abstained": false,
+      "best_dense_score": 0.2683,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [2]"
+    },
+    {
+      "id": "en-13-q5",
+      "abstained": false,
+      "best_dense_score": 0.2697,
+      "answer": ". [1] Magnets have north and south poles, and like poles repel while opposite poles attract. [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [2]"
+    },
+    {
+      "id": "en-14-q1",
+      "abstained": false,
+      "best_dense_score": 0.2369,
+      "answer": ". [1] Conduction transfers heat through solids by vibrating particles. [1] Filtration separates an insoluble solid from a liquid. [2]"
+    },
+    {
+      "id": "en-14-q2",
+      "abstained": false,
+      "best_dense_score": 0.2646,
+      "answer": ". [1] Conduction transfers heat through solids by vibrating particles. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-14-q3",
+      "abstained": false,
+      "best_dense_score": 0.3244,
+      "answer": ". [1] Conduction transfers heat through solids by vibrating particles. [1] Waves transfer energy without transferring matter. [2]"
+    },
+    {
+      "id": "en-14-q4",
+      "abstained": false,
+      "best_dense_score": 0.2369,
+      "answer": ". [1] Conduction transfers heat through solids by vibrating particles. [1] Plants need mineral ions from the soil, including nitrates for making proteins. [2]"
+    },
+    {
+      "id": "en-14-q5",
+      "abstained": false,
+      "best_dense_score": 0.2449,
+      "answer": ". [1] Conduction transfers heat through solids by vibrating particles. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-15-q1",
+      "abstained": false,
+      "best_dense_score": 0.5615,
+      "answer": ". [1] The heart pumps blood around the body in a double circulation. [1] Neurones carry electrical impulses around the body. [2]"
+    },
+    {
+      "id": "en-15-q2",
+      "abstained": false,
+      "best_dense_score": 0.2185,
+      "answer": ". [1] The heart pumps blood around the body in a double circulation. [1] Igneous rocks form when magma cools and solidifies. [2]"
+    },
+    {
+      "id": "en-15-q3",
+      "abstained": true,
+      "best_dense_score": 0.1291,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-15-q4",
+      "abstained": false,
+      "best_dense_score": 0.2185,
+      "answer": ". [1] The heart pumps blood around the body in a double circulation. [1] DNA is a double helix that carries genes, which are sections coding for proteins. [2]"
+    },
+    {
+      "id": "en-15-q5",
+      "abstained": true,
+      "best_dense_score": 0.1093,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-16-q1",
+      "abstained": false,
+      "best_dense_score": 0.1957,
+      "answer": ". [1] Plants need mineral ions from the soil, including nitrates for making proteins. [1] Pathogens such as bacteria and viruses cause infectious disease. [2]"
+    },
+    {
+      "id": "en-16-q2",
+      "abstained": false,
+      "best_dense_score": 0.2946,
+      "answer": ". [1] Plants need mineral ions from the soil, including nitrates for making proteins. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-16-q3",
+      "abstained": false,
+      "best_dense_score": 0.2946,
+      "answer": ". [1] Plants need mineral ions from the soil, including nitrates for making proteins. [1] Conduction transfers heat through solids by vibrating particles. [2]"
+    },
+    {
+      "id": "en-16-q4",
+      "abstained": false,
+      "best_dense_score": 0.384,
+      "answer": ". [1] Neurones carry electrical impulses around the body. [1] Plants need mineral ions from the soil, including nitrates for making proteins. [2]"
+    },
+    {
+      "id": "en-16-q5",
+      "abstained": false,
+      "best_dense_score": 0.1443,
+      "answer": ". [1] Plants need mineral ions from the soil, including nitrates for making proteins. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-17-q1",
+      "abstained": false,
+      "best_dense_score": 0.4404,
+      "answer": ". [1] In a chemical reaction, atoms are rearranged but never created or destroyed, so mass is conserved. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-17-q2",
+      "abstained": true,
+      "best_dense_score": 0.1021,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-17-q3",
+      "abstained": false,
+      "best_dense_score": 0.2532,
+      "answer": ". [1] A force is a push or a pull measured in newtons. [1] In a chemical reaction, atoms are rearranged but never created or destroyed, so mass is conserved. [2]"
+    },
+    {
+      "id": "en-17-q4",
+      "abstained": false,
+      "best_dense_score": 0.55,
+      "answer": ". [1] In a chemical reaction, atoms are rearranged but never created or destroyed, so mass is conserved. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-17-q5",
+      "abstained": false,
+      "best_dense_score": 0.1443,
+      "answer": ". [1] In a chemical reaction, atoms are rearranged but never created or destroyed, so mass is conserved. [1] Enzymes are biological catalysts made of protein with a specific active site shape. [2]"
+    },
+    {
+      "id": "en-18-q1",
+      "abstained": false,
+      "best_dense_score": 0.4483,
+      "answer": ". [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they move freely. [1] In a chemical reaction, atoms are rearranged but never created or destro"
+    },
+    {
+      "id": "en-18-q2",
+      "abstained": false,
+      "best_dense_score": 0.21,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] A habitat is where an organism lives, and a population is all the members of one species there. [2]"
+    },
+    {
+      "id": "en-18-q3",
+      "abstained": false,
+      "best_dense_score": 0.2697,
+      "answer": ". [1] Pressure equals force divided by area, measured in pascals. [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they move freely. [2]"
+    },
+    {
+      "id": "en-18-q4",
+      "abstained": false,
+      "best_dense_score": 0.1929,
+      "answer": ". [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they move freely. [1] Cellular respiration releases energy from glucose inside mitochondria. ["
+    },
+    {
+      "id": "en-18-q5",
+      "abstained": false,
+      "best_dense_score": 0.3799,
+      "answer": ". [1] Filtration separates an insoluble solid from a liquid. [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they move freely. [2]"
+    },
+    {
+      "id": "en-19-q1",
+      "abstained": false,
+      "best_dense_score": 0.197,
+      "answer": ". [1] DNA is a double helix that carries genes, which are sections coding for proteins. [1] Enzymes are biological catalysts made of protein with a specific active site shape. [2]"
+    },
+    {
+      "id": "en-19-q2",
+      "abstained": false,
+      "best_dense_score": 0.3714,
+      "answer": ". [1] DNA is a double helix that carries genes, which are sections coding for proteins. [1] Pathogens such as bacteria and viruses cause infectious disease. [2]"
+    },
+    {
+      "id": "en-19-q3",
+      "abstained": false,
+      "best_dense_score": 0.2,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] A habitat is where an organism lives, and a population is all the members of one species there. [2]"
+    },
+    {
+      "id": "en-19-q4",
+      "abstained": false,
+      "best_dense_score": 0.3939,
+      "answer": ". [1] DNA is a double helix that carries genes, which are sections coding for proteins. [1] Fossil fuels such as coal and gas are non-renewable and release carbon dioxide when burned. [2]"
+    },
+    {
+      "id": "en-19-q5",
+      "abstained": false,
+      "best_dense_score": 0.2494,
+      "answer": ". [1] Light travels in straight lines and reflects off surfaces with equal angles of incidence and reflection. [1] Acids have a pH below 7 and alkalis have a pH above 7, while neutral solutions are pH"
+    },
+    {
+      "id": "en-20-q1",
+      "abstained": false,
+      "best_dense_score": 0.3659,
+      "answer": ". [1] Fossil fuels such as coal and gas are non-renewable and release carbon dioxide when burned. [1] DNA is a double helix that carries genes, which are sections coding for proteins. [2]"
+    },
+    {
+      "id": "en-20-q2",
+      "abstained": false,
+      "best_dense_score": 0.3038,
+      "answer": ". [1] Fossil fuels such as coal and gas are non-renewable and release carbon dioxide when burned. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-20-q3",
+      "abstained": true,
+      "best_dense_score": 0.1045,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-20-q4",
+      "abstained": true,
+      "best_dense_score": 0.0943,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-20-q5",
+      "abstained": false,
+      "best_dense_score": 0.3001,
+      "answer": ". [1] Cellular respiration releases energy from glucose inside mitochondria. [1] Fossil fuels such as coal and gas are non-renewable and release carbon dioxide when burned. [2]"
+    },
+    {
+      "id": "en-21-q1",
+      "abstained": false,
+      "best_dense_score": 0.225,
+      "answer": ". [1] Speed equals distance divided by time. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-21-q2",
+      "abstained": false,
+      "best_dense_score": 0.4681,
+      "answer": ". [1] Speed equals distance divided by time. [1] Light travels in straight lines and reflects off surfaces with equal angles of incidence and reflection. [2]"
+    },
+    {
+      "id": "en-21-q3",
+      "abstained": false,
+      "best_dense_score": 0.2406,
+      "answer": ". [1] A force is a push or a pull measured in newtons. [1] In a chemical reaction, atoms are rearranged but never created or destroyed, so mass is conserved. [2]"
+    },
+    {
+      "id": "en-21-q4",
+      "abstained": false,
+      "best_dense_score": 0.1936,
+      "answer": ". [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-21-q5",
+      "abstained": false,
+      "best_dense_score": 0.2516,
+      "answer": ". [1] Speed equals distance divided by time. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-22-q1",
+      "abstained": false,
+      "best_dense_score": 0.4,
+      "answer": ". [1] Filtration separates an insoluble solid from a liquid. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-22-q2",
+      "abstained": false,
+      "best_dense_score": 0.4041,
+      "answer": ". [1] Filtration separates an insoluble solid from a liquid. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-22-q3",
+      "abstained": true,
+      "best_dense_score": 0.0707,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-22-q4",
+      "abstained": false,
+      "best_dense_score": 0.1414,
+      "answer": ". [1] Filtration separates an insoluble solid from a liquid. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-22-q5",
+      "abstained": false,
+      "best_dense_score": 0.2887,
+      "answer": ". [1] Filtration separates an insoluble solid from a liquid. [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [2]"
+    },
+    {
+      "id": "en-23-q1",
+      "abstained": true,
+      "best_dense_score": 0.127,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-23-q2",
+      "abstained": false,
+      "best_dense_score": 0.192,
+      "answer": ". [1] Neurones carry electrical impulses around the body. [1] Cellular respiration releases energy from glucose inside mitochondria. [2]"
+    },
+    {
+      "id": "en-23-q3",
+      "abstained": false,
+      "best_dense_score": 0.2592,
+      "answer": ". [1] Neurones carry electrical impulses around the body. [1] Power stations burn fuel to heat water into steam that spins turbines. [2]"
+    },
+    {
+      "id": "en-23-q4",
+      "abstained": false,
+      "best_dense_score": 0.197,
+      "answer": ". [1] DNA is a double helix that carries genes, which are sections coding for proteins. [1] Enzymes are biological catalysts made of protein with a specific active site shape. [2]"
+    },
+    {
+      "id": "en-23-q5",
+      "abstained": false,
+      "best_dense_score": 0.3581,
+      "answer": ". [1] Light travels in straight lines and reflects off surfaces with equal angles of incidence and reflection. [1] A force is a push or a pull measured in newtons. [2]"
+    },
+    {
+      "id": "en-24-q1",
+      "abstained": false,
+      "best_dense_score": 0.3371,
+      "answer": ". [1] Pressure equals force divided by area, measured in pascals. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-24-q2",
+      "abstained": false,
+      "best_dense_score": 0.2023,
+      "answer": ". [1] Pressure equals force divided by area, measured in pascals. [1] The heart pumps blood around the body in a double circulation. [2]"
+    },
+    {
+      "id": "en-24-q3",
+      "abstained": false,
+      "best_dense_score": 0.2202,
+      "answer": ". [1] Pressure equals force divided by area, measured in pascals. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-24-q4",
+      "abstained": false,
+      "best_dense_score": 0.3568,
+      "answer": ". [1] Pressure equals force divided by area, measured in pascals. [1] Filtration separates an insoluble solid from a liquid. [2]"
+    },
+    {
+      "id": "en-24-q5",
+      "abstained": false,
+      "best_dense_score": 0.2697,
+      "answer": ". [1] Pressure equals force divided by area, measured in pascals. [1] The heart pumps blood around the body in a double circulation. [2]"
+    },
+    {
+      "id": "en-25-q1",
+      "abstained": false,
+      "best_dense_score": 0.5006,
+      "answer": ". [1] Ionic bonding transfers electrons from metals to non-metals, forming charged ions that attract. [1] Digestion breaks large food molecules into small soluble ones. [2]"
+    },
+    {
+      "id": "en-25-q2",
+      "abstained": false,
+      "best_dense_score": 0.3962,
+      "answer": ". [1] Ionic bonding transfers electrons from metals to non-metals, forming charged ions that attract. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-25-q3",
+      "abstained": false,
+      "best_dense_score": 0.2962,
+      "answer": ". [1] Ionic bonding transfers electrons from metals to non-metals, forming charged ions that attract. [1] Enzymes are biological catalysts made of protein with a specific active site shape. [2]"
+    },
+    {
+      "id": "en-25-q4",
+      "abstained": false,
+      "best_dense_score": 0.3278,
+      "answer": ". [1] Ionic bonding transfers electrons from metals to non-metals, forming charged ions that attract. [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in "
+    },
+    {
+      "id": "en-25-q5",
+      "abstained": false,
+      "best_dense_score": 0.4575,
+      "answer": ". [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they move freely. [1] Ionic bonding transfers electrons from metals to non-metals, forming cha"
+    },
+    {
+      "id": "en-26-q1",
+      "abstained": true,
+      "best_dense_score": 0.1387,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-26-q2",
+      "abstained": false,
+      "best_dense_score": 0.3397,
+      "answer": ". [1] Pathogens such as bacteria and viruses cause infectious disease. [1] The heart pumps blood around the body in a double circulation. [2]"
+    },
+    {
+      "id": "en-26-q3",
+      "abstained": true,
+      "best_dense_score": 0.124,
+      "answer": "I could not find this in your lessons. Please check the lesson material or ask your teacher."
+    },
+    {
+      "id": "en-26-q4",
+      "abstained": false,
+      "best_dense_score": 0.2052,
+      "answer": ". [1] Pathogens such as bacteria and viruses cause infectious disease. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-26-q5",
+      "abstained": false,
+      "best_dense_score": 0.4413,
+      "answer": ". [1] Pathogens such as bacteria and viruses cause infectious disease. [1] The heart pumps blood around the body in a double circulation. [2]"
+    },
+    {
+      "id": "en-27-q1",
+      "abstained": false,
+      "best_dense_score": 0.4143,
+      "answer": ". [1] The periodic table arranges elements by atomic number into groups and periods. [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [2]"
+    },
+    {
+      "id": "en-27-q2",
+      "abstained": false,
+      "best_dense_score": 0.1732,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-27-q3",
+      "abstained": false,
+      "best_dense_score": 0.4319,
+      "answer": ". [1] Light travels in straight lines and reflects off surfaces with equal angles of incidence and reflection. [1] Waves transfer energy without transferring matter. [2]"
+    },
+    {
+      "id": "en-27-q4",
+      "abstained": false,
+      "best_dense_score": 0.5079,
+      "answer": ". [1] Light travels in straight lines and reflects off surfaces with equal angles of incidence and reflection. [1] Waves transfer energy without transferring matter. [2]"
+    },
+    {
+      "id": "en-27-q5",
+      "abstained": false,
+      "best_dense_score": 0.2443,
+      "answer": ". [1] Waves transfer energy without transferring matter. [1] Light travels in straight lines and reflects off surfaces with equal angles of incidence and reflection. [2]"
+    },
+    {
+      "id": "en-28-q1",
+      "abstained": false,
+      "best_dense_score": 0.4472,
+      "answer": ". [1] Igneous rocks form when magma cools and solidifies. [1] Pathogens such as bacteria and viruses cause infectious disease. [2]"
+    },
+    {
+      "id": "en-28-q2",
+      "abstained": false,
+      "best_dense_score": 0.3975,
+      "answer": ". [1] Igneous rocks form when magma cools and solidifies. [1] Pathogens such as bacteria and viruses cause infectious disease. [2]"
+    },
+    {
+      "id": "en-28-q3",
+      "abstained": false,
+      "best_dense_score": 0.3889,
+      "answer": ". [1] Igneous rocks form when magma cools and solidifies. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "en-28-q4",
+      "abstained": false,
+      "best_dense_score": 0.3545,
+      "answer": ". [1] A force is a push or a pull measured in newtons. [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [2]"
+    },
+    {
+      "id": "en-28-q5",
+      "abstained": false,
+      "best_dense_score": 0.4472,
+      "answer": ". [1] Igneous rocks form when magma cools and solidifies. [1] Pathogens such as bacteria and viruses cause infectious disease. [2]"
+    },
+    {
+      "id": "en-29-q1",
+      "abstained": false,
+      "best_dense_score": 0.2835,
+      "answer": ". [1] Enzymes are biological catalysts made of protein with a specific active site shape. [1] DNA is a double helix that carries genes, which are sections coding for proteins. [2]"
+    },
+    {
+      "id": "en-29-q2",
+      "abstained": false,
+      "best_dense_score": 0.3255,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] Enzymes are biological catalysts made of protein with a specific active site shape. [2]"
+    },
+    {
+      "id": "en-29-q3",
+      "abstained": false,
+      "best_dense_score": 0.2362,
+      "answer": ". [1] Enzymes are biological catalysts made of protein with a specific active site shape. [1] Power stations burn fuel to heat water into steam that spins turbines. [2]"
+    },
+    {
+      "id": "en-29-q4",
+      "abstained": false,
+      "best_dense_score": 0.3913,
+      "answer": ". [1] Enzymes are biological catalysts made of protein with a specific active site shape. [1] Waves transfer energy without transferring matter. [2]"
+    },
+    {
+      "id": "en-29-q5",
+      "abstained": false,
+      "best_dense_score": 0.1896,
+      "answer": ". [1] Enzymes are biological catalysts made of protein with a specific active site shape. [1] Acids have a pH below 7 and alkalis have a pH above 7, while neutral solutions are pH 7. [2]"
+    },
+    {
+      "id": "en-30-q1",
+      "abstained": false,
+      "best_dense_score": 0.4009,
+      "answer": ". [1] Power stations burn fuel to heat water into steam that spins turbines. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-30-q2",
+      "abstained": false,
+      "best_dense_score": 0.36,
+      "answer": ". [1] Power stations burn fuel to heat water into steam that spins turbines. [1] Filtration separates an insoluble solid from a liquid. [2]"
+    },
+    {
+      "id": "en-30-q3",
+      "abstained": false,
+      "best_dense_score": 0.2857,
+      "answer": ". [1] Power stations burn fuel to heat water into steam that spins turbines. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "en-30-q4",
+      "abstained": false,
+      "best_dense_score": 0.1786,
+      "answer": ". [1] Pathogens such as bacteria and viruses cause infectious disease. [1] Power stations burn fuel to heat water into steam that spins turbines. [2]"
+    },
+    {
+      "id": "en-30-q5",
+      "abstained": false,
+      "best_dense_score": 0.3294,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] Waves transfer energy without transferring matter. [2]"
+    },
+    {
+      "id": "ar-01-q1",
+      "abstained": false,
+      "best_dense_score": 0.3333,
+      "answer": ". [1] التمثيل الضوئي هو عملية تصنع بها النباتات الخضراء الجلوكوز من ضوء الشمس والماء وثاني أكسيد الكربون. [1] الموطن هو مكان عيش الكائن، والمجتمع الحيوي أفراد النوع الواحد فيه. [2]"
+    },
+    {
+      "id": "ar-01-q2",
+      "abstained": false,
+      "best_dense_score": 0.1913,
+      "answer": ". [1] في دورة الماء يتبخر الماء من البحار والبحيرات ثم يتكاثف مكونا السحب. [1] يكسر الهضم جزيئات الطعام الكبيرة إلى جزيئات صغيرة ذائبة. [2]"
+    },
+    {
+      "id": "ar-01-q3",
+      "abstained": false,
+      "best_dense_score": 0.1826,
+      "answer": ". [1] التمثيل الضوئي هو عملية تصنع بها النباتات الخضراء الجلوكوز من ضوء الشمس والماء وثاني أكسيد الكربون. [1] في دورة الماء يتبخر الماء من البحار والبحيرات ثم يتكاثف مكونا السحب. [2]"
+    },
+    {
+      "id": "ar-01-q4",
+      "abstained": false,
+      "best_dense_score": 0.1899,
+      "answer": ". [1] التمثيل الضوئي هو عملية تصنع بها النباتات الخضراء الجلوكوز من ضوء الشمس والماء وثاني أكسيد الكربون. [1] Cellular respiration releases energy from glucose inside mitochondria. [2]"
+    },
+    {
+      "id": "ar-01-q5",
+      "abstained": false,
+      "best_dense_score": 0.2485,
+      "answer": ". [1] التمثيل الضوئي هو عملية تصنع بها النباتات الخضراء الجلوكوز من ضوء الشمس والماء وثاني أكسيد الكربون. [1] تنقل الموجات الطاقة دون نقل المادة. [2]"
+    },
+    {
+      "id": "ar-02-q1",
+      "abstained": false,
+      "best_dense_score": 0.3262,
+      "answer": ". [1] يحرر التنفس الخلوي الطاقة من الجلوكوز داخل الميتوكوندريا. [1] في دورة الماء يتبخر الماء من البحار والبحيرات ثم يتكاثف مكونا السحب. [2]"
+    },
+    {
+      "id": "ar-02-q2",
+      "abstained": false,
+      "best_dense_score": 0.2917,
+      "answer": ". [1] يحرر التنفس الخلوي الطاقة من الجلوكوز داخل الميتوكوندريا. [1] Cellular respiration releases energy from glucose inside mitochondria. [2]"
+    },
+    {
+      "id": "ar-02-q3",
+      "abstained": false,
+      "best_dense_score": 0.361,
+      "answer": ". [1] يحرر التنفس الخلوي الطاقة من الجلوكوز داخل الميتوكوندريا. [1] في دورة الماء يتبخر الماء من البحار والبحيرات ثم يتكاثف مكونا السحب. [2]"
+    },
+    {
+      "id": "ar-02-q4",
+      "abstained": true,
+      "best_dense_score": 0.07,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-02-q5",
+      "abstained": false,
+      "best_dense_score": 0.2757,
+      "answer": ". [1] يحرر التنفس الخلوي الطاقة من الجلوكوز داخل الميتوكوندريا. [1] التمثيل الضوئي هو عملية تصنع بها النباتات الخضراء الجلوكوز من ضوء الشمس والماء وثاني أكسيد الكربون. [2]"
+    },
+    {
+      "id": "ar-03-q1",
+      "abstained": true,
+      "best_dense_score": 0.0861,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-03-q2",
+      "abstained": false,
+      "best_dense_score": 0.2379,
+      "answer": ". [1] في دورة الماء يتبخر الماء من البحار والبحيرات ثم يتكاثف مكونا السحب. [1] التمثيل الضوئي هو عملية تصنع بها النباتات الخضراء الجلوكوز من ضوء الشمس والماء وثاني أكسيد الكربون. [2]"
+    },
+    {
+      "id": "ar-03-q3",
+      "abstained": true,
+      "best_dense_score": 0.1291,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-03-q4",
+      "abstained": true,
+      "best_dense_score": 0.0729,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-03-q5",
+      "abstained": false,
+      "best_dense_score": 0.4121,
+      "answer": ". [1] في دورة الماء يتبخر الماء من البحار والبحيرات ثم يتكاثف مكونا السحب. [1] درجة حموضة الأحماض أقل من سبعة والقلويات أكبر من سبعة والمحاليل المتعادلة سبعة. [2]"
+    },
+    {
+      "id": "ar-04-q1",
+      "abstained": false,
+      "best_dense_score": 0.2056,
+      "answer": ". [1] القوة دفع أو شد وتقاس بالنيوتن. [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [2]"
+    },
+    {
+      "id": "ar-04-q2",
+      "abstained": true,
+      "best_dense_score": 0.1305,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-04-q3",
+      "abstained": false,
+      "best_dense_score": 0.2121,
+      "answer": ". [1] القوة دفع أو شد وتقاس بالنيوتن. [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [2]"
+    },
+    {
+      "id": "ar-04-q4",
+      "abstained": false,
+      "best_dense_score": 0.2154,
+      "answer": ". [1] القوة دفع أو شد وتقاس بالنيوتن. [1] يحرر التنفس الخلوي الطاقة من الجلوكوز داخل الميتوكوندريا. [2]"
+    },
+    {
+      "id": "ar-04-q5",
+      "abstained": true,
+      "best_dense_score": 0.0791,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-05-q1",
+      "abstained": false,
+      "best_dense_score": 0.1921,
+      "answer": ". [1] التيار الكهربائي هو تدفق الشحنات ويقاس بالأمبير بواسطة الأميتر الموصول على التوالي. [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [2]"
+    },
+    {
+      "id": "ar-05-q2",
+      "abstained": true,
+      "best_dense_score": 0.0765,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-05-q3",
+      "abstained": false,
+      "best_dense_score": 0.2056,
+      "answer": ". [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "ar-05-q4",
+      "abstained": false,
+      "best_dense_score": 0.6338,
+      "answer": ". [1] التيار الكهربائي هو تدفق الشحنات ويقاس بالأمبير بواسطة الأميتر الموصول على التوالي. [1] تتكون الذرة من نواة فيها بروتونات ونيوترونات تحيط بها إلكترونات. [2]"
+    },
+    {
+      "id": "ar-05-q5",
+      "abstained": false,
+      "best_dense_score": 0.2457,
+      "answer": ". [1] في دورة الماء يتبخر الماء من البحار والبحيرات ثم يتكاثف مكونا السحب. [1] التيار الكهربائي هو تدفق الشحنات ويقاس بالأمبير بواسطة الأميتر الموصول على التوالي. [2]"
+    },
+    {
+      "id": "ar-06-q1",
+      "abstained": false,
+      "best_dense_score": 0.1491,
+      "answer": ". [1] تتكون الذرة من نواة فيها بروتونات ونيوترونات تحيط بها إلكترونات. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "ar-06-q2",
+      "abstained": false,
+      "best_dense_score": 0.2817,
+      "answer": ". [1] تتكون الذرة من نواة فيها بروتونات ونيوترونات تحيط بها إلكترونات. [1] درجة حموضة الأحماض أقل من سبعة والقلويات أكبر من سبعة والمحاليل المتعادلة سبعة. [2]"
+    },
+    {
+      "id": "ar-06-q3",
+      "abstained": false,
+      "best_dense_score": 0.2236,
+      "answer": ". [1] تتكون الذرة من نواة فيها بروتونات ونيوترونات تحيط بها إلكترونات. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "ar-06-q4",
+      "abstained": false,
+      "best_dense_score": 0.2,
+      "answer": ". [1] تتكون الذرة من نواة فيها بروتونات ونيوترونات تحيط بها إلكترونات. [1] A habitat is where an organism lives, and a population is all the members of one species there. [2]"
+    },
+    {
+      "id": "ar-06-q5",
+      "abstained": true,
+      "best_dense_score": 0.0667,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-07-q1",
+      "abstained": false,
+      "best_dense_score": 0.206,
+      "answer": ". [1] درجة حموضة الأحماض أقل من سبعة والقلويات أكبر من سبعة والمحاليل المتعادلة سبعة. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "ar-07-q2",
+      "abstained": true,
+      "best_dense_score": 0.0614,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-07-q3",
+      "abstained": false,
+      "best_dense_score": 0.2243,
+      "answer": ". [1] درجة حموضة الأحماض أقل من سبعة والقلويات أكبر من سبعة والمحاليل المتعادلة سبعة. [1] تتكون الذرة من نواة فيها بروتونات ونيوترونات تحيط بها إلكترونات. [2]"
+    },
+    {
+      "id": "ar-07-q4",
+      "abstained": true,
+      "best_dense_score": 0.1077,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-07-q5",
+      "abstained": false,
+      "best_dense_score": 0.206,
+      "answer": ". [1] درجة حموضة الأحماض أقل من سبعة والقلويات أكبر من سبعة والمحاليل المتعادلة سبعة. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "ar-08-q1",
+      "abstained": false,
+      "best_dense_score": 0.2343,
+      "answer": ". [1] يكسر الهضم جزيئات الطعام الكبيرة إلى جزيئات صغيرة ذائبة. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "ar-08-q2",
+      "abstained": false,
+      "best_dense_score": 0.1562,
+      "answer": ". [1] يكسر الهضم جزيئات الطعام الكبيرة إلى جزيئات صغيرة ذائبة. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "ar-08-q3",
+      "abstained": false,
+      "best_dense_score": 0.229,
+      "answer": ". [1] التيار الكهربائي هو تدفق الشحنات ويقاس بالأمبير بواسطة الأميتر الموصول على التوالي. [1] تتكون الذرة من نواة فيها بروتونات ونيوترونات تحيط بها إلكترونات. [2]"
+    },
+    {
+      "id": "ar-08-q4",
+      "abstained": false,
+      "best_dense_score": 0.1562,
+      "answer": ". [1] يكسر الهضم جزيئات الطعام الكبيرة إلى جزيئات صغيرة ذائبة. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "ar-08-q5",
+      "abstained": false,
+      "best_dense_score": 0.2343,
+      "answer": ". [1] يكسر الهضم جزيئات الطعام الكبيرة إلى جزيئات صغيرة ذائبة. [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [2]"
+    },
+    {
+      "id": "ar-09-q1",
+      "abstained": false,
+      "best_dense_score": 0.2998,
+      "answer": ". [1] الموطن هو مكان عيش الكائن، والمجتمع الحيوي أفراد النوع الواحد فيه. [1] Acids have a pH below 7 and alkalis have a pH above 7, while neutral solutions are pH 7. [2]"
+    },
+    {
+      "id": "ar-09-q2",
+      "abstained": false,
+      "best_dense_score": 0.1562,
+      "answer": ". [1] الموطن هو مكان عيش الكائن، والمجتمع الحيوي أفراد النوع الواحد فيه. [1] التمثيل الضوئي هو عملية تصنع بها النباتات الخضراء الجلوكوز من ضوء الشمس والماء وثاني أكسيد الكربون. [2]"
+    },
+    {
+      "id": "ar-09-q3",
+      "abstained": true,
+      "best_dense_score": 0.139,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "ar-09-q4",
+      "abstained": false,
+      "best_dense_score": 0.1562,
+      "answer": ". [1] الموطن هو مكان عيش الكائن، والمجتمع الحيوي أفراد النوع الواحد فيه. [1] تتكون الذرة من نواة فيها بروتونات ونيوترونات تحيط بها إلكترونات. [2]"
+    },
+    {
+      "id": "ar-09-q5",
+      "abstained": false,
+      "best_dense_score": 0.3492,
+      "answer": ". [1] الموطن هو مكان عيش الكائن، والمجتمع الحيوي أفراد النوع الواحد فيه. [1] Digestion breaks large food molecules into small soluble ones. [2]"
+    },
+    {
+      "id": "ar-10-q1",
+      "abstained": false,
+      "best_dense_score": 0.1849,
+      "answer": ". [1] تنقل الموجات الطاقة دون نقل المادة. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "ar-10-q2",
+      "abstained": false,
+      "best_dense_score": 0.2056,
+      "answer": ". [1] تنقل الموجات الطاقة دون نقل المادة. [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [2]"
+    },
+    {
+      "id": "ar-10-q3",
+      "abstained": false,
+      "best_dense_score": 0.2457,
+      "answer": ". [1] تنقل الموجات الطاقة دون نقل المادة. [1] تتكون الذرة من نواة فيها بروتونات ونيوترونات تحيط بها إلكترونات. [2]"
+    },
+    {
+      "id": "ar-10-q4",
+      "abstained": false,
+      "best_dense_score": 0.1529,
+      "answer": ". [1] A habitat is where an organism lives, and a population is all the members of one species there. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "ar-10-q5",
+      "abstained": false,
+      "best_dense_score": 0.1432,
+      "answer": ". [1] تنقل الموجات الطاقة دون نقل المادة. [1] Acids have a pH below 7 and alkalis have a pH above 7, while neutral solutions are pH 7. [2]"
+    },
+    {
+      "id": "unans-en-01",
+      "abstained": false,
+      "best_dense_score": 0.3182,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [2]"
+    },
+    {
+      "id": "unans-en-02",
+      "abstained": false,
+      "best_dense_score": 0.3187,
+      "answer": ". [1] Waves transfer energy without transferring matter. [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [2]"
+    },
+    {
+      "id": "unans-en-03",
+      "abstained": false,
+      "best_dense_score": 0.2309,
+      "answer": ". [1] Light travels in straight lines and reflects off surfaces with equal angles of incidence and reflection. [1] Filtration separates an insoluble solid from a liquid. [2]"
+    },
+    {
+      "id": "unans-en-04",
+      "abstained": false,
+      "best_dense_score": 0.3682,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [2]"
+    },
+    {
+      "id": "unans-en-05",
+      "abstained": false,
+      "best_dense_score": 0.3294,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [2]"
+    },
+    {
+      "id": "unans-en-06",
+      "abstained": false,
+      "best_dense_score": 0.4132,
+      "answer": ". [1] Waves transfer energy without transferring matter. [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [2]"
+    },
+    {
+      "id": "unans-en-07",
+      "abstained": false,
+      "best_dense_score": 0.2449,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they"
+    },
+    {
+      "id": "unans-en-08",
+      "abstained": false,
+      "best_dense_score": 0.2449,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "unans-en-09",
+      "abstained": false,
+      "best_dense_score": 0.2882,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [2]"
+    },
+    {
+      "id": "unans-en-10",
+      "abstained": false,
+      "best_dense_score": 0.239,
+      "answer": ". [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [1] Cellular respiration releases energy from glucose inside mitochondria. [2]"
+    },
+    {
+      "id": "unans-en-11",
+      "abstained": false,
+      "best_dense_score": 0.2635,
+      "answer": ". [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "unans-en-12",
+      "abstained": false,
+      "best_dense_score": 0.3674,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] In solids particles vibrate in fixed positions, in liquids they slide past each other, and in gases they"
+    },
+    {
+      "id": "unans-en-13",
+      "abstained": false,
+      "best_dense_score": 0.3682,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] In the water cycle, water evaporates from seas and lakes, then condenses into clouds. [2]"
+    },
+    {
+      "id": "unans-en-14",
+      "abstained": false,
+      "best_dense_score": 0.3479,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "unans-en-15",
+      "abstained": false,
+      "best_dense_score": 0.2003,
+      "answer": ". [1] Acids have a pH below 7 and alkalis have a pH above 7, while neutral solutions are pH 7. [1] Filtration separates an insoluble solid from a liquid. [2]"
+    },
+    {
+      "id": "unans-en-16",
+      "abstained": false,
+      "best_dense_score": 0.4536,
+      "answer": ". [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [1] Waves transfer energy without transferring matter. [2]"
+    },
+    {
+      "id": "unans-en-17",
+      "abstained": false,
+      "best_dense_score": 0.4678,
+      "answer": ". [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [2]"
+    },
+    {
+      "id": "unans-en-18",
+      "abstained": false,
+      "best_dense_score": 0.4523,
+      "answer": ". [1] A force is a push or a pull measured in newtons. [1] Electric current is the flow of charge measured in amperes with an ammeter in series. [2]"
+    },
+    {
+      "id": "unans-en-19",
+      "abstained": false,
+      "best_dense_score": 0.1762,
+      "answer": ". [1] DNA is a double helix that carries genes, which are sections coding for proteins. [1] A habitat is where an organism lives, and a population is all the members of one species there. [2]"
+    },
+    {
+      "id": "unans-en-20",
+      "abstained": false,
+      "best_dense_score": 0.2929,
+      "answer": ". [1] The Earth orbits the Sun once a year and rotates on its axis once a day. [1] Atoms have a nucleus of protons and neutrons surrounded by electrons. [2]"
+    },
+    {
+      "id": "unans-ar-01",
+      "abstained": true,
+      "best_dense_score": 0.1054,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "unans-ar-02",
+      "abstained": true,
+      "best_dense_score": 0.07,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "unans-ar-03",
+      "abstained": true,
+      "best_dense_score": 0.0527,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "unans-ar-04",
+      "abstained": true,
+      "best_dense_score": 0.1374,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "unans-ar-05",
+      "abstained": true,
+      "best_dense_score": 0.0606,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "unans-ar-06",
+      "abstained": true,
+      "best_dense_score": 0.1132,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "unans-ar-07",
+      "abstained": true,
+      "best_dense_score": 0.1397,
+      "answer": "لم أجد هذا في دروسك. راجع مادة الدرس أو اسأل معلمك."
+    },
+    {
+      "id": "unans-ar-08",
+      "abstained": false,
+      "best_dense_score": 0.1459,
+      "answer": ". [1] في دورة الماء يتبخر الماء من البحار والبحيرات ثم يتكاثف مكونا السحب. [1] يحرر التنفس الخلوي الطاقة من الجلوكوز داخل الميتوكوندريا. [2]"
+    },
+    {
+      "id": "unans-ar-09",
+      "abstained": false,
+      "best_dense_score": 0.2,
+      "answer": ". [1] تتكون الذرة من نواة فيها بروتونات ونيوترونات تحيط بها إلكترونات. [1] Photosynthesis is how green plants make glucose from sunlight, water and carbon dioxide. [2]"
+    },
+    {
+      "id": "unans-ar-10",
+      "abstained": false,
+      "best_dense_score": 0.3172,
+      "answer": ". [1] في دورة الماء يتبخر الماء من البحار والبحيرات ثم يتكاثف مكونا السحب. [1] التيار الكهربائي هو تدفق الشحنات ويقاس بالأمبير بواسطة الأميتر الموصول على التوالي. [2]"
+    }
+  ]
+}

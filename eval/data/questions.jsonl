@@ -1,0 +1,230 @@
+{"id": "en-01-q1", "language": "en", "question": "Where does photosynthesis happen in a plant cell?", "gold_chunk_ids": ["en-01"], "reference_answer": "Inside chloroplasts.", "answerable": true}
+{"id": "en-01-q2", "language": "en", "question": "What pigment makes leaves green and absorbs sunlight?", "gold_chunk_ids": ["en-01"], "reference_answer": "Chlorophyll.", "answerable": true}
+{"id": "en-01-q3", "language": "en", "question": "What gas is released as a by-product of photosynthesis?", "gold_chunk_ids": ["en-01"], "reference_answer": "Oxygen.", "answerable": true}
+{"id": "en-01-q4", "language": "en", "question": "What three inputs do plants use to make glucose?", "gold_chunk_ids": ["en-01"], "reference_answer": "Sunlight, water and carbon dioxide.", "answerable": true}
+{"id": "en-01-q5", "language": "en", "question": "What can limit the rate of photosynthesis when light is bright?", "gold_chunk_ids": ["en-01"], "reference_answer": "Carbon dioxide concentration (a limiting factor).", "answerable": true}
+{"id": "en-02-q1", "language": "en", "question": "Where is energy released from glucose in cells?", "gold_chunk_ids": ["en-02"], "reference_answer": "In mitochondria.", "answerable": true}
+{"id": "en-02-q2", "language": "en", "question": "What does aerobic respiration produce besides energy?", "gold_chunk_ids": ["en-02"], "reference_answer": "Carbon dioxide and water.", "answerable": true}
+{"id": "en-02-q3", "language": "en", "question": "What builds up in muscles during anaerobic respiration?", "gold_chunk_ids": ["en-02"], "reference_answer": "Lactic acid.", "answerable": true}
+{"id": "en-02-q4", "language": "en", "question": "Why do cells respire?", "gold_chunk_ids": ["en-02"], "reference_answer": "To release energy for movement, growth and warmth.", "answerable": true}
+{"id": "en-02-q5", "language": "en", "question": "Which type of respiration needs oxygen?", "gold_chunk_ids": ["en-02"], "reference_answer": "Aerobic respiration.", "answerable": true}
+{"id": "en-03-q1", "language": "en", "question": "What is evaporation in the water cycle?", "gold_chunk_ids": ["en-03"], "reference_answer": "Water turning into vapour from seas and lakes.", "answerable": true}
+{"id": "en-03-q2", "language": "en", "question": "How do clouds form?", "gold_chunk_ids": ["en-03"], "reference_answer": "Water vapour condenses.", "answerable": true}
+{"id": "en-03-q3", "language": "en", "question": "What is transpiration?", "gold_chunk_ids": ["en-03"], "reference_answer": "Plants releasing water vapour from leaves.", "answerable": true}
+{"id": "en-03-q4", "language": "en", "question": "What drives evaporation in the water cycle?", "gold_chunk_ids": ["en-03"], "reference_answer": "Energy from the Sun.", "answerable": true}
+{"id": "en-03-q5", "language": "en", "question": "Where does precipitation collect?", "gold_chunk_ids": ["en-03"], "reference_answer": "In rivers and groundwater.", "answerable": true}
+{"id": "en-04-q1", "language": "en", "question": "What unit measures force?", "gold_chunk_ids": ["en-04"], "reference_answer": "Newtons.", "answerable": true}
+{"id": "en-04-q2", "language": "en", "question": "What does friction do to moving objects?", "gold_chunk_ids": ["en-04"], "reference_answer": "It opposes their motion.", "answerable": true}
+{"id": "en-04-q3", "language": "en", "question": "What is Earth's gravitational field strength?", "gold_chunk_ids": ["en-04"], "reference_answer": "About 10 newtons per kilogram.", "answerable": true}
+{"id": "en-04-q4", "language": "en", "question": "What happens when forces on an object are balanced?", "gold_chunk_ids": ["en-04"], "reference_answer": "It stays at constant speed.", "answerable": true}
+{"id": "en-04-q5", "language": "en", "question": "What causes an object to accelerate?", "gold_chunk_ids": ["en-04"], "reference_answer": "A resultant (unbalanced) force.", "answerable": true}
+{"id": "en-05-q1", "language": "en", "question": "What does an ammeter measure and how is it connected?", "gold_chunk_ids": ["en-05"], "reference_answer": "Current in amperes, in series.", "answerable": true}
+{"id": "en-05-q2", "language": "en", "question": "What unit is resistance measured in?", "gold_chunk_ids": ["en-05"], "reference_answer": "Ohms.", "answerable": true}
+{"id": "en-05-q3", "language": "en", "question": "What pushes charge around a circuit?", "gold_chunk_ids": ["en-05"], "reference_answer": "Voltage.", "answerable": true}
+{"id": "en-05-q4", "language": "en", "question": "How does current behave in a series circuit?", "gold_chunk_ids": ["en-05"], "reference_answer": "It is the same everywhere.", "answerable": true}
+{"id": "en-05-q5", "language": "en", "question": "What happens to current in parallel branches?", "gold_chunk_ids": ["en-05"], "reference_answer": "It splits between branches.", "answerable": true}
+{"id": "en-06-q1", "language": "en", "question": "What particles are in an atom's nucleus?", "gold_chunk_ids": ["en-06"], "reference_answer": "Protons and neutrons.", "answerable": true}
+{"id": "en-06-q2", "language": "en", "question": "What does the atomic number count?", "gold_chunk_ids": ["en-06"], "reference_answer": "The number of protons.", "answerable": true}
+{"id": "en-06-q3", "language": "en", "question": "How do isotopes of an element differ?", "gold_chunk_ids": ["en-06"], "reference_answer": "They have different numbers of neutrons.", "answerable": true}
+{"id": "en-06-q4", "language": "en", "question": "What decides an element's chemical reactivity?", "gold_chunk_ids": ["en-06"], "reference_answer": "Electrons in the outer shell.", "answerable": true}
+{"id": "en-06-q5", "language": "en", "question": "What surrounds the nucleus of an atom?", "gold_chunk_ids": ["en-06"], "reference_answer": "Electrons in shells.", "answerable": true}
+{"id": "en-07-q1", "language": "en", "question": "What pH range do acids have?", "gold_chunk_ids": ["en-07"], "reference_answer": "Below 7.", "answerable": true}
+{"id": "en-07-q2", "language": "en", "question": "What is formed when an acid neutralises an alkali?", "gold_chunk_ids": ["en-07"], "reference_answer": "A salt and water.", "answerable": true}
+{"id": "en-07-q3", "language": "en", "question": "How does universal indicator show pH?", "gold_chunk_ids": ["en-07"], "reference_answer": "It changes colour.", "answerable": true}
+{"id": "en-07-q4", "language": "en", "question": "What is the pH of a neutral solution?", "gold_chunk_ids": ["en-07"], "reference_answer": "7.", "answerable": true}
+{"id": "en-07-q5", "language": "en", "question": "How do strong and weak acids differ in water?", "gold_chunk_ids": ["en-07"], "reference_answer": "Strong acids ionise completely, weak acids only partly.", "answerable": true}
+{"id": "en-08-q1", "language": "en", "question": "What does amylase break down?", "gold_chunk_ids": ["en-08"], "reference_answer": "Starch into sugars.", "answerable": true}
+{"id": "en-08-q2", "language": "en", "question": "Where does most absorption happen?", "gold_chunk_ids": ["en-08"], "reference_answer": "In the small intestine.", "answerable": true}
+{"id": "en-08-q3", "language": "en", "question": "How do villi help absorption?", "gold_chunk_ids": ["en-08"], "reference_answer": "They give a huge surface area.", "answerable": true}
+{"id": "en-08-q4", "language": "en", "question": "What digests protein in the stomach?", "gold_chunk_ids": ["en-08"], "reference_answer": "Acid and protease enzymes.", "answerable": true}
+{"id": "en-08-q5", "language": "en", "question": "Why must food molecules be broken down?", "gold_chunk_ids": ["en-08"], "reference_answer": "So they are small and soluble enough to absorb.", "answerable": true}
+{"id": "en-09-q1", "language": "en", "question": "What is a population?", "gold_chunk_ids": ["en-09"], "reference_answer": "All members of one species in a habitat.", "answerable": true}
+{"id": "en-09-q2", "language": "en", "question": "How do producers get food?", "gold_chunk_ids": ["en-09"], "reference_answer": "By photosynthesis.", "answerable": true}
+{"id": "en-09-q3", "language": "en", "question": "What do decomposers do?", "gold_chunk_ids": ["en-09"], "reference_answer": "Break down dead material and recycle nutrients.", "answerable": true}
+{"id": "en-09-q4", "language": "en", "question": "What is a habitat?", "gold_chunk_ids": ["en-09"], "reference_answer": "Where an organism lives.", "answerable": true}
+{"id": "en-09-q5", "language": "en", "question": "Why can removing one species matter?", "gold_chunk_ids": ["en-09"], "reference_answer": "It can affect the whole food web.", "answerable": true}
+{"id": "en-10-q1", "language": "en", "question": "What do waves transfer?", "gold_chunk_ids": ["en-10"], "reference_answer": "Energy, without transferring matter.", "answerable": true}
+{"id": "en-10-q2", "language": "en", "question": "What unit measures frequency?", "gold_chunk_ids": ["en-10"], "reference_answer": "Hertz.", "answerable": true}
+{"id": "en-10-q3", "language": "en", "question": "Which wave can travel through a vacuum, sound or light?", "gold_chunk_ids": ["en-10"], "reference_answer": "Light.", "answerable": true}
+{"id": "en-10-q4", "language": "en", "question": "What is wavelength?", "gold_chunk_ids": ["en-10"], "reference_answer": "Distance between two crests.", "answerable": true}
+{"id": "en-10-q5", "language": "en", "question": "What does amplitude affect in sound?", "gold_chunk_ids": ["en-10"], "reference_answer": "Loudness.", "answerable": true}
+{"id": "en-11-q1", "language": "en", "question": "What happens when like magnetic poles meet?", "gold_chunk_ids": ["en-11"], "reference_answer": "They repel.", "answerable": true}
+{"id": "en-11-q2", "language": "en", "question": "Where is a magnetic field strongest?", "gold_chunk_ids": ["en-11"], "reference_answer": "At the poles.", "answerable": true}
+{"id": "en-11-q3", "language": "en", "question": "How is an electromagnet made?", "gold_chunk_ids": ["en-11"], "reference_answer": "A current flowing in a coil.", "answerable": true}
+{"id": "en-11-q4", "language": "en", "question": "Name a magnetic material.", "gold_chunk_ids": ["en-11"], "reference_answer": "Iron (or nickel or cobalt).", "answerable": true}
+{"id": "en-11-q5", "language": "en", "question": "What advantage do electromagnets have?", "gold_chunk_ids": ["en-11"], "reference_answer": "They can be switched off.", "answerable": true}
+{"id": "en-12-q1", "language": "en", "question": "How are elements arranged in the periodic table?", "gold_chunk_ids": ["en-12"], "reference_answer": "By atomic number, into groups and periods.", "answerable": true}
+{"id": "en-12-q2", "language": "en", "question": "Why do group elements have similar properties?", "gold_chunk_ids": ["en-12"], "reference_answer": "Same number of outer electrons.", "answerable": true}
+{"id": "en-12-q3", "language": "en", "question": "How do group 1 metals react with water?", "gold_chunk_ids": ["en-12"], "reference_answer": "Vigorously.", "answerable": true}
+{"id": "en-12-q4", "language": "en", "question": "Why are noble gases unreactive?", "gold_chunk_ids": ["en-12"], "reference_answer": "Their outer shells are full.", "answerable": true}
+{"id": "en-12-q5", "language": "en", "question": "Which group contains the noble gases?", "gold_chunk_ids": ["en-12"], "reference_answer": "Group 0.", "answerable": true}
+{"id": "en-13-q1", "language": "en", "question": "How long does Earth take to orbit the Sun?", "gold_chunk_ids": ["en-13"], "reference_answer": "One year.", "answerable": true}
+{"id": "en-13-q2", "language": "en", "question": "What causes the seasons?", "gold_chunk_ids": ["en-13"], "reference_answer": "The tilt of Earth's axis.", "answerable": true}
+{"id": "en-13-q3", "language": "en", "question": "Why does the Moon have phases?", "gold_chunk_ids": ["en-13"], "reference_answer": "Sunlight lights different parts as it orbits Earth.", "answerable": true}
+{"id": "en-13-q4", "language": "en", "question": "What keeps planets in orbit?", "gold_chunk_ids": ["en-13"], "reference_answer": "Gravity.", "answerable": true}
+{"id": "en-13-q5", "language": "en", "question": "What causes day and night?", "gold_chunk_ids": ["en-13"], "reference_answer": "Earth rotating on its axis.", "answerable": true}
+{"id": "en-14-q1", "language": "en", "question": "How does conduction transfer heat?", "gold_chunk_ids": ["en-14"], "reference_answer": "Through vibrating particles in solids.", "answerable": true}
+{"id": "en-14-q2", "language": "en", "question": "Why does warm fluid rise in convection?", "gold_chunk_ids": ["en-14"], "reference_answer": "It is less dense.", "answerable": true}
+{"id": "en-14-q3", "language": "en", "question": "Which heat transfer needs no medium?", "gold_chunk_ids": ["en-14"], "reference_answer": "Radiation.", "answerable": true}
+{"id": "en-14-q4", "language": "en", "question": "Which surfaces absorb radiation best?", "gold_chunk_ids": ["en-14"], "reference_answer": "Dark matt surfaces.", "answerable": true}
+{"id": "en-14-q5", "language": "en", "question": "In which states does convection happen?", "gold_chunk_ids": ["en-14"], "reference_answer": "Liquids and gases.", "answerable": true}
+{"id": "en-15-q1", "language": "en", "question": "Which vessels carry blood away from the heart?", "gold_chunk_ids": ["en-15"], "reference_answer": "Arteries.", "answerable": true}
+{"id": "en-15-q2", "language": "en", "question": "Why do veins contain valves?", "gold_chunk_ids": ["en-15"], "reference_answer": "To stop blood flowing backwards at low pressure.", "answerable": true}
+{"id": "en-15-q3", "language": "en", "question": "Where does exchange with cells happen?", "gold_chunk_ids": ["en-15"], "reference_answer": "In capillaries.", "answerable": true}
+{"id": "en-15-q4", "language": "en", "question": "Why are artery walls thick?", "gold_chunk_ids": ["en-15"], "reference_answer": "To withstand high pressure.", "answerable": true}
+{"id": "en-15-q5", "language": "en", "question": "What does double circulation mean?", "gold_chunk_ids": ["en-15"], "reference_answer": "Blood passes through the heart twice per circuit.", "answerable": true}
+{"id": "en-16-q1", "language": "en", "question": "Why do plants need nitrates?", "gold_chunk_ids": ["en-16"], "reference_answer": "For making proteins.", "answerable": true}
+{"id": "en-16-q2", "language": "en", "question": "Which mineral is needed for chlorophyll?", "gold_chunk_ids": ["en-16"], "reference_answer": "Magnesium.", "answerable": true}
+{"id": "en-16-q3", "language": "en", "question": "What do root hair cells absorb?", "gold_chunk_ids": ["en-16"], "reference_answer": "Water and mineral ions.", "answerable": true}
+{"id": "en-16-q4", "language": "en", "question": "Which vessels carry water up the stem?", "gold_chunk_ids": ["en-16"], "reference_answer": "Xylem.", "answerable": true}
+{"id": "en-16-q5", "language": "en", "question": "What does phloem transport?", "gold_chunk_ids": ["en-16"], "reference_answer": "Sugars.", "answerable": true}
+{"id": "en-17-q1", "language": "en", "question": "Why is mass conserved in reactions?", "gold_chunk_ids": ["en-17"], "reference_answer": "Atoms are rearranged, not created or destroyed.", "answerable": true}
+{"id": "en-17-q2", "language": "en", "question": "What does an exothermic reaction do?", "gold_chunk_ids": ["en-17"], "reference_answer": "Releases heat.", "answerable": true}
+{"id": "en-17-q3", "language": "en", "question": "What does a catalyst do?", "gold_chunk_ids": ["en-17"], "reference_answer": "Speeds up a reaction without being used up.", "answerable": true}
+{"id": "en-17-q4", "language": "en", "question": "Name a sign of a chemical reaction.", "gold_chunk_ids": ["en-17"], "reference_answer": "Colour change, gas bubbles or temperature change.", "answerable": true}
+{"id": "en-17-q5", "language": "en", "question": "What does an endothermic reaction do?", "gold_chunk_ids": ["en-17"], "reference_answer": "Takes in heat.", "answerable": true}
+{"id": "en-18-q1", "language": "en", "question": "How do particles move in a gas?", "gold_chunk_ids": ["en-18"], "reference_answer": "Freely and randomly.", "answerable": true}
+{"id": "en-18-q2", "language": "en", "question": "What is diffusion?", "gold_chunk_ids": ["en-18"], "reference_answer": "Particles spreading from high to low concentration.", "answerable": true}
+{"id": "en-18-q3", "language": "en", "question": "What causes gas pressure?", "gold_chunk_ids": ["en-18"], "reference_answer": "Particles colliding with container walls.", "answerable": true}
+{"id": "en-18-q4", "language": "en", "question": "Why does boiling need energy?", "gold_chunk_ids": ["en-18"], "reference_answer": "To overcome forces between particles.", "answerable": true}
+{"id": "en-18-q5", "language": "en", "question": "How are particles arranged in a solid?", "gold_chunk_ids": ["en-18"], "reference_answer": "In fixed positions, vibrating.", "answerable": true}
+{"id": "en-19-q1", "language": "en", "question": "What shape is DNA?", "gold_chunk_ids": ["en-19"], "reference_answer": "A double helix.", "answerable": true}
+{"id": "en-19-q2", "language": "en", "question": "How many chromosomes are in human body cells?", "gold_chunk_ids": ["en-19"], "reference_answer": "46.", "answerable": true}
+{"id": "en-19-q3", "language": "en", "question": "What is an allele?", "gold_chunk_ids": ["en-19"], "reference_answer": "A different version of the same gene.", "answerable": true}
+{"id": "en-19-q4", "language": "en", "question": "Where are chromosomes found?", "gold_chunk_ids": ["en-19"], "reference_answer": "In the nucleus.", "answerable": true}
+{"id": "en-19-q5", "language": "en", "question": "When does a dominant allele show?", "gold_chunk_ids": ["en-19"], "reference_answer": "Even with only one copy.", "answerable": true}
+{"id": "en-20-q1", "language": "en", "question": "Why are fossil fuels non-renewable?", "gold_chunk_ids": ["en-20"], "reference_answer": "They will run out and cannot be replaced quickly.", "answerable": true}
+{"id": "en-20-q2", "language": "en", "question": "Name a renewable energy resource.", "gold_chunk_ids": ["en-20"], "reference_answer": "Solar, wind or hydroelectric.", "answerable": true}
+{"id": "en-20-q3", "language": "en", "question": "What problem does nuclear waste cause?", "gold_chunk_ids": ["en-20"], "reference_answer": "It is radioactive.", "answerable": true}
+{"id": "en-20-q4", "language": "en", "question": "How does insulation save energy?", "gold_chunk_ids": ["en-20"], "reference_answer": "It reduces heat wasted from homes.", "answerable": true}
+{"id": "en-20-q5", "language": "en", "question": "What gas is released when fossil fuels burn?", "gold_chunk_ids": ["en-20"], "reference_answer": "Carbon dioxide.", "answerable": true}
+{"id": "en-21-q1", "language": "en", "question": "How is speed calculated?", "gold_chunk_ids": ["en-21"], "reference_answer": "Distance divided by time.", "answerable": true}
+{"id": "en-21-q2", "language": "en", "question": "What does a flat line on a distance-time graph mean?", "gold_chunk_ids": ["en-21"], "reference_answer": "The object is stationary.", "answerable": true}
+{"id": "en-21-q3", "language": "en", "question": "What does a steeper gradient mean?", "gold_chunk_ids": ["en-21"], "reference_answer": "Faster speed.", "answerable": true}
+{"id": "en-21-q4", "language": "en", "question": "How is acceleration calculated?", "gold_chunk_ids": ["en-21"], "reference_answer": "Change in velocity divided by time.", "answerable": true}
+{"id": "en-21-q5", "language": "en", "question": "How is average speed found?", "gold_chunk_ids": ["en-21"], "reference_answer": "Total distance over total time.", "answerable": true}
+{"id": "en-22-q1", "language": "en", "question": "How is an insoluble solid separated from liquid?", "gold_chunk_ids": ["en-22"], "reference_answer": "By filtration.", "answerable": true}
+{"id": "en-22-q2", "language": "en", "question": "How is a dissolved solid recovered?", "gold_chunk_ids": ["en-22"], "reference_answer": "By evaporation.", "answerable": true}
+{"id": "en-22-q3", "language": "en", "question": "What does chromatography separate?", "gold_chunk_ids": ["en-22"], "reference_answer": "Dissolved substances by travel distance on paper.", "answerable": true}
+{"id": "en-22-q4", "language": "en", "question": "How does distillation work?", "gold_chunk_ids": ["en-22"], "reference_answer": "Liquids boil at different points and vapour condenses.", "answerable": true}
+{"id": "en-22-q5", "language": "en", "question": "Which method separates sand from water?", "gold_chunk_ids": ["en-22"], "reference_answer": "Filtration.", "answerable": true}
+{"id": "en-23-q1", "language": "en", "question": "What carries electrical impulses?", "gold_chunk_ids": ["en-23"], "reference_answer": "Neurones.", "answerable": true}
+{"id": "en-23-q2", "language": "en", "question": "What do sensory neurones do?", "gold_chunk_ids": ["en-23"], "reference_answer": "Carry signals from receptors to the spinal cord and brain.", "answerable": true}
+{"id": "en-23-q3", "language": "en", "question": "What do motor neurones connect to?", "gold_chunk_ids": ["en-23"], "reference_answer": "Muscles.", "answerable": true}
+{"id": "en-23-q4", "language": "en", "question": "Why are reflexes fast?", "gold_chunk_ids": ["en-23"], "reference_answer": "They bypass conscious thought.", "answerable": true}
+{"id": "en-23-q5", "language": "en", "question": "What happens when a muscle receives a signal?", "gold_chunk_ids": ["en-23"], "reference_answer": "It contracts.", "answerable": true}
+{"id": "en-24-q1", "language": "en", "question": "How is pressure calculated?", "gold_chunk_ids": ["en-24"], "reference_answer": "Force divided by area.", "answerable": true}
+{"id": "en-24-q2", "language": "en", "question": "What unit measures pressure?", "gold_chunk_ids": ["en-24"], "reference_answer": "Pascals.", "answerable": true}
+{"id": "en-24-q3", "language": "en", "question": "Why do sharp knives cut well?", "gold_chunk_ids": ["en-24"], "reference_answer": "Small area gives high pressure.", "answerable": true}
+{"id": "en-24-q4", "language": "en", "question": "How does liquid pressure change with depth?", "gold_chunk_ids": ["en-24"], "reference_answer": "It increases.", "answerable": true}
+{"id": "en-24-q5", "language": "en", "question": "What causes atmospheric pressure?", "gold_chunk_ids": ["en-24"], "reference_answer": "The weight of air above us.", "answerable": true}
+{"id": "en-25-q1", "language": "en", "question": "What happens to electrons in ionic bonding?", "gold_chunk_ids": ["en-25"], "reference_answer": "They transfer from metal to non-metal.", "answerable": true}
+{"id": "en-25-q2", "language": "en", "question": "What is shared in covalent bonding?", "gold_chunk_ids": ["en-25"], "reference_answer": "Pairs of electrons.", "answerable": true}
+{"id": "en-25-q3", "language": "en", "question": "Why do metals conduct electricity?", "gold_chunk_ids": ["en-25"], "reference_answer": "Delocalised electrons can move.", "answerable": true}
+{"id": "en-25-q4", "language": "en", "question": "Why do ionic compounds have high melting points?", "gold_chunk_ids": ["en-25"], "reference_answer": "Strong attractions in a giant lattice.", "answerable": true}
+{"id": "en-25-q5", "language": "en", "question": "What particles form in ionic bonding?", "gold_chunk_ids": ["en-25"], "reference_answer": "Charged ions.", "answerable": true}
+{"id": "en-26-q1", "language": "en", "question": "What causes infectious disease?", "gold_chunk_ids": ["en-26"], "reference_answer": "Pathogens such as bacteria and viruses.", "answerable": true}
+{"id": "en-26-q2", "language": "en", "question": "What do white blood cells produce?", "gold_chunk_ids": ["en-26"], "reference_answer": "Antibodies.", "answerable": true}
+{"id": "en-26-q3", "language": "en", "question": "How do vaccines protect us?", "gold_chunk_ids": ["en-26"], "reference_answer": "The body makes memory cells against weakened pathogens.", "answerable": true}
+{"id": "en-26-q4", "language": "en", "question": "Why do antibiotics not cure colds?", "gold_chunk_ids": ["en-26"], "reference_answer": "Colds are viruses and antibiotics only kill bacteria.", "answerable": true}
+{"id": "en-26-q5", "language": "en", "question": "How do white blood cells destroy pathogens directly?", "gold_chunk_ids": ["en-26"], "reference_answer": "They engulf them.", "answerable": true}
+{"id": "en-27-q1", "language": "en", "question": "What are the angles in reflection?", "gold_chunk_ids": ["en-27"], "reference_answer": "Angle of incidence equals angle of reflection.", "answerable": true}
+{"id": "en-27-q2", "language": "en", "question": "What is refraction?", "gold_chunk_ids": ["en-27"], "reference_answer": "Light bending when it changes speed between materials.", "answerable": true}
+{"id": "en-27-q3", "language": "en", "question": "What does a convex lens do to light?", "gold_chunk_ids": ["en-27"], "reference_answer": "Converges it to a focal point.", "answerable": true}
+{"id": "en-27-q4", "language": "en", "question": "What splits white light into a spectrum?", "gold_chunk_ids": ["en-27"], "reference_answer": "A prism.", "answerable": true}
+{"id": "en-27-q5", "language": "en", "question": "How does light travel?", "gold_chunk_ids": ["en-27"], "reference_answer": "In straight lines.", "answerable": true}
+{"id": "en-28-q1", "language": "en", "question": "How do igneous rocks form?", "gold_chunk_ids": ["en-28"], "reference_answer": "Magma cools and solidifies.", "answerable": true}
+{"id": "en-28-q2", "language": "en", "question": "Which rocks may contain fossils?", "gold_chunk_ids": ["en-28"], "reference_answer": "Sedimentary rocks.", "answerable": true}
+{"id": "en-28-q3", "language": "en", "question": "What forms metamorphic rocks?", "gold_chunk_ids": ["en-28"], "reference_answer": "Heat and pressure changing existing rocks.", "answerable": true}
+{"id": "en-28-q4", "language": "en", "question": "Name a type of weathering.", "gold_chunk_ids": ["en-28"], "reference_answer": "Freeze-thaw, roots or acid rain.", "answerable": true}
+{"id": "en-28-q5", "language": "en", "question": "How do sedimentary rocks form?", "gold_chunk_ids": ["en-28"], "reference_answer": "Compressed layers of sediment.", "answerable": true}
+{"id": "en-29-q1", "language": "en", "question": "What are enzymes made of?", "gold_chunk_ids": ["en-29"], "reference_answer": "Protein.", "answerable": true}
+{"id": "en-29-q2", "language": "en", "question": "What does the lock and key model explain?", "gold_chunk_ids": ["en-29"], "reference_answer": "Each enzyme fits one substrate shape.", "answerable": true}
+{"id": "en-29-q3", "language": "en", "question": "What does high temperature do to enzymes?", "gold_chunk_ids": ["en-29"], "reference_answer": "Denatures them, changing the active site.", "answerable": true}
+{"id": "en-29-q4", "language": "en", "question": "What is the active site?", "gold_chunk_ids": ["en-29"], "reference_answer": "The part of the enzyme the substrate fits into.", "answerable": true}
+{"id": "en-29-q5", "language": "en", "question": "How does pH affect enzymes?", "gold_chunk_ids": ["en-29"], "reference_answer": "Each enzyme has an optimum pH.", "answerable": true}
+{"id": "en-30-q1", "language": "en", "question": "What spins the turbine in a power station?", "gold_chunk_ids": ["en-30"], "reference_answer": "Steam from heated water.", "answerable": true}
+{"id": "en-30-q2", "language": "en", "question": "How does a generator produce voltage?", "gold_chunk_ids": ["en-30"], "reference_answer": "A magnet rotating in coils induces voltage.", "answerable": true}
+{"id": "en-30-q3", "language": "en", "question": "Why is electricity transmitted at high voltage?", "gold_chunk_ids": ["en-30"], "reference_answer": "To reduce energy loss in cables.", "answerable": true}
+{"id": "en-30-q4", "language": "en", "question": "What do transformers do?", "gold_chunk_ids": ["en-30"], "reference_answer": "Step voltage up or down.", "answerable": true}
+{"id": "en-30-q5", "language": "en", "question": "What is the national grid?", "gold_chunk_ids": ["en-30"], "reference_answer": "The network transmitting electricity around the country.", "answerable": true}
+{"id": "ar-01-q1", "language": "ar", "question": "أين تحدث عملية التمثيل الضوئي؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "داخل البلاستيدات الخضراء.", "answerable": true}
+{"id": "ar-01-q2", "language": "ar", "question": "ما الصبغة الخضراء في أوراق النبات؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "الكلوروفيل.", "answerable": true}
+{"id": "ar-01-q3", "language": "ar", "question": "ما الغاز المنطلق من التمثيل الضوئي؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "الأكسجين.", "answerable": true}
+{"id": "ar-01-q4", "language": "ar", "question": "ما المواد التي يستخدمها النبات لصنع الجلوكوز؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "ضوء الشمس والماء وثاني أكسيد الكربون.", "answerable": true}
+{"id": "ar-01-q5", "language": "ar", "question": "ماذا يحدث لسرعة التمثيل الضوئي عند زيادة شدة الضوء؟", "gold_chunk_ids": ["ar-01"], "reference_answer": "تزداد حتى يصبح عامل آخر محدودا.", "answerable": true}
+{"id": "ar-02-q1", "language": "ar", "question": "أين تحرر الطاقة من الجلوكوز؟", "gold_chunk_ids": ["ar-02"], "reference_answer": "داخل الميتوكوندريا.", "answerable": true}
+{"id": "ar-02-q2", "language": "ar", "question": "ما نواتج التنفس الهوائي؟", "gold_chunk_ids": ["ar-02"], "reference_answer": "ثاني أكسيد الكربون والماء والطاقة.", "answerable": true}
+{"id": "ar-02-q3", "language": "ar", "question": "ما الذي يتراكم في العضلات عند نقص الأكسجين؟", "gold_chunk_ids": ["ar-02"], "reference_answer": "حمض اللاكتيك.", "answerable": true}
+{"id": "ar-02-q4", "language": "ar", "question": "لماذا تتنفس الخلايا؟", "gold_chunk_ids": ["ar-02"], "reference_answer": "لتحرير الطاقة للحركة والنمو.", "answerable": true}
+{"id": "ar-02-q5", "language": "ar", "question": "أي نوع من التنفس يحتاج إلى الأكسجين؟", "gold_chunk_ids": ["ar-02"], "reference_answer": "التنفس الهوائي.", "answerable": true}
+{"id": "ar-03-q1", "language": "ar", "question": "كيف تتكون السحب؟", "gold_chunk_ids": ["ar-03"], "reference_answer": "بتكاثف بخار الماء.", "answerable": true}
+{"id": "ar-03-q2", "language": "ar", "question": "ما عملية النتح؟", "gold_chunk_ids": ["ar-03"], "reference_answer": "إطلاق النباتات بخار الماء من الأوراق.", "answerable": true}
+{"id": "ar-03-q3", "language": "ar", "question": "ما مصدر طاقة التبخر؟", "gold_chunk_ids": ["ar-03"], "reference_answer": "الشمس.", "answerable": true}
+{"id": "ar-03-q4", "language": "ar", "question": "أين يتجمع ماء المطر؟", "gold_chunk_ids": ["ar-03"], "reference_answer": "في الأنهار والمياه الجوفية.", "answerable": true}
+{"id": "ar-03-q5", "language": "ar", "question": "من أين يتبخر الماء؟", "gold_chunk_ids": ["ar-03"], "reference_answer": "من البحار والبحيرات.", "answerable": true}
+{"id": "ar-04-q1", "language": "ar", "question": "بم تقاس القوة؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "بالنيوتن.", "answerable": true}
+{"id": "ar-04-q2", "language": "ar", "question": "ماذا يفعل الاحتكاك بالأجسام المتحركة؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "يقاوم حركتها.", "answerable": true}
+{"id": "ar-04-q3", "language": "ar", "question": "كم تبلغ جاذبية الأرض تقريبا؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "عشرة نيوتن لكل كيلوجرام.", "answerable": true}
+{"id": "ar-04-q4", "language": "ar", "question": "ماذا يحدث عند توازن القوى؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "يبقى الجسم بسرعة ثابتة.", "answerable": true}
+{"id": "ar-04-q5", "language": "ar", "question": "ما الذي يسبب التسارع؟", "gold_chunk_ids": ["ar-04"], "reference_answer": "القوة المحصلة.", "answerable": true}
+{"id": "ar-05-q1", "language": "ar", "question": "بم يقاس التيار الكهربائي؟", "gold_chunk_ids": ["ar-05"], "reference_answer": "بالأمبير.", "answerable": true}
+{"id": "ar-05-q2", "language": "ar", "question": "كيف يوصل الأميتر؟", "gold_chunk_ids": ["ar-05"], "reference_answer": "على التوالي.", "answerable": true}
+{"id": "ar-05-q3", "language": "ar", "question": "بم تقاس المقاومة؟", "gold_chunk_ids": ["ar-05"], "reference_answer": "بالأوم.", "answerable": true}
+{"id": "ar-05-q4", "language": "ar", "question": "كيف يكون التيار في دائرة التوالي؟", "gold_chunk_ids": ["ar-05"], "reference_answer": "واحدا في كل مكان.", "answerable": true}
+{"id": "ar-05-q5", "language": "ar", "question": "ماذا يحدث للتيار في التوازي؟", "gold_chunk_ids": ["ar-05"], "reference_answer": "يتفرع بين الفروع.", "answerable": true}
+{"id": "ar-06-q1", "language": "ar", "question": "ما جسيمات نواة الذرة؟", "gold_chunk_ids": ["ar-06"], "reference_answer": "البروتونات والنيوترونات.", "answerable": true}
+{"id": "ar-06-q2", "language": "ar", "question": "على ماذا يدل العدد الذري؟", "gold_chunk_ids": ["ar-06"], "reference_answer": "عدد البروتونات.", "answerable": true}
+{"id": "ar-06-q3", "language": "ar", "question": "كيف تختلف نظائر العنصر؟", "gold_chunk_ids": ["ar-06"], "reference_answer": "في عدد النيوترونات.", "answerable": true}
+{"id": "ar-06-q4", "language": "ar", "question": "ما الذي يحدد نشاط العنصر؟", "gold_chunk_ids": ["ar-06"], "reference_answer": "إلكترونات الغلاف الخارجي.", "answerable": true}
+{"id": "ar-06-q5", "language": "ar", "question": "ما الذي يحيط بنواة الذرة؟", "gold_chunk_ids": ["ar-06"], "reference_answer": "الإلكترونات.", "answerable": true}
+{"id": "ar-07-q1", "language": "ar", "question": "ما درجة حموضة الأحماض؟", "gold_chunk_ids": ["ar-07"], "reference_answer": "أقل من سبعة.", "answerable": true}
+{"id": "ar-07-q2", "language": "ar", "question": "ما نواتج تعادل الحمض والقلوي؟", "gold_chunk_ids": ["ar-07"], "reference_answer": "ملح وماء.", "answerable": true}
+{"id": "ar-07-q3", "language": "ar", "question": "كيف يدل الكاشف العام على الحموضة؟", "gold_chunk_ids": ["ar-07"], "reference_answer": "بتغير لونه.", "answerable": true}
+{"id": "ar-07-q4", "language": "ar", "question": "ما درجة حموضة المحلول المتعادل؟", "gold_chunk_ids": ["ar-07"], "reference_answer": "سبعة.", "answerable": true}
+{"id": "ar-07-q5", "language": "ar", "question": "كيف تتأين الأحماض القوية؟", "gold_chunk_ids": ["ar-07"], "reference_answer": "تماما في الماء.", "answerable": true}
+{"id": "ar-08-q1", "language": "ar", "question": "ماذا يكسر إنزيم الأميليز؟", "gold_chunk_ids": ["ar-08"], "reference_answer": "النشا إلى سكريات.", "answerable": true}
+{"id": "ar-08-q2", "language": "ar", "question": "أين يحدث معظم الامتصاص؟", "gold_chunk_ids": ["ar-08"], "reference_answer": "في الأمعاء الدقيقة.", "answerable": true}
+{"id": "ar-08-q3", "language": "ar", "question": "كيف تساعد الخملات على الامتصاص؟", "gold_chunk_ids": ["ar-08"], "reference_answer": "تزيد مساحة السطح.", "answerable": true}
+{"id": "ar-08-q4", "language": "ar", "question": "بم تهضم المعدة البروتين؟", "gold_chunk_ids": ["ar-08"], "reference_answer": "بالحمض وإنزيمات البروتييز.", "answerable": true}
+{"id": "ar-08-q5", "language": "ar", "question": "لماذا تكسر جزيئات الطعام؟", "gold_chunk_ids": ["ar-08"], "reference_answer": "لتصبح صغيرة وذائبة قابلة للامتصاص.", "answerable": true}
+{"id": "ar-09-q1", "language": "ar", "question": "ما الموطن؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "مكان عيش الكائن.", "answerable": true}
+{"id": "ar-09-q2", "language": "ar", "question": "كيف تصنع المنتجات غذاءها؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "بالتمثيل الضوئي.", "answerable": true}
+{"id": "ar-09-q3", "language": "ar", "question": "ماذا تفعل المحللات؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "تحلل المواد الميتة وتعيد العناصر.", "answerable": true}
+{"id": "ar-09-q4", "language": "ar", "question": "على ماذا تتغذى المستهلكات؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "على كائنات أخرى.", "answerable": true}
+{"id": "ar-09-q5", "language": "ar", "question": "لماذا يؤثر اختفاء نوع واحد؟", "gold_chunk_ids": ["ar-09"], "reference_answer": "قد يؤثر في الشبكة الغذائية كلها.", "answerable": true}
+{"id": "ar-10-q1", "language": "ar", "question": "ماذا تنقل الموجات؟", "gold_chunk_ids": ["ar-10"], "reference_answer": "الطاقة دون المادة.", "answerable": true}
+{"id": "ar-10-q2", "language": "ar", "question": "بم يقاس التردد؟", "gold_chunk_ids": ["ar-10"], "reference_answer": "بالهرتز.", "answerable": true}
+{"id": "ar-10-q3", "language": "ar", "question": "أي الموجات تنتقل في الفراغ؟", "gold_chunk_ids": ["ar-10"], "reference_answer": "الضوء.", "answerable": true}
+{"id": "ar-10-q4", "language": "ar", "question": "ما الطول الموجي؟", "gold_chunk_ids": ["ar-10"], "reference_answer": "المسافة بين قمتين متتاليتين.", "answerable": true}
+{"id": "ar-10-q5", "language": "ar", "question": "بم ترتبط سعة موجة الصوت؟", "gold_chunk_ids": ["ar-10"], "reference_answer": "بشدة الصوت.", "answerable": true}
+{"id": "unans-en-01", "language": "en", "question": "Who won the football World Cup in 2022?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-02", "language": "en", "question": "What is the capital city of Australia?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-03", "language": "en", "question": "How do I bake a chocolate cake?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-04", "language": "en", "question": "What year did humans first land on the Moon?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-05", "language": "en", "question": "Who wrote the play Hamlet?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-06", "language": "en", "question": "What is the exchange rate of the euro today?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-07", "language": "en", "question": "How many people live in Tokyo?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-08", "language": "en", "question": "What is the fastest land animal?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-09", "language": "en", "question": "Who painted the Mona Lisa?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-10", "language": "en", "question": "What is the chemical symbol for gold?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-11", "language": "en", "question": "How deep is the Pacific Ocean?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-12", "language": "en", "question": "What language is spoken in Brazil?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-13", "language": "en", "question": "Who invented the telephone?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-14", "language": "en", "question": "What is the tallest mountain on Earth?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-15", "language": "en", "question": "How many sides does a hexagon have?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-16", "language": "en", "question": "What is the main ingredient in guacamole?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-17", "language": "en", "question": "Who was the first president of the United States?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-18", "language": "en", "question": "What is the speed of a cheetah in kilometres per hour?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-19", "language": "en", "question": "How many continents are there?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-en-20", "language": "en", "question": "What year did the Second World War end?", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-ar-01", "language": "ar", "question": "من فاز بكأس العالم لكرة القدم عام ألفين واثنين وعشرين؟", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-ar-02", "language": "ar", "question": "ما عاصمة أستراليا؟", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-ar-03", "language": "ar", "question": "كيف أخبز كعكة الشوكولاتة؟", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-ar-04", "language": "ar", "question": "من كتب مسرحية هاملت؟", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-ar-05", "language": "ar", "question": "ما أسرع حيوان بري؟", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-ar-06", "language": "ar", "question": "كم عدد قارات العالم؟", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-ar-07", "language": "ar", "question": "ما أطول جبل على الأرض؟", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-ar-08", "language": "ar", "question": "من رسم لوحة الموناليزا؟", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-ar-09", "language": "ar", "question": "كم عدد أضلاع الشكل السداسي؟", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
+{"id": "unans-ar-10", "language": "ar", "question": "ما اللغة الرسمية في البرازيل؟", "gold_chunk_ids": [], "reference_answer": "", "answerable": false}
