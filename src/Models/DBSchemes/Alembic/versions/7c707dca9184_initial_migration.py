@@ -1,18 +1,15 @@
 """Initial migration
 
 Revision ID: 7c707dca9184
-Revises: 
+Revises:
 Create Date: 2025-08-18 03:17:33.921910
 
 """
+
 from typing import Sequence, Union
 
-from alembic import op
-import sqlalchemy as sa
-
-
 # revision identifiers, used by Alembic.
-revision: str = '7c707dca9184'
+revision: str = "7c707dca9184"
 down_revision: Union[str, None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None

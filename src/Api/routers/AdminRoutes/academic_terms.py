@@ -3,19 +3,18 @@ Academic Terms Admin Routes
 Handles CRUD operations for academic terms.
 """
 
-from typing import List
 from uuid import UUID
+
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.Controllers.admin_controller import AdminController
-from src.Api.dependencies import get_db_session, RoleChecker
+from src.Api.dependencies import RoleChecker, get_db_session
 from src.Api.Schemes.admin import (
     AcademicTermCreateModel,
-    AcademicTermUpdateModel,
     AcademicTermResponseModel,
-    AcademicTermListResponseModel
+    AcademicTermUpdateModel,
 )
+from src.Controllers.admin_controller import AdminController
 
 router = APIRouter(prefix="/academic-terms", tags=["Admin - Academic Terms"])
 
@@ -25,8 +24,7 @@ admin_required = RoleChecker(allowed_roles=["admin"])
 
 @router.post("/", response_model=AcademicTermResponseModel, dependencies=[Depends(admin_required)])
 async def create_academic_term(
-    term_data: AcademicTermCreateModel,
-    session: AsyncSession = Depends(get_db_session)
+    term_data: AcademicTermCreateModel, session: AsyncSession = Depends(get_db_session)
 ):
     """Create a new academic term"""
     controller = AdminController(session)
@@ -38,7 +36,7 @@ async def create_academic_term(
 async def get_all_academic_terms(
     skip: int = Query(0, ge=0, description="Number of records to skip"),
     limit: int = Query(100, ge=1, le=1000, description="Number of records to retrieve"),
-    session: AsyncSession = Depends(get_db_session)
+    session: AsyncSession = Depends(get_db_session),
 ):
     """Get all academic terms with pagination"""
     controller = AdminController(session)
@@ -46,11 +44,10 @@ async def get_all_academic_terms(
     return result
 
 
-@router.get("/{term_id}", response_model=AcademicTermResponseModel, dependencies=[Depends(admin_required)])
-async def get_academic_term(
-    term_id: UUID,
-    session: AsyncSession = Depends(get_db_session)
-):
+@router.get(
+    "/{term_id}", response_model=AcademicTermResponseModel, dependencies=[Depends(admin_required)]
+)
+async def get_academic_term(term_id: UUID, session: AsyncSession = Depends(get_db_session)):
     """Get academic term by ID"""
     controller = AdminController(session)
     result = await controller.get_academic_term(term_id)
@@ -62,7 +59,7 @@ async def update_academic_term(
     term_id: UUID,
     term_data: AcademicTermUpdateModel,
     session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    current_user=Depends(admin_required),
 ):
     """Update an academic term"""
     controller = AdminController(session)
@@ -74,7 +71,7 @@ async def update_academic_term(
 async def delete_academic_term(
     term_id: UUID,
     session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    current_user=Depends(admin_required),
 ):
     """Delete an academic term"""
     controller = AdminController(session)
@@ -86,7 +83,7 @@ async def delete_academic_term(
 async def set_active_term(
     term_id: UUID,
     session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    current_user=Depends(admin_required),
 ):
     """Set a term as the active term"""
     controller = AdminController(session)
@@ -98,7 +95,7 @@ async def set_active_term(
 async def get_term_statistics(
     term_id: UUID,
     session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    current_user=Depends(admin_required),
 ):
     """Get statistics for a specific term"""
     controller = AdminController(session)

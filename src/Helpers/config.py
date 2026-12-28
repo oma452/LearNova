@@ -1,5 +1,6 @@
 from pydantic_settings import BaseSettings
 
+
 class Settings(BaseSettings):
     APP_NAME: str
     APP_VERSION: str
@@ -34,12 +35,12 @@ class Settings(BaseSettings):
     REDIS_DB: int = 0
 
     # Celery Config
-    CELERY_BROKER_URL: str 
-    CELERY_RESULT_BACKEND: str 
+    CELERY_BROKER_URL: str
+    CELERY_RESULT_BACKEND: str
     CELERY_TASK_SERIALIZER: str = "json"
-    CELERY_TASK_ACKS_LATE: bool 
-    CELERY_TASK_TIME_LIMIT: int 
-    CELERY_WORKER_CONCURRENCY: int 
+    CELERY_TASK_ACKS_LATE: bool
+    CELERY_TASK_TIME_LIMIT: int
+    CELERY_WORKER_CONCURRENCY: int
 
     # VectorDB Config
     VECTOR_DB_BACKEND: str
@@ -56,6 +57,14 @@ class Settings(BaseSettings):
     INPUT_DEFAULT_MAX_CHARACTERS: int
     GENERATION_DEFAULT_MAX_TOKENS: int
     GENERATION_DEFAULT_TEMPERATURE: float
+    # Upgrade settings (all optional with safe defaults)
+    CORS_ORIGINS: str = "http://localhost:3000,http://localhost:8000"
+    RETRIEVAL_MODE: str = "hybrid"  # dense|bm25|hybrid|hybrid_rerank
+    ABSTENTION_THRESHOLD: float = 0.15
+    RERANKER_ENABLED: bool = False
+    RERANKER_MODEL_ID: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+    ADMIN_METRICS_TOKEN: str = ""
+    CHECKPOINTER_BACKEND: str = "redis"  # redis|memory (memory only for tests)
 
     class Config:
         env_file = ".env"

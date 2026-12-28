@@ -1,8 +1,7 @@
-from pathlib import Path
-from typing import Any, Dict
-
 import logging
 from email.message import EmailMessage
+from pathlib import Path
+from typing import Any, Dict
 
 from src.Helpers.config import get_settings
 
@@ -50,7 +49,9 @@ class SMTPMailer:
 
         email = EmailMessage()
         email["From"] = self.settings.MAIL_FROM
-        email["To"] = ", ".join(recipients) if isinstance(recipients, (list, tuple)) else str(recipients)
+        email["To"] = (
+            ", ".join(recipients) if isinstance(recipients, (list, tuple)) else str(recipients)
+        )
         email["Subject"] = subject
         email.set_content(body, subtype="html")
 
@@ -70,6 +71,3 @@ class SMTPMailer:
 
 # instantiate mailer
 mail = SMTPMailer(settings)
-
-
-

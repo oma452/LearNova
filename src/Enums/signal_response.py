@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class SignalResponse(Enum):
     SIGNUP_SUCCESS = "Account Created! Check email to verify your account"
     SIGNUP_FAILURE = "signup_failure"
@@ -13,6 +14,3 @@ class SignalResponse(Enum):
     USER_NOT_FOUND = "User not found"
     NO_FILE_UPLOADED = "No file uploaded"
     NO_FILE_NAME_PROVIDED = "No file name provided"
-
-
-    

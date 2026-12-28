@@ -1,9 +1,11 @@
-from .Providers.pgvector_provider import PGVectorProvider
-from .vectordb_enums import VectorDBEnums
 from sqlalchemy.orm import sessionmaker
 
+from .Providers.pgvector_provider import PGVectorProvider
+from .vectordb_enums import VectorDBEnums
+
+
 class VectorDBProviderFactory:
-    def __init__(self, config, db_client: sessionmaker=None):
+    def __init__(self, config, db_client: sessionmaker = None):
         self.config = config
 
         self.db_client = db_client
@@ -16,5 +18,5 @@ class VectorDBProviderFactory:
                 default_vector_size=self.config.EMBEDDING_MODEL_SIZE,
                 index_threshold=self.config.VECTOR_DB_PGVEC_INDEX_THRESHOLD,
             )
-        
+
         return None

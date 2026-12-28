@@ -1,11 +1,13 @@
-from sqlalchemy.ext.asyncio import AsyncSession
-from fastapi import Depends, Request
 from typing import AsyncGenerator
+
+from fastapi import Request
+from sqlalchemy.ext.asyncio import AsyncSession
+
 
 async def get_db_session(request: Request) -> AsyncGenerator[AsyncSession, None]:
     """
     Dependency to get a database session for a single request.
-    
+
     This ensures proper transaction management where the entire request
     is treated as a single atomic transaction.
     """

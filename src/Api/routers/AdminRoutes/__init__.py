@@ -6,11 +6,11 @@ Combines all admin routes into a single router.
 from fastapi import APIRouter
 
 from .academic_terms import router as academic_terms_router
-from .term_weeks import router as term_weeks_router
-from .subjects import router as subjects_router
 from .analytics import router as analytics_router
-from .id_generation import router as id_generation_router
 from .classroom_management import router as classroom_management_router
+from .id_generation import router as id_generation_router
+from .subjects import router as subjects_router
+from .term_weeks import router as term_weeks_router
 
 # Main admin router
 admin_router = APIRouter(prefix="/api/v1/admin", tags=["Admin"])
@@ -31,12 +31,12 @@ async def admin_dashboard():
         "message": "Admin Dashboard",
         "available_endpoints": [
             "/api/v1/admin/academic-terms",
-            "/api/v1/admin/term-weeks", 
+            "/api/v1/admin/term-weeks",
             "/api/v1/admin/subjects",
             "/api/v1/admin/analytics",
             "/api/v1/admin/id-generation",
-            "/api/v1/admin/classrooms"
-        ]
+            "/api/v1/admin/classrooms",
+        ],
     }
 
 

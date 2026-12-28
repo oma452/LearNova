@@ -5,44 +5,39 @@ This module provides utilities for creating, validating, and managing
 JWT access and refresh tokens with proper security practices.
 """
 
-from datetime import datetime, timedelta, timezone
-from typing import Optional, Dict, Any
-from uuid import UUID
-from itsdangerous import URLSafeTimedSerializer
-import secrets
-import hashlib
 import logging
 import uuid
-import jwt
+from datetime import datetime, timedelta
+
 import bcrypt
-import aioredis
-from uvicorn import Config
+import jwt
+from itsdangerous import URLSafeTimedSerializer
+from redis import asyncio as aioredis
 
 from src.Helpers.config import get_settings
 
 settings = get_settings()
 
 
-
 class JWTHandler:
     """
     JWT token handler with secure token generation and validation.
     """
-    
+
     # Token types
     ACCESS_TOKEN = "access"
     REFRESH_TOKEN = "refresh"
-    JTI_EXPIRY = 3600
-    
+    JTI_EXPIRY = settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES * 60
+
     @staticmethod
-    def create_access_token(
-        user_data: dict, expiry: timedelta = None, refresh: bool = False
-    ):
+    def create_access_token(user_data: dict, expiry: timedelta = None, refresh: bool = False):
         payload = {}
 
         payload["user"] = user_data
         payload["exp"] = datetime.now() + (
-            expiry if expiry is not None else timedelta(minutes=settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES)
+            expiry
+            if expiry is not None
+            else timedelta(minutes=settings.JWT_ACCESS_TOKEN_EXPIRE_MINUTES)
         )
         payload["jti"] = str(uuid.uuid4())
 
@@ -53,7 +48,7 @@ class JWTHandler:
         )
 
         return token
-    
+
     @staticmethod
     def decode_token(token: str) -> dict:
         try:
@@ -66,15 +61,14 @@ class JWTHandler:
         except jwt.PyJWTError as e:
             logging.exception(e)
             return None
-        
+
     @staticmethod
-    async def add_jti_to_blocklist(jti: str , redis_client : aioredis.Redis) -> None:
+    async def add_jti_to_blocklist(jti: str, redis_client: aioredis.Redis) -> None:
         """
         Add JWT ID (JTI) to the blocklist in Redis.
         """
         await redis_client.set(name=jti, value="", ex=JWTHandler.JTI_EXPIRY)
 
-    
     @staticmethod
     async def is_token_in_blocklist(jti: str, redis_client: aioredis.Redis) -> bool:
         """
@@ -83,61 +77,57 @@ class JWTHandler:
         jti = await redis_client.get(jti)
 
         return jti is not None
-    
 
 
 class PasswordHandler:
     """
     Secure password hashing and verification using bcrypt.
     """
-    
+
     @staticmethod
     def hash_password(password: str) -> str:
         """
         Hash a password using bcrypt.
-        
+
         Args:
             password: Plain text password
-            
+
         Returns:
             Hashed password string
         """
-        
+
         # Generate salt and hash password
         salt = bcrypt.gensalt()
-        hashed = bcrypt.hashpw(password.encode('utf-8'), salt)
-        return hashed.decode('utf-8')
-    
+        hashed = bcrypt.hashpw(password.encode("utf-8"), salt)
+        return hashed.decode("utf-8")
+
     @staticmethod
     def verify_password(password: str, hashed_password: str) -> bool:
         """
         Verify a password against its hash.
-        
+
         Args:
             password: Plain text password
             hashed_password: Previously hashed password
-            
+
         Returns:
             True if password matches, False otherwise
         """
         if not password or not hashed_password:
             return False
-        
+
         try:
-            return bcrypt.checkpw(password.encode('utf-8'), hashed_password.encode('utf-8'))
+            return bcrypt.checkpw(password.encode("utf-8"), hashed_password.encode("utf-8"))
         except Exception:
             return False
-        
 
 
 class TokenSerializer:
     """
     Utility for generating and validating time-sensitive tokens.
     """
-    
 
-    serializer = URLSafeTimedSerializer(
-            secret_key=settings.JWT_SECRET, salt="email-configuration")
+    serializer = URLSafeTimedSerializer(secret_key=settings.JWT_SECRET, salt="email-configuration")
 
     @staticmethod
     def create_url_safe_token(data: dict):
