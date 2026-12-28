@@ -2,6 +2,8 @@
 
 AI-powered educational platform for schools: personalized learning, dynamic assessments, and actionable analytics for students, teachers, parents, and admins.
 
+[![CI](https://github.com/oma452/LearNova/actions/workflows/ci.yml/badge.svg)](https://github.com/oma452/LearNova/actions/workflows/ci.yml)
+[![codecov](https://codecov.io/gh/oma452/LearNova/branch/main/graph/badge.svg)](https://codecov.io/gh/oma452/LearNova)
 ![Python](https://img.shields.io/badge/python-3.10+-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-async-009688)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791)

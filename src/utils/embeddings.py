@@ -37,6 +37,8 @@ class EmbeddingGenerator:
         Raises:
             ValueError: If embedding generation fails
         """
+        if not text or not text.strip():
+            raise ValueError('Cannot embed empty text')
         try:
             # Truncate text if too long
             if len(text) > self.MAX_CHUNK_SIZE:
