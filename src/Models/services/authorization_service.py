@@ -1,11 +1,14 @@
-from typing import Optional, Union
-from sqlalchemy.ext.asyncio import AsyncSession
+from typing import Optional
+
 from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from src.Enums.user_type_enums import UserIDPrefix
+
 
 class AuthorizationService:
     """Enhanced authorization service with role-based unique IDs"""
-    
+
     @staticmethod
     def get_user_role_from_id(unique_id: str) -> str:
         """Determine user role from unique ID pattern"""
@@ -19,16 +22,16 @@ class AuthorizationService:
             return UserIDPrefix.PARENT.value
         else:
             raise ValueError(f"Invalid unique ID format: {unique_id}")
-    
+
     @staticmethod
     async def get_user_by_unique_id(session: AsyncSession, unique_id: str) -> Optional[dict]:
         """
         Get user data by unique ID from appropriate table
-        
+
         Args:
             session: Database session
             unique_id: The unique ID to search for
-            
+
         Returns:
             dict: User data or None if not found
         """
@@ -42,7 +45,7 @@ class AuthorizationService:
                     FROM students 
                     WHERE unique_id = :unique_id
                 """),
-                {"unique_id": unique_id}
+                {"unique_id": unique_id},
             )
         elif role == UserIDPrefix.TEACHER.value:
             result = await session.execute(
@@ -52,7 +55,7 @@ class AuthorizationService:
                     FROM teachers 
                     WHERE unique_id = :unique_id
                 """),
-                {"unique_id": unique_id}
+                {"unique_id": unique_id},
             )
         elif role == UserIDPrefix.ADMIN.value:
             result = await session.execute(
@@ -61,7 +64,7 @@ class AuthorizationService:
                     FROM admins 
                     WHERE unique_id = :unique_id
                 """),
-                {"unique_id": unique_id}
+                {"unique_id": unique_id},
             )
         elif role == UserIDPrefix.PARENT.value:
             result = await session.execute(
@@ -71,26 +74,28 @@ class AuthorizationService:
                     FROM parents 
                     WHERE unique_id = :unique_id
                 """),
-                {"unique_id": unique_id}
+                {"unique_id": unique_id},
             )
         else:
             return None
-        
+
         row = result.fetchone()
         if row:
             return dict(row._mapping)
         return None
-    
+
     @staticmethod
-    async def _verify_parent_student_access(session: AsyncSession, parent_unique_id: str, student_unique_id: str) -> bool:
+    async def _verify_parent_student_access(
+        session: AsyncSession, parent_unique_id: str, student_unique_id: str
+    ) -> bool:
         """
         Verify if parent has access to specific student's data
-        
+
         Args:
             session: Database session
             parent_unique_id: Parent's unique ID
             student_unique_id: Student's unique ID
-            
+
         Returns:
             bool: True if parent has access to student, False otherwise
         """
@@ -103,12 +108,11 @@ class AuthorizationService:
                 AND s.unique_id = :student_id
                 AND psl.is_active = true
             """),
-            {"parent_id": parent_unique_id, "student_id": student_unique_id}
+            {"parent_id": parent_unique_id, "student_id": student_unique_id},
         )
-        
+
         return result.scalar_one_or_none() is not None
-    
-    
+
     @staticmethod
     async def _get_parent_accessible_students(session: AsyncSession, parent_unique_id: str) -> list:
         """Get list of student IDs that parent can access"""
@@ -120,7 +124,7 @@ class AuthorizationService:
                 WHERE p.unique_id = :parent_id 
                 AND psl.is_active = true
             """),
-            {"parent_id": parent_unique_id}
+            {"parent_id": parent_unique_id},
         )
-        
+
         return [row[0] for row in result.fetchall()]

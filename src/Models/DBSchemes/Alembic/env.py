@@ -1,9 +1,7 @@
 from logging.config import fileConfig
 
-from sqlalchemy import engine_from_config
-from sqlalchemy import pool
-
 from alembic import context
+from sqlalchemy import engine_from_config, pool
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
@@ -14,29 +12,20 @@ config = context.config
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-import sys
 import os
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..', 'Schemes')))
-from src.Models.DBSchemes.Schemes.base import BaseModel
+import sys
+
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Schemes")))
 # Import all models so Alembic can detect them
-from src.Models.DBSchemes.Schemes import (
-    academic_term,
-    analytics,
-    associations,
-    exam_models,
-    lesson,
-    question_models,
-    student_response_models,
-    subject,
-    term_week,
-    user_models
-)
+from src.Models.DBSchemes.Schemes.base import BaseModel
+
 target_metadata = BaseModel.metadata
 
 # Load application settings so migrations use the same DB credentials
 try:
     # import here to avoid heavy imports earlier
     from src.Helpers.config import get_settings
+
     settings = get_settings()
 
     # Build a sync URL for Alembic (alembic runs synchronously). If the
@@ -99,9 +88,7 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
-        context.configure(
-            connection=connection, target_metadata=target_metadata
-        )
+        context.configure(connection=connection, target_metadata=target_metadata)
 
         with context.begin_transaction():
             context.run_migrations()

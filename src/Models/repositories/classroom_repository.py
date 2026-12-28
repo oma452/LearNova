@@ -1,14 +1,15 @@
-from typing import List, Optional, Dict, Any, Tuple, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 from uuid import UUID
+
+from sqlalchemy import and_
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import and_, or_, func
 from sqlalchemy.future import select
-from sqlalchemy.orm import joinedload
-from .base import BaseRepository
-from ..DBSchemes.Schemes.associations import ClassRoom
-from ..DBSchemes.Schemes.user_models import Teacher
-from ..DBSchemes.Schemes.subject import Subject
+
 from ..DBSchemes.Schemes.academic_term import AcademicTerm
+from ..DBSchemes.Schemes.associations import ClassRoom
+from ..DBSchemes.Schemes.subject import Subject
+from ..DBSchemes.Schemes.user_models import Teacher
+from .base import BaseRepository
 
 
 class ClassRoomRepository(BaseRepository[ClassRoom]):
@@ -27,7 +28,7 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
             "update_teacher_for_classroom",
             "search_classrooms",
             "count_student_classrooms",
-            "get_student_classrooms_with_details"
+            "get_student_classrooms_with_details",
         ]
 
     async def create_classroom(
@@ -36,13 +37,11 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
         teacher_id: UUID,
         term_id: UUID,
         grade_level: str,
-        classroom_name: Optional[str] = None
+        classroom_name: Optional[str] = None,
     ) -> ClassRoom:
         """Create a new classroom"""
         # Check if classroom already exists with same configuration
-        existing = await self.get_by_configuration(
-            subject_id, teacher_id, term_id, grade_level
-        )
+        existing = await self.get_by_configuration(subject_id, teacher_id, term_id, grade_level)
         if existing:
             return existing
 
@@ -51,16 +50,12 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
             "teacher_id": teacher_id,
             "term_id": term_id,
             "grade_level": grade_level,
-            "classroom_name": classroom_name
+            "classroom_name": classroom_name,
         }
         return await self.create(**classroom_data)
 
     async def get_by_configuration(
-        self,
-        subject_id: UUID,
-        teacher_id: UUID,
-        term_id: UUID,
-        grade_level: str
+        self, subject_id: UUID, teacher_id: UUID, term_id: UUID, grade_level: str
     ) -> Optional[ClassRoom]:
         """Get classroom by configuration parameters"""
         result = await self.session.execute(
@@ -69,16 +64,14 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
                     self.model.subject_id == subject_id,
                     self.model.teacher_id == teacher_id,
                     self.model.term_id == term_id,
-                    self.model.grade_level == grade_level
+                    self.model.grade_level == grade_level,
                 )
             )
         )
         return result.scalar_one_or_none()
 
     async def get_classrooms_by_grade(
-        self,
-        grade_level: str,
-        term_id: Optional[UUID] = None
+        self, grade_level: str, term_id: Optional[UUID] = None
     ) -> List[ClassRoom]:
         """Get all classrooms for a specific grade level"""
         query = select(self.model).filter(self.model.grade_level == grade_level)
@@ -88,10 +81,7 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
         return result.scalars().all()
 
     async def get_classrooms_by_teacher(
-        self,
-        teacher_id: UUID,
-        term_id: Optional[UUID] = None,
-        subject_id: Optional[UUID] = None
+        self, teacher_id: UUID, term_id: Optional[UUID] = None, subject_id: Optional[UUID] = None
     ) -> List[ClassRoom]:
         """Get all classrooms for a specific teacher"""
         query = select(self.model).filter(self.model.teacher_id == teacher_id)
@@ -103,9 +93,7 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
         return result.scalars().all()
 
     async def get_classrooms_by_subject(
-        self,
-        subject_id: UUID,
-        term_id: Optional[UUID] = None
+        self, subject_id: UUID, term_id: Optional[UUID] = None
     ) -> List[ClassRoom]:
         """Get all classrooms for a specific subject"""
         query = select(self.model).filter(self.model.subject_id == subject_id)
@@ -127,7 +115,7 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
             select(self.model).filter(self.model.classroom_id == classroom_id)
         )
         classroom = result.scalar_one_or_none()
-        
+
         if not classroom:
             return None
 
@@ -160,27 +148,31 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
                 "teacher_id": str(teacher.teacher_id),
                 "unique_id": teacher.unique_id,
                 "name": teacher.name,
-                "email": teacher.email
-            } if teacher else None,
+                "email": teacher.email,
+            }
+            if teacher
+            else None,
             "subject": {
                 "subject_id": str(subject.subject_id),
                 "name": subject.name,
-                "description": subject.description
-            } if subject else None,
+                "description": subject.description,
+            }
+            if subject
+            else None,
             "term": {
                 "term_id": str(term.term_id),
                 "name": term.name,
                 "start_date": term.start_date.isoformat() if term.start_date else None,
-                "end_date": term.end_date.isoformat() if term.end_date else None
-            } if term else None,
+                "end_date": term.end_date.isoformat() if term.end_date else None,
+            }
+            if term
+            else None,
             "created_at": classroom.created_at.isoformat() if classroom.created_at else None,
-            "updated_at": classroom.updated_at.isoformat() if classroom.updated_at else None
+            "updated_at": classroom.updated_at.isoformat() if classroom.updated_at else None,
         }
 
     async def update_teacher_for_classroom(
-        self,
-        classroom_id: UUID,
-        new_teacher_id: UUID
+        self, classroom_id: UUID, new_teacher_id: UUID
     ) -> Optional[ClassRoom]:
         """Update the teacher for a classroom"""
         classroom = await self.get_by_id(classroom_id)
@@ -194,11 +186,11 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
         grade_level: Optional[str] = None,
         term_id: Optional[UUID] = None,
         subject_id: Optional[UUID] = None,
-        teacher_id: Optional[UUID] = None
+        teacher_id: Optional[UUID] = None,
     ) -> List[ClassRoom]:
         """Search classrooms with filters"""
         query = select(self.model)
-        
+
         if grade_level:
             query = query.filter(self.model.grade_level == grade_level)
         if term_id:
@@ -207,7 +199,7 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
             query = query.filter(self.model.subject_id == subject_id)
         if teacher_id:
             query = query.filter(self.model.teacher_id == teacher_id)
-            
+
         result = await self.session.execute(query)
         return result.scalars().all()
 
@@ -219,25 +211,22 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
         return 3  # Placeholder value
 
     async def get_student_classrooms_with_details(
-        self,
-        student_id: UUID,
-        limit: int = 10,
-        offset: int = 0
+        self, student_id: UUID, limit: int = 10, offset: int = 0
     ) -> List[Tuple[ClassRoom, str, str, int]]:
         """
         Get classrooms that a student is enrolled in with detailed information.
-        
+
         Returns:
             List of tuples containing (classroom, teacher_name, subject_name, lesson_count)
         """
         # This is a placeholder implementation
         # In a real system, this would join with student enrollment tables
-        
+
         # For demonstration, let's get some sample classrooms and add sample data
         query = select(self.model).limit(limit).offset(offset)
         result = await self.session.execute(query)
         classrooms = result.scalars().all()
-        
+
         classroom_details = []
         for classroom in classrooms:
             # Get teacher details
@@ -246,19 +235,19 @@ class ClassRoomRepository(BaseRepository[ClassRoom]):
             )
             teacher = teacher_result.scalar_one_or_none()
             teacher_name = teacher.name if teacher else "Unknown Teacher"
-            
+
             # Get subject details
             subject_result = await self.session.execute(
                 select(Subject).filter(Subject.subject_id == classroom.subject_id)
             )
             subject = subject_result.scalar_one_or_none()
             subject_name = subject.name if subject else "Unknown Subject"
-            
+
             # Placeholder lesson count (would come from lessons table)
             lesson_count = 12  # Placeholder value
-            
+
             classroom_details.append((classroom, teacher_name, subject_name, lesson_count))
-        
+
         return classroom_details
 
 

@@ -3,18 +3,19 @@ Service for Subject business logic.
 Handles subject management and lesson associations.
 """
 
-from typing import List, Optional, Dict, Any
+from typing import Any, Dict, List, Optional
 from uuid import UUID
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.Models.repositories.subject_repository import SubjectRepository
-from src.Models.repositories.lesson_repository import LessonRepository
 from src.Api.Schemes.admin import (
     SubjectCreateModel,
-    SubjectUpdateModel,
+    SubjectListResponseModel,
     SubjectResponseModel,
-    SubjectListResponseModel
+    SubjectUpdateModel,
 )
+from src.Models.repositories.lesson_repository import LessonRepository
+from src.Models.repositories.subject_repository import SubjectRepository
 
 
 class SubjectService:
@@ -37,13 +38,13 @@ class SubjectService:
             subject_dict = subject_data.dict(exclude_none=True)
             subject = await self.subject_repo.create(**subject_dict)
             await self.session.flush()
-            
+
             return SubjectResponseModel(
                 subject_id=subject.subject_id,
                 name=subject.name,
                 description=subject.description,
                 created_at=subject.created_at,
-                updated_at=subject.updated_at
+                updated_at=subject.updated_at,
             )
         except Exception as e:
             await self.session.rollback()
@@ -54,42 +55,43 @@ class SubjectService:
         subject = await self.subject_repo.get_by_id(subject_id)
         if not subject:
             return None
-            
+
         return SubjectResponseModel(
             subject_id=subject.subject_id,
             name=subject.name,
             description=subject.description,
             created_at=subject.created_at,
-            updated_at=subject.updated_at
+            updated_at=subject.updated_at,
         )
 
     async def get_all_subjects(self, skip: int = 0, limit: int = 100) -> SubjectListResponseModel:
         """Get all subjects with pagination"""
         subjects = await self.subject_repo.get_all(offset=skip, limit=limit)
         total = await self.subject_repo.count()
-        
+
         subject_responses = [
             SubjectResponseModel(
                 subject_id=subject.subject_id,
                 name=subject.name,
                 description=subject.description,
                 created_at=subject.created_at,
-                updated_at=subject.updated_at
+                updated_at=subject.updated_at,
             )
             for subject in subjects
         ]
-        
+
         return SubjectListResponseModel(
-            subjects=subject_responses,
-            total=total,
-            page=(skip // limit) + 1,
-            size=limit
+            subjects=subject_responses, total=total, page=(skip // limit) + 1, size=limit
         )
 
-    async def get_subjects_with_lesson_counts(self, skip: int = 0, limit: int = 100) -> List[Dict[str, Any]]:
+    async def get_subjects_with_lesson_counts(
+        self, skip: int = 0, limit: int = 100
+    ) -> List[Dict[str, Any]]:
         """Get subjects with their lesson counts"""
-        subjects_with_counts = await self.subject_repo.get_subjects_with_lessons_count(skip=skip, limit=limit)
-        
+        subjects_with_counts = await self.subject_repo.get_subjects_with_lessons_count(
+            skip=skip, limit=limit
+        )
+
         return [
             {
                 "subject_id": str(subject_dict["subject_id"]),
@@ -97,7 +99,7 @@ class SubjectService:
                 "description": subject_dict["description"],
                 "lesson_count": subject_dict["lessons_count"],
                 "created_at": subject_dict["created_at"],
-                "updated_at": subject_dict["updated_at"]
+                "updated_at": subject_dict["updated_at"],
             }
             for subject_dict in subjects_with_counts
         ]
@@ -105,7 +107,7 @@ class SubjectService:
     async def get_popular_subjects(self, limit: int = 10) -> List[Dict[str, Any]]:
         """Get most popular subjects based on lesson count"""
         popular_subjects = await self.subject_repo.get_popular_subjects(limit=limit)
-        
+
         return [
             {
                 "subject_id": str(subject.subject_id),
@@ -113,7 +115,7 @@ class SubjectService:
                 "description": subject.description,
                 "popularity_rank": rank + 1,
                 "created_at": subject.created_at,
-                "updated_at": subject.updated_at
+                "updated_at": subject.updated_at,
             }
             for rank, subject in enumerate(popular_subjects)
         ]
@@ -123,16 +125,18 @@ class SubjectService:
         subject = await self.subject_repo.get_by_name(name)
         if not subject:
             return None
-            
+
         return SubjectResponseModel(
             subject_id=subject.subject_id,
             name=subject.name,
             description=subject.description,
             created_at=subject.created_at,
-            updated_at=subject.updated_at
+            updated_at=subject.updated_at,
         )
 
-    async def update_subject(self, subject_id: UUID, update_data: SubjectUpdateModel) -> Optional[SubjectResponseModel]:
+    async def update_subject(
+        self, subject_id: UUID, update_data: SubjectUpdateModel
+    ) -> Optional[SubjectResponseModel]:
         """Update an existing subject"""
         try:
             # Check if subject exists
@@ -148,19 +152,19 @@ class SubjectService:
 
             # Update only provided fields
             update_dict = update_data.dict(exclude_none=True)
-            
+
             updated_subject = await self.subject_repo.update(subject_id, **update_dict)
             if not updated_subject:
                 return None
-                
+
             await self.session.flush()
-            
+
             return SubjectResponseModel(
                 subject_id=updated_subject.subject_id,
                 name=updated_subject.name,
                 description=updated_subject.description,
                 created_at=updated_subject.created_at,
-                updated_at=updated_subject.updated_at
+                updated_at=updated_subject.updated_at,
             )
         except Exception as e:
             await self.session.rollback()
@@ -182,50 +186,50 @@ class SubjectService:
             await self.session.rollback()
             raise e
 
-    async def search_subjects(self, query: str, skip: int = 0, limit: int = 100) -> SubjectListResponseModel:
+    async def search_subjects(
+        self, query: str, skip: int = 0, limit: int = 100
+    ) -> SubjectListResponseModel:
         """Search subjects by name or description"""
         subjects = await self.subject_repo.search_by_name(query, skip=skip, limit=limit)
         total = await self.subject_repo.search_count(query)
-        
+
         subject_responses = [
             SubjectResponseModel(
                 subject_id=subject.subject_id,
                 name=subject.name,
                 description=subject.description,
                 created_at=subject.created_at,
-                updated_at=subject.updated_at
+                updated_at=subject.updated_at,
             )
             for subject in subjects
         ]
-        
+
         return SubjectListResponseModel(
-            subjects=subject_responses,
-            total=total,
-            page=(skip // limit) + 1,
-            size=limit
+            subjects=subject_responses, total=total, page=(skip // limit) + 1, size=limit
         )
 
-    async def get_subject_lessons(self, subject_id: UUID, skip: int = 0, limit: int = 100) -> Dict[str, Any]:
+    async def get_subject_lessons(
+        self, subject_id: UUID, skip: int = 0, limit: int = 100
+    ) -> Dict[str, Any]:
         """Get all lessons for a specific subject"""
         # Verify subject exists
         subject = await self.subject_repo.get_by_id(subject_id)
         if not subject:
             raise ValueError("Subject not found")
-            
+
         lessons = await self.lesson_repo.get_by_subject_id(subject_id, skip=skip, limit=limit)
         total = await self.lesson_repo.count_by_subject_id(subject_id)
-        
+
         return {
             "subject": SubjectResponseModel(
                 subject_id=subject.subject_id,
                 name=subject.name,
                 description=subject.description,
                 created_at=subject.created_at,
-                updated_at=subject.updated_at
+                updated_at=subject.updated_at,
             ),
             "lessons": lessons,
             "total_lessons": total,
             "page": (skip // limit) + 1,
-            "size": limit
+            "size": limit,
         }
-

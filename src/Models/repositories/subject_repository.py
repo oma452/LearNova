@@ -5,12 +5,12 @@ Handles database operations for subjects.
 
 from typing import List, Optional
 from uuid import UUID
-from sqlalchemy import select, func, and_
-from sqlalchemy.orm import selectinload
 
-from .base import BaseRepository
-from ..DBSchemes.Schemes.subject import Subject
+from sqlalchemy import func, select
+
 from ..DBSchemes.Schemes.lesson import Lesson
+from ..DBSchemes.Schemes.subject import Subject
+from .base import BaseRepository
 
 
 class SubjectRepository(BaseRepository[Subject]):
@@ -21,12 +21,12 @@ class SubjectRepository(BaseRepository[Subject]):
 
     async def get_by_name(self, name: str) -> Optional[Subject]:
         """Get subject by name"""
-        result = await self.session.execute(
-            select(Subject).where(Subject.name == name)
-        )
+        result = await self.session.execute(select(Subject).where(Subject.name == name))
         return result.scalar_one_or_none()
 
-    async def search_by_name(self, search_term: str, skip: int = 0, limit: int = 100) -> List[Subject]:
+    async def search_by_name(
+        self, search_term: str, skip: int = 0, limit: int = 100
+    ) -> List[Subject]:
         """Search subjects by name"""
         result = await self.session.execute(
             select(Subject)
@@ -40,18 +40,17 @@ class SubjectRepository(BaseRepository[Subject]):
     async def search_count(self, search_term: str) -> int:
         """Get count of subjects matching search term"""
         result = await self.session.execute(
-            select(func.count(Subject.subject_id))
-            .where(Subject.name.ilike(f"%{search_term}%"))
+            select(func.count(Subject.subject_id)).where(Subject.name.ilike(f"%{search_term}%"))
         )
         return result.scalar()
 
     async def exists_by_name(self, name: str, exclude_subject_id: UUID = None) -> bool:
         """Check if a subject with the given name exists"""
         query = select(Subject.subject_id).where(Subject.name == name)
-        
+
         if exclude_subject_id:
             query = query.where(Subject.subject_id != exclude_subject_id)
-            
+
         result = await self.session.execute(query)
         return result.scalar_one_or_none() is not None
 
@@ -65,7 +64,7 @@ class SubjectRepository(BaseRepository[Subject]):
                 Subject.description,
                 Subject.created_at,
                 Subject.updated_at,
-                func.count(Lesson.lesson_id).label('lessons_count')
+                func.count(Lesson.lesson_id).label("lessons_count"),
             )
             .outerjoin(Lesson, Subject.subject_id == Lesson.subject_id)
             .group_by(
@@ -73,13 +72,13 @@ class SubjectRepository(BaseRepository[Subject]):
                 Subject.name,
                 Subject.description,
                 Subject.created_at,
-                Subject.updated_at
+                Subject.updated_at,
             )
             .order_by(Subject.name)
             .offset(skip)
             .limit(limit)
         )
-        
+
         return [
             {
                 "subject_id": row.subject_id,
@@ -87,7 +86,7 @@ class SubjectRepository(BaseRepository[Subject]):
                 "description": row.description,
                 "created_at": row.created_at,
                 "updated_at": row.updated_at,
-                "lessons_count": row.lessons_count or 0
+                "lessons_count": row.lessons_count or 0,
             }
             for row in result
         ]
@@ -108,19 +107,17 @@ class SubjectRepository(BaseRepository[Subject]):
         subjects = [Subject(**data) for data in subjects_data]
         self.session.add_all(subjects)
         await self.session.flush()  # Use flush instead of commit for consistency
-        
+
         # Refresh all subjects to get their IDs
         for subject in subjects:
             await self.session.refresh(subject)
-            
+
         return subjects
 
     async def get_subjects_by_ids(self, subject_ids: List[UUID]) -> List[Subject]:
         """Get multiple subjects by their IDs"""
         result = await self.session.execute(
-            select(Subject)
-            .where(Subject.subject_id.in_(subject_ids))
-            .order_by(Subject.name)
+            select(Subject).where(Subject.subject_id.in_(subject_ids)).order_by(Subject.name)
         )
         return list(result.scalars().all())
 
@@ -128,11 +125,11 @@ class SubjectRepository(BaseRepository[Subject]):
         """Return list of subject-specific methods."""
         return [
             "get_by_name",
-            "search_by_name", 
+            "search_by_name",
             "search_count",
             "exists_by_name",
             "get_subjects_with_lessons_count",
             "get_popular_subjects",
             "bulk_create",
-            "get_subjects_by_ids"
+            "get_subjects_by_ids",
         ]

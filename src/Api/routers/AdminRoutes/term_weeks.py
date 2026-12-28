@@ -3,19 +3,19 @@ Term Weeks Admin Routes
 Handles CRUD operations for term weeks.
 """
 
-from typing import List
 from uuid import UUID
+
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from src.Controllers.admin_controller import AdminController
-from src.Api.dependencies import get_db_session, RoleChecker
+from src.Api.dependencies import RoleChecker, get_db_session
 from src.Api.Schemes.admin import (
     TermWeekCreateModel,
-    TermWeekUpdateModel,
+    TermWeekListResponseModel,
     TermWeekResponseModel,
-    TermWeekListResponseModel
+    TermWeekUpdateModel,
 )
+from src.Controllers.admin_controller import AdminController
 
 router = APIRouter(prefix="/term-weeks", tags=["Admin - Term Weeks"])
 
@@ -27,7 +27,7 @@ admin_required = RoleChecker(allowed_roles=["admin"])
 async def create_term_week(
     week_data: TermWeekCreateModel,
     session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    current_user=Depends(admin_required),
 ):
     """Create a new term week"""
     controller = AdminController(session)
@@ -40,7 +40,7 @@ async def update_term_week(
     week_id: UUID,
     week_data: TermWeekUpdateModel,
     session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    current_user=Depends(admin_required),
 ):
     """Update a term week"""
     controller = AdminController(session)
@@ -52,7 +52,7 @@ async def update_term_week(
 async def delete_term_week(
     week_id: UUID,
     session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    current_user=Depends(admin_required),
 ):
     """Delete a term week"""
     controller = AdminController(session)
@@ -66,7 +66,7 @@ async def get_weeks_for_term(
     skip: int = Query(0, ge=0, description="Number of records to skip"),
     limit: int = Query(100, ge=1, le=1000, description="Number of records to retrieve"),
     session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    current_user=Depends(admin_required),
 ):
     """Get all weeks for a specific term"""
     controller = AdminController(session)
@@ -78,7 +78,7 @@ async def get_weeks_for_term(
 async def generate_weeks_for_term(
     term_id: UUID,
     session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    current_user=Depends(admin_required),
 ):
     """Auto-generate all weeks for a term based on term duration"""
     controller = AdminController(session)
@@ -88,8 +88,7 @@ async def generate_weeks_for_term(
 
 @router.get("/current")
 async def get_current_week(
-    session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    session: AsyncSession = Depends(get_db_session), current_user=Depends(admin_required)
 ):
     """Get the current active week"""
     controller = AdminController(session)
@@ -102,7 +101,7 @@ async def get_week_by_number(
     term_id: UUID,
     week_number: int,
     session: AsyncSession = Depends(get_db_session),
-    current_user=Depends(admin_required)
+    current_user=Depends(admin_required),
 ):
     """Get a specific week by term and week number"""
     controller = AdminController(session)

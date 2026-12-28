@@ -9,7 +9,7 @@ AI-powered educational platform for schools: personalized learning, dynamic asse
 
 ## At a glance
 
-- **In use:** bought and deployed by a school in Riyadh, Saudi Arabia, for about 25,000 students in Grades 7 to 10.
+- **Deployment:** <!-- TODO(owner): confirm wording, e.g. "piloted at a school in Riyadh" -->
 - **Team project:** built with [ahmedwalid00](https://github.com/ahmedwalid00). Omar Shibl was responsible for the AI core: the retrieval pipeline and the LangGraph tutor. Most commits were pushed from one shared machine, so the commit history does not show who wrote which part.
 
 ## How the tutor stays grounded in the teacher's lessons

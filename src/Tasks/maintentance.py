@@ -1,35 +1,34 @@
-from src.celery_app import celery_app, get_setup_utils
-from src.Helpers.config import get_settings
-from src.Helpers.idempotency_manager import IdempotencyManager
 import asyncio
-
-
 import logging
+
+from src.celery_app import celery_app, get_setup_utils
+from src.Helpers.idempotency_manager import IdempotencyManager
+
 logger = logging.getLogger(__name__)
 
+
 @celery_app.task(
-                 bind=True, name="src.Tasks.maintentance.clean_celery_executions_table",
-                 autoretry_for=(Exception,),
-                 retry_kwargs={'max_retries': 3, 'countdown': 60}
-                )
+    bind=True,
+    name="src.Tasks.maintentance.clean_celery_executions_table",
+    autoretry_for=(Exception,),
+    retry_kwargs={"max_retries": 3, "countdown": 60},
+)
 def clean_celery_executions_table(self):
 
-    return asyncio.run(
-        _clean_celery_executions_table(self)
-    )
+    return asyncio.run(_clean_celery_executions_table(self))
+
 
 async def _clean_celery_executions_table(task_instance):
 
     db_engine, vectordb_client = None, None
-    
-    try:
 
+    try:
         (db_engine, db_client) = await get_setup_utils()
 
         # Create idempotency manager
         idempotency_manager = IdempotencyManager(db_client, db_engine)
 
-        logger.warning(f"cleaning !!!")
+        logger.warning("cleaning !!!")
         _ = await idempotency_manager.cleanup_old_tasks()
 
         return True
@@ -41,7 +40,7 @@ async def _clean_celery_executions_table(task_instance):
         try:
             if db_engine:
                 await db_engine.dispose()
-            
+
             if vectordb_client:
                 await vectordb_client.disconnect()
         except Exception as e:

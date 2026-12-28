@@ -4,14 +4,16 @@ Student API Schemas
 Pydantic models for student-related API requests and responses.
 """
 
-from typing import List, Optional, Dict, Any
+from datetime import date
+from typing import Any, Dict, List, Optional
 from uuid import UUID
-from datetime import datetime, date
+
 from pydantic import BaseModel, EmailStr, validator
 
 
 class StudentProfileResponse(BaseModel):
     """Response model for student profile information"""
+
     student_id: UUID
     unique_id: str
     name: str
@@ -30,18 +32,20 @@ class StudentProfileResponse(BaseModel):
 
 class StudentProfileUpdateRequest(BaseModel):
     """Request model for updating student profile"""
+
     name: Optional[str] = None
     email: Optional[EmailStr] = None
 
-    @validator('name')
+    @validator("name")
     def validate_name(cls, v):
         if v is not None and len(v.strip()) < 2:
-            raise ValueError('Name must be at least 2 characters long')
+            raise ValueError("Name must be at least 2 characters long")
         return v.strip() if v else v
 
 
 class StudentClassroomResponse(BaseModel):
     """Response model for classroom information from student perspective"""
+
     classroom_id: UUID
     subject_name: str
     teacher_name: str
@@ -56,6 +60,7 @@ class StudentClassroomResponse(BaseModel):
 
 class StudentClassroomListResponse(BaseModel):
     """Response model for paginated list of student's classrooms"""
+
     classrooms: List[StudentClassroomResponse]
     total_count: int
     page: int
@@ -65,6 +70,7 @@ class StudentClassroomListResponse(BaseModel):
 
 class PracticeQuestionForStudentResponse(BaseModel):
     """Response model for practice questions from student perspective"""
+
     practice_id: UUID
     content: str
     difficulty: str
@@ -79,6 +85,7 @@ class PracticeQuestionForStudentResponse(BaseModel):
 
 class PracticeQuestionsListResponse(BaseModel):
     """Response model for paginated list of practice questions"""
+
     questions: List[PracticeQuestionForStudentResponse]
     total_count: int
     page: int
@@ -88,6 +95,7 @@ class PracticeQuestionsListResponse(BaseModel):
 
 class ExamForStudentResponse(BaseModel):
     """Response model for exams from student perspective"""
+
     exam_id: UUID
     title: str
     date: date
@@ -103,6 +111,7 @@ class ExamForStudentResponse(BaseModel):
 
 class ExamsListResponse(BaseModel):
     """Response model for paginated list of exams"""
+
     exams: List[ExamForStudentResponse]
     total_count: int
     page: int
@@ -112,6 +121,7 @@ class ExamsListResponse(BaseModel):
 
 class StudentAnalyticsResponse(BaseModel):
     """Response model for student analytics"""
+
     student_id: UUID
     period: str
     practice_stats: Dict[str, Any]
