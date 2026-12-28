@@ -234,7 +234,7 @@ def upgrade() -> None:
     op.drop_index(
         "ixz_task_name_args_celery_hash", table_name="celery_task_executions", if_exists=True
     )
-    op.drop_table("celery_task_executions")
+    op.drop_table("celery_task_executions", if_exists=True)
     op.create_index("ix_classroom_term_id", "classrooms", ["term_id"], unique=False)
     # ### end Alembic commands ###
 
