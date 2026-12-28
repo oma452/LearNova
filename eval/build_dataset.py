@@ -9,7 +9,7 @@ written alongside the passages and audited against the corpus on
 import json
 from pathlib import Path
 
-from corpus_data import ARABIC, ENGLISH, UNANSWERABLE_AR, UNANSWERABLE_EN
+from corpus_data import ARABIC, ENGLISH, UNANSWERABLE_AR, UNANSWERABLE_EN  # noqa: F401
 
 DATA = Path(__file__).parent / "data"
 
@@ -30,13 +30,19 @@ def main() -> None:
                     "text": passage,
                 }
             )
+            # ar-01..ar-10 mirror en-01..en-10 topic for topic, so the
+            # cross-language equivalent passage also contains the answer
+            # and counts as a second gold chunk.
+            gold = [chunk_id]
+            if i <= len(ARABIC):
+                gold.append(f"{'ar' if lang == 'en' else 'en'}-{i:02d}")
             for j, (question, reference) in enumerate(qa, 1):
                 questions.append(
                     {
                         "id": f"{chunk_id}-q{j}",
                         "language": lang,
                         "question": question,
-                        "gold_chunk_ids": [chunk_id],
+                        "gold_chunk_ids": gold,
                         "reference_answer": reference,
                         "answerable": True,
                     }

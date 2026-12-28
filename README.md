@@ -40,18 +40,18 @@ Measured 2026-12-28 with backend `local` (embedding `sentence-transformers/parap
 
 | Chunking | Mode | Recall@1 | Recall@5 | Recall@10 | MRR@10 | nDCG@10 | R@5 EN | R@5 AR |
 |---|---|---|---|---|---|---|---|---|
-| 700/150 | dense | 0.725 | 0.965 | 0.990 | 0.835 | 0.874 | 0.973 | 0.940 |
-| 700/150 | bm25 | 0.895 | 0.965 | 0.970 | 0.927 | 0.938 | 0.967 | 0.960 |
-| 700/150 | hybrid | 0.910 | 0.980 | 0.995 | 0.944 | 0.957 | 0.987 | 0.960 |
-| 700/150 | hybrid_rerank | 0.910 | 0.980 | 0.995 | 0.944 | 0.957 | 0.987 | 0.960 |
-| 400/80 | dense | 0.725 | 0.965 | 0.990 | 0.835 | 0.874 | 0.973 | 0.940 |
-| 400/80 | bm25 | 0.895 | 0.965 | 0.970 | 0.927 | 0.938 | 0.967 | 0.960 |
-| 400/80 | hybrid | 0.910 | 0.980 | 0.995 | 0.944 | 0.957 | 0.987 | 0.960 |
-| 400/80 | hybrid_rerank | 0.910 | 0.980 | 0.995 | 0.944 | 0.957 | 0.987 | 0.960 |
+| 700/150 | dense | 0.835 | 0.965 | 0.990 | 0.897 | 0.920 | 0.973 | 0.940 |
+| 700/150 | bm25 | 0.895 | 0.975 | 0.980 | 0.931 | 0.944 | 0.967 | 1.000 |
+| 700/150 | hybrid | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
+| 700/150 | hybrid_rerank | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
+| 400/80 | dense | 0.835 | 0.965 | 0.990 | 0.897 | 0.920 | 0.973 | 0.940 |
+| 400/80 | bm25 | 0.895 | 0.975 | 0.980 | 0.931 | 0.944 | 0.967 | 1.000 |
+| 400/80 | hybrid | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
+| 400/80 | hybrid_rerank | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
 
-Answers (hybrid, threshold 0.32): correctness 0.358, citation precision 0.631, abstention on unanswerable 0.933, false abstention 0.065, latency p50 0.03 ms / p95 0.04 ms, cost per 1,000 questions $0.0.
+Answers (hybrid, threshold 0.5): correctness 0.387, citation precision 0.674, abstention on unanswerable 0.733, false abstention 0.290, latency p50 0.03 ms / p95 0.04 ms, cost per 1,000 questions $0.0.
 
-Honest notes: Hybrid (Recall@5 0.980) matches or beats BM25 (0.965) and dense (0.965) at 700/150 on this set, and both chunking settings score identically because passages are shorter than one chunk. Questions share vocabulary with gold passages, so scores are an upper bound, and all 230 questions were audited against the corpus on 2026-12-28 (13 fixed, 14 flagged for owner spot-check, which is still pending; that audit is not an independent human review). Method and reproduction: [eval/README.md](eval/README.md).
+Honest notes: Hybrid (Recall@5 0.990) matches or beats BM25 (0.975) and dense (0.965) at 700/150 on this set, and both chunking settings score identically because passages are shorter than one chunk. Questions share vocabulary with gold passages, so scores are an upper bound, and all 230 questions were audited against the corpus on 2026-12-28 (13 fixed, 14 flagged for owner spot-check, which is still pending; that audit is not an independent human review). Mirrored EN/AR passages both count as gold, and the 30 unanswerable questions are on-topic near-misses, which made abstention much harder (see eval/README.md). Method and reproduction: [eval/README.md](eval/README.md).
 <!-- EVAL-TABLE-END -->
 
 ## Architecture

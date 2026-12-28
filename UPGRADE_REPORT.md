@@ -29,33 +29,38 @@ not an LLM. This supersedes the earlier fake-backend smoke table
 (BM25 0.960 beat hybrid 0.915 there because the fake embedder is lexical);
 an OpenAI run remains optional, not required. Table regenerated after the
 2026-12-28 audit of all 230 questions (13 fixed, 14 flagged for owner
-spot-check; not an independent human review).
+spot-check; not an independent human review). Mirrored EN/AR passages
+both count as gold and the 30 unanswerable questions were replaced with
+on-topic near-misses, then the set was frozen and rerun once.
 
 | Chunking | Mode | Recall@1 | Recall@5 | Recall@10 | MRR@10 | nDCG@10 | R@5 EN | R@5 AR |
 |---|---|---|---|---|---|---|---|---|
-| 700/150 | dense | 0.725 | 0.965 | 0.990 | 0.835 | 0.874 | 0.973 | 0.940 |
-| 700/150 | bm25 | 0.895 | 0.965 | 0.970 | 0.927 | 0.938 | 0.967 | 0.960 |
-| 700/150 | hybrid | 0.910 | 0.980 | 0.995 | 0.944 | 0.957 | 0.987 | 0.960 |
-| 700/150 | hybrid_rerank | 0.910 | 0.980 | 0.995 | 0.944 | 0.957 | 0.987 | 0.960 |
-| 400/80 | dense | 0.725 | 0.965 | 0.990 | 0.835 | 0.874 | 0.973 | 0.940 |
-| 400/80 | bm25 | 0.895 | 0.965 | 0.970 | 0.927 | 0.938 | 0.967 | 0.960 |
-| 400/80 | hybrid | 0.910 | 0.980 | 0.995 | 0.944 | 0.957 | 0.987 | 0.960 |
-| 400/80 | hybrid_rerank | 0.910 | 0.980 | 0.995 | 0.944 | 0.957 | 0.987 | 0.960 |
+| 700/150 | dense | 0.835 | 0.965 | 0.990 | 0.897 | 0.920 | 0.973 | 0.940 |
+| 700/150 | bm25 | 0.895 | 0.975 | 0.980 | 0.931 | 0.944 | 0.967 | 1.000 |
+| 700/150 | hybrid | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
+| 700/150 | hybrid_rerank | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
+| 400/80 | dense | 0.835 | 0.965 | 0.990 | 0.897 | 0.920 | 0.973 | 0.940 |
+| 400/80 | bm25 | 0.895 | 0.975 | 0.980 | 0.931 | 0.944 | 0.967 | 1.000 |
+| 400/80 | hybrid | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
+| 400/80 | hybrid_rerank | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
 
-Answers (hybrid, calibrated threshold 0.32): correctness 0.358, citation
-precision 0.631, abstention on unanswerable 0.933, false abstention 0.065,
-latency p50 0.03 ms / p95 0.04 ms, cost $0. Config default
-`ABSTENTION_THRESHOLD` updated 0.15 -> 0.32 from this calibration.
+Answers (hybrid, calibrated threshold 0.50): correctness 0.387, citation
+precision 0.674, abstention on unanswerable 0.733, false abstention 0.290,
+latency p50 0.03 ms / p95 0.04 ms, cost $0. Near-miss unanswerable
+questions made abstention much harder (was 0.933 / 0.065 at threshold
+0.32 against off-topic questions); dense scores overlap heavily. Config
+default `ABSTENTION_THRESHOLD` updated 0.32 -> 0.50 from this calibration.
 
 Honest negatives: chunking settings tie because passages fit in one
 chunk; questions share vocabulary with gold passages, so scores are an
 upper bound; hybrid_rerank equals hybrid because the reranker is off by
 default and not installed in the eval run; dense alone (0.965) does not
-beat BM25 (0.965) on Recall@5, hybrid is what wins.
+beat BM25 (0.975) on Recall@5, hybrid is what wins; abstention against
+near-miss questions is weak (0.733 at 0.290 false abstention).
 
 ## Tests and coverage (measured locally, 2026-12-28)
 
-- `pytest -q`: **31 passed**, zero OpenAI/network calls (fake backend).
+- `pytest -q`: **36 passed**, zero OpenAI/network calls (fake backend).
   Includes cross-classroom access control, citation provenance, Arabic
   abstention, roadmap resume across graph instances, SQL identifier
   fuzzing, metrics privacy.
@@ -110,7 +115,7 @@ the working VM):
 5. ~~Run the paid eval~~ Done free instead on 2026-12-28: local
    multilingual MiniLM embeddings (`make eval-full BACKEND=local`, $0, no
    key), README table regenerated, abstention threshold recalibrated
-   0.15 -> 0.32. An OpenAI run remains optional
+   0.15 -> 0.32, then 0.32 -> 0.50 after the near-miss set. An OpenAI run remains optional
    (`--backend openai --yes`, est. $0.04, caps apply).
 6. Record demo GIF + 3 screenshots per `docs/demo.md`; embed in README.
 7. Create GitHub release `v1.0.0` after merging (notes in CHANGELOG.md).
@@ -122,14 +127,15 @@ the working VM):
 
 - Built a reproducible RAG evaluation harness (230 questions: 150 EN,
   50 AR, 30 unanswerable) with hard cost caps; hybrid dense+BM25 retrieval
-  reached Recall@5 0.980 overall (EN 0.987, AR 0.960) with free local
-  multilingual MiniLM embeddings, ahead of BM25 (0.965) and dense (0.965);
+  reached Recall@5 0.990 overall (EN 0.987, AR 1.000) with free local
+  multilingual MiniLM embeddings, ahead of BM25 (0.975) and dense (0.965);
   earlier fake-backend smoke run had BM25 beating the lexical fake
   embedder, reported honestly at the time.
 - Made a LangGraph tutor trustworthy: per-answer citations with lesson/page
-  provenance, calibrated abstention (threshold 0.32 by Youden-J sweep on
-  the local-embeddings run; abstention on unanswerable 93.3%,
-  false-abstention 7.0%), and enrollment-scoped retrieval
+  provenance, calibrated abstention (threshold 0.50 by Youden-J sweep on
+  the local-embeddings run against on-topic near-miss unanswerable
+  questions; abstention 73.3%, false-abstention 29.0%), and
+  enrollment-scoped retrieval
   verified by a cross-classroom access-control test.
 - Fixed human-in-the-loop roadmap approval with a persistent Postgres
   checkpointer (resume across requests, tested), and added privacy-safe

@@ -43,6 +43,9 @@ def honest_notes(retrieval: dict) -> str:
         "all 230 questions were audited against the corpus on 2026-12-28 "
         "(13 fixed, 14 flagged for owner spot-check, which is still "
         "pending; that audit is not an independent human review). "
+        "Mirrored EN/AR passages both count as gold, and the 30 "
+        "unanswerable questions are on-topic near-misses, which made "
+        "abstention much harder (see eval/README.md). "
         "Method and reproduction: [eval/README.md](eval/README.md)."
     )
 

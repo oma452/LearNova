@@ -20,12 +20,15 @@ from src.Chatbot.retrieval import Chunk, search
 
 
 def metrics(ranked_gold: list[bool]) -> dict:
+    """Multi-gold scoring: a hit is any gold chunk (incl. the mirrored
+    cross-language passage); MRR/nDCG use the best-ranked gold only, so
+    retrieving both golds cannot push nDCG above 1."""
     out = {}
     for k in (1, 5, 10):
         out[f"recall@{k}"] = 1.0 if any(ranked_gold[:k]) else 0.0
-    out["mrr@10"] = next((1 / (i + 1) for i, hit in enumerate(ranked_gold[:10]) if hit), 0.0)
-    dcg = sum(1 / math.log2(i + 2) for i, hit in enumerate(ranked_gold[:10]) if hit)
-    out["ndcg@10"] = dcg  # single gold chunk: ideal DCG is 1.0
+    best = next((i for i, hit in enumerate(ranked_gold[:10]) if hit), None)
+    out["mrr@10"] = 1 / (best + 1) if best is not None else 0.0
+    out["ndcg@10"] = 1 / math.log2(best + 2) if best is not None else 0.0
     return out
 
 

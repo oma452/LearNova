@@ -60,7 +60,7 @@ class Settings(BaseSettings):
     # Upgrade settings (all optional with safe defaults)
     CORS_ORIGINS: str = "http://localhost:3000,http://localhost:8000"
     RETRIEVAL_MODE: str = "hybrid"  # dense|bm25|hybrid|hybrid_rerank
-    ABSTENTION_THRESHOLD: float = 0.32  # calibrated 2026-12-28 on local MiniLM eval (was 0.15)
+    ABSTENTION_THRESHOLD: float = 0.5  # near-miss MiniLM calibration 2026-12-28
     RERANKER_ENABLED: bool = False
     LOCAL_EMBEDDING_MODEL_ID: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
     RERANKER_MODEL_ID: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
