@@ -1,6 +1,8 @@
 # LearNova 🎓
 
-AI-powered educational platform for schools: personalized learning, dynamic assessments, and actionable analytics for students, teachers, parents, and admins.
+AI-powered school platform whose tutor answers only from the student's own
+teacher's lessons, with citations, abstention when the lessons do not cover
+the question, and measured retrieval quality in English and Arabic.
 
 [![CI](https://github.com/oma452/LearNova/actions/workflows/ci.yml/badge.svg)](https://github.com/oma452/LearNova/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/oma452/LearNova/branch/main/graph/badge.svg)](https://codecov.io/gh/oma452/LearNova)
@@ -9,105 +11,27 @@ AI-powered educational platform for schools: personalized learning, dynamic asse
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791)
 ![License](https://img.shields.io/badge/license-Apache%202.0-green)
 
-## At a glance
+> Demo GIF/screenshots: not recorded yet (owner step, script in
+> [docs/demo.md](docs/demo.md)). No mock images.
 
 - **Deployment:** <!-- TODO(owner): confirm wording, e.g. "piloted at a school in Riyadh" -->
-- **Team project:** built with [ahmedwalid00](https://github.com/ahmedwalid00). Omar Shibl was responsible for the AI core: the retrieval pipeline and the LangGraph tutor. Most commits were pushed from one shared machine, so the commit history does not show who wrote which part.
 
-## How the tutor stays grounded in the teacher's lessons
+## What's interesting technically
 
-1. **Ingest:** teachers upload lesson PDFs, which are chunked, embedded and stored in PostgreSQL with pgvector.
-2. **Retrieve:** a student's question is answered from a similarity search over that teacher's lessons, so answers come from what was taught rather than the open web.
-3. **Orchestrate:** a LangGraph workflow classifies each request, routes it to tools through an MCP server, keeps session memory, and asks for human approval before generating a personalised study roadmap.
-
-## Features
-
-| Role | What they get |
-|------|---------------|
-| **Students** | RAG chatbot over lessons (LangGraph agent + MCP), practice questions, personalized roadmaps, exams, weekly/term analytics |
-| **Teachers** | PDF lesson upload (chunked + embedded into pgvector), question & exam creation, student performance tracking |
-| **Parents** | Register via admin-issued access code and follow linked students |
-| **Admins** | Academic terms/weeks, subjects, classrooms, role-based unique ID generation, analytics |
-
-## Tech Stack
-
-FastAPI · SQLAlchemy (async) · PostgreSQL + pgvector · Alembic · Redis · Celery + Flower · LangGraph / LangChain · MCP · OpenAI · Docker Compose
-
-## Architecture
-
-```
-Router (src/Api/routers) → Controller (src/Controllers) → Service (src/Models/services) → Repository (src/Models/repositories) → DB
-```
-
-```
-src/
-├── Api/            # routers, schemas, dependencies, JWT utils
-├── Chatbot/        # LangGraph agent (nodes, state, prompts), MCP servers, chat sessions
-├── Controllers/    # orchestration between routes and services
-├── Models/         # DB schemes, Alembic migrations, services, repositories
-├── Stores/         # LLM + VectorDB provider abstractions (factory pattern)
-├── Tasks/          # Celery tasks (email, maintenance)
-├── Helpers/        # settings / config
-└── utils/          # PDF processing, embeddings, file validation
-Docker/             # Dockerfile, docker-compose.yml, pgvector init SQL
-scripts/            # e.g. create_admin.py
-```
-
-## Quick Start
-
-### Demo (seeded, fake backend works without an API key)
-
-```bash
-git clone https://github.com/oma452/LearNova.git
-cd LearNova
-cp .env.example .env.docker   # set POSTGRES_HOST=db, REDIS_HOST=redis,
-                              # GENERATION_BACKEND=fake, EMBEDDING_BACKEND=fake,
-                              # EMBEDDING_MODEL_SIZE=256 for the free demo
-docker compose -f Docker/docker-compose.yml --profile demo up --build
-```
-
-Then open http://localhost:8001/demo and log in as
-`student1@demo.learnova` / `demo1234` (also teacher1@ and admin@).
-Ask a lesson question to see cited sources, ask something off-syllabus to
-see abstention, or request a roadmap and approve it.
-
-### Option A: Docker Compose (full stack)
-
-```bash
-git clone https://github.com/oma452/LearNova.git
-cd LearNova
-cp .env.example .env.docker      # fill in values (POSTGRES_HOST=db, REDIS_HOST=redis)
-cd Docker && docker compose up -d --build
-```
-
-- API: http://localhost:8001 (docs at `/docs`)
-- Flower (Celery): http://localhost:5555
-
-### Option B: Local development
-
-Requires Python 3.10+, PostgreSQL with pgvector, and Redis.
-
-```bash
-git clone https://github.com/oma452/LearNova.git
-cd LearNova
-python -m venv .venv && source .venv/bin/activate
-pip install -r src/requirements.txt
-cp .env.example .env             # fill in values
-
-cd Docker && docker compose up -d db redis && cd ..   # DB + Redis only
-alembic upgrade head                                   # create tables
-python scripts/create_admin.py                         # create first admin
-
-uvicorn src.main:app --reload                          # http://localhost:8000/docs
-celery -A src.celery_app worker --loglevel=info --queues=default,email_queue
-```
-
-## Authentication
-
-JWT access/refresh tokens, email verification, and password reset.
-Endpoints live under `/api/v1/auth/`: `sign-up`, `login`, `logout`, `verify-email`, `request-password-reset`, `confirm-password-reset`, `refresh_token`.
-
-Users get human-readable role-based IDs (students `22xxx`, teachers `11xxx`, parents `P22xxx`, admins `ADMINxxx`).
+- **Grounded tutor with citations:** every lesson answer returns
+  `sources: [{lesson_id, lesson_title, chunk_id, page, snippet}]` and marks
+  claims `[1]`, `[2]`; retrieval is restricted to the student's enrolled
+  classrooms before ranking (cross-classroom access-control test in CI).
+- **Abstention:** below a calibrated retrieval threshold the tutor says it
+  could not find the answer in the student's lessons, in the question's
+  language, instead of guessing.
+- **Hybrid retrieval:** pgvector dense + Postgres full-text (tsvector)
+  fused with Reciprocal Rank Fusion (k=60), Arabic text normalisation,
+  optional cross-encoder reranker. Modes: `dense|bm25|hybrid|hybrid_rerank`.
+- **Human-in-the-loop roadmap:** LangGraph interrupt with a persistent
+  Postgres checkpointer; approve/deny resumes across separate requests.
+- **Measured, honestly:** reproducible eval harness with hard cost caps;
+  fake-backend smoke numbers are labelled as such, never as model quality.
 
 ## Evaluation
 
@@ -131,24 +55,119 @@ Answers (hybrid, threshold 0.14): correctness 0.306, citation precision 0.538, a
 Honest notes: BM25 beats dense and hybrid with the fake embedder (expected - hashed bag-of-words is lexical), and both chunking settings score identically because passages are shorter than one chunk. Questions share vocabulary with gold passages, so scores are an upper bound. Method and reproduction: [eval/README.md](eval/README.md).
 <!-- EVAL-TABLE-END -->
 
+## Architecture
+
+```mermaid
+flowchart TD
+    A[src/Api/routers] --> B[src/Controllers]
+    B --> C[src/Models/services]
+    C --> D[src/Models/repositories]
+    D --> E[(PostgreSQL + pgvector)]
+    B --> F[LangGraph tutor]
+    F --> G[MCP lesson retrieval]
+    G --> E
+```
+
+```mermaid
+flowchart TD
+    CLS[Classify] -->|lesson question| QA[Retrieve, cite or abstain]
+    CLS -->|roadmap| GATE[Approval gate: interrupt]
+    CLS -->|irrelevant| IRR[Irrelevant handler]
+    GATE -->|approved| RM[Roadmap generator]
+    GATE -->|denied| IRR
+    QA --> QR[Quality reflection]
+    RM --> QR
+    QR -->|enhance, max 2| ENH[Enhancement]
+    ENH --> QR
+    QR --> OUT[Format answer + sources]
+    IRR --> OUT
+```
+
+Details: [docs/architecture.md](docs/architecture.md) ·
+Decisions: [docs/decisions/](docs/decisions/)
+
+**Stack:** FastAPI · SQLAlchemy 2 (async) · PostgreSQL + pgvector ·
+Alembic · Redis · Celery + Flower · LangGraph · MCP · OpenAI (or fake
+backend) · Docker Compose
+
+**Roles:** students (cited RAG tutor, practice, roadmaps, exams,
+analytics), teachers (PDF lesson upload, questions/exams, tracking),
+parents (access-code registration, linked students), admins (terms,
+subjects, classrooms, analytics).
+
+## Quick Start
+
+### Demo (seeded, fake backend works without an API key)
+
+```bash
+git clone https://github.com/oma452/LearNova.git
+cd LearNova
+cp .env.example .env.docker   # POSTGRES_HOST=db, REDIS_HOST=redis,
+                              # GENERATION_BACKEND=fake, EMBEDDING_BACKEND=fake,
+                              # EMBEDDING_MODEL_SIZE=256 for the free demo
+docker compose -f Docker/docker-compose.yml --profile demo up --build
+```
+
+Open http://localhost:8001/demo, log in as `student1@demo.learnova` /
+`demo1234` (also teacher1@, admin@). Ask a lesson question for cited
+sources, an off-syllabus question for abstention, or request a roadmap
+and approve it. See [docs/demo.md](docs/demo.md).
+
+### Local development
+
+Requires Python 3.10+, PostgreSQL with pgvector, Redis.
+
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r src/requirements.txt -r requirements-dev.txt
+cp .env.example .env
+cd Docker && docker compose up -d db redis && cd ..
+alembic upgrade head
+python scripts/create_admin.py
+uvicorn src.main:app --reload   # http://localhost:8000/docs, /demo
+```
+
+Authentication is JWT access/refresh with email verification under
+`/api/v1/auth/`; users get role-based IDs (students `22xxx`, teachers
+`11xxx`, parents `P22xxx`, admins `ADMINxxx`).
+
+## Testing
+
+```bash
+make lint    # ruff check + format
+make test    # pytest, fake LLM/embedder, zero paid API calls
+make eval-small
+```
+
+CI (once the owner activates `docs/ci-workflow.yml` as
+`.github/workflows/ci.yml`, see ADR 0002) runs Python 3.10/3.12, ruff,
+pytest with coverage, Alembic upgrade on pgvector+Redis services, and a
+Docker build.
+
+## Team and roles
+
+Team project built with [ahmedwalid00](https://github.com/ahmedwalid00).
+Omar Shibl was responsible for the AI core: the retrieval pipeline and the
+LangGraph tutor. Most commits were pushed from one shared machine, so the
+commit history does not show who wrote which part.
+
 ## Roadmap / Known Issues
 
-- [ ] Use Redis for the chatbot memory saver
-- [ ] Add caching; move chatbot and lesson upload to background tasks
-- [ ] Better file-extension/type validation
-- [ ] Rework MCP server creation logic
-- [ ] Add CORS and middleware
-- [ ] Fix human-in-the-loop approval endpoint
-- [ ] Fix student → teacher rating endpoint
-- [ ] Fix `back_populates` in the `academic_term` model
-- [ ] JWT expiry mismatch (handler uses 60 min, env documents 30 min)
+- [x] Redis chatbot memory; persistent checkpointer for HITL approval
+- [x] CORS/middleware; JWT expiry from settings; file-type validation
+- [x] Citations, abstention, hybrid retrieval, Arabic support
+- [x] Tests + CI workflow, evaluation harness, demo seed + UI, usage metrics
+- [ ] Owner: activate CI workflow file, record demo GIF/screenshots
+- [ ] Owner: confirm deployment wording, review 50 eval questions,
+      run paid OpenAI eval, create v1.0.0 release, repo settings
+- [ ] Caching; background lesson upload; MCP server creation rework
+- [ ] Student to teacher rating endpoint; `back_populates` in academic_term
 
 ## Contributing
 
-1. Fork and create a branch: `git checkout -b feat/my-feature`
-2. Use [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, `chore:`)
-3. Open a pull request against `main`
+See [CONTRIBUTING.md](CONTRIBUTING.md). Security: [SECURITY.md](SECURITY.md).
 
 ## License
 
-Apache License 2.0, see [LICENSE](LICENSE).
+Apache License 2.0, see [LICENSE](LICENSE). Eval data licensing notes:
+[eval/data/SOURCES.md](eval/data/SOURCES.md).
