@@ -85,12 +85,6 @@ jobs:
         run: pytest -q --cov=src --cov-report=xml --cov-report=term
       - name: Alembic upgrade head on a fresh database
         run: alembic upgrade head
-      - name: Upload coverage
-        if: matrix.python-version == '3.12'
-        uses: codecov/codecov-action@v4
-        with:
-          files: coverage.xml
-          fail_ci_if_error: false
 
   docker:
     runs-on: ubuntu-latest
