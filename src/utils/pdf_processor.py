@@ -11,8 +11,17 @@ import pypdf as PyPDF2
 from langchain_text_splitters import RecursiveCharacterTextSplitter, TokenTextSplitter
 
 
+class UploadTooLargeError(ValueError):
+    """Extracted content exceeds a cap; maps to HTTP 413 at the API layer."""
+
+
 class PDFProcessor:
     """Handles PDF and TXT content extraction and processing."""
+
+    # Decompression/expansion caps: a small file must not expand into
+    # unbounded pages/text/chunks (and embedding calls).
+    MAX_PAGES = 200
+    MAX_EXTRACTED_CHARS = 2_000_000
 
     @classmethod
     async def extract_text_from_file(cls, file_content: bytes, file_extension: str) -> str:
@@ -29,15 +38,11 @@ class PDFProcessor:
         Raises:
             ValueError: If file processing fails
         """
-        try:
-            if file_extension.lower() == ".pdf":
-                return await cls.extract_text_from_pdf(file_content)
-            elif file_extension.lower() == ".txt":
-                return await cls.extract_text_from_txt(file_content)
-            else:
-                raise ValueError(f"Unsupported file type: {file_extension}")
-        except Exception as e:
-            raise ValueError(f"Failed to extract text from {file_extension} file: {str(e)}")
+        if file_extension.lower() == ".pdf":
+            return await cls.extract_text_from_pdf(file_content)
+        if file_extension.lower() == ".txt":
+            return await cls.extract_text_from_txt(file_content)
+        raise ValueError(f"Unsupported file type: {file_extension}")
 
     @classmethod
     async def extract_text_from_txt(cls, txt_content: bytes) -> str:
@@ -55,16 +60,15 @@ class PDFProcessor:
         """
         try:
             text_content = txt_content.decode("utf-8")
-
-            if not text_content.strip():
-                raise ValueError("No readable text found in TXT file")
-
-            return text_content.strip()
-
-        except UnicodeDecodeError as e:
-            raise ValueError(f"Failed to decode TXT file: {str(e)}")
-        except Exception as e:
-            raise ValueError(f"Failed to extract text from TXT: {str(e)}")
+        except UnicodeDecodeError:
+            raise ValueError("TXT file is not valid UTF-8 text")
+        if len(text_content) > cls.MAX_EXTRACTED_CHARS:
+            raise UploadTooLargeError(
+                f"Extracted text exceeds {cls.MAX_EXTRACTED_CHARS} characters"
+            )
+        if not text_content.strip():
+            raise ValueError("No readable text found in TXT file")
+        return text_content.strip()
 
     @classmethod
     async def extract_text_from_pdf(cls, pdf_content: bytes) -> str:
@@ -82,12 +86,22 @@ class PDFProcessor:
         """
         try:
             pdf_reader = PyPDF2.PdfReader(io.BytesIO(pdf_content))
+        except Exception:
+            raise ValueError("File does not appear to be a readable PDF")
+        if len(pdf_reader.pages) > cls.MAX_PAGES:
+            raise UploadTooLargeError(f"PDF exceeds {cls.MAX_PAGES} pages")
+        try:
             text_content = []
-
+            total_chars = 0
             for page_num, page in enumerate(pdf_reader.pages):
                 try:
-                    page_text = page.extract_text()
-                    if page_text.strip():  # Only add non-empty pages
+                    page_text = page.extract_text() or ""
+                    total_chars += len(page_text)
+                    if total_chars > cls.MAX_EXTRACTED_CHARS:
+                        raise UploadTooLargeError(
+                            f"Extracted text exceeds {cls.MAX_EXTRACTED_CHARS} characters"
+                        )
+                    if page_text.strip():
                         text_content.append(f"--- Page {page_num + 1} ---\n{page_text}")
                 except Exception:
                     # Skip problematic pages but continue processing
@@ -96,11 +110,11 @@ class PDFProcessor:
 
             if not text_content:
                 raise ValueError("No readable text found in PDF")
-
-            return "\\n\\n".join(text_content)
-
-        except Exception as e:
-            raise ValueError(f"Failed to extract text from PDF: {str(e)}")
+            return "\n\n".join(text_content)
+        except (ValueError, UploadTooLargeError):
+            raise
+        except Exception:
+            raise ValueError("Failed to extract text from PDF")
 
     @classmethod
     def get_pdf_metadata(cls, pdf_content: bytes) -> Dict[str, Any]:
@@ -154,6 +168,7 @@ class TextChunker:
     DEFAULT_CHUNK_OVERLAP = 150
     MAX_CHUNK_SIZE = 1500
     MIN_CHUNK_SIZE = 100
+    MAX_CHUNKS = 2000
 
     @classmethod
     def create_recursive_splitter(
@@ -235,8 +250,9 @@ class TextChunker:
             else:
                 raise ValueError(f"Unknown chunking strategy: {strategy}")
 
-            # Create a document and split it
             chunk_texts = [c for c in splitter.split_text(text) if c.strip()]
+            if len(chunk_texts) > cls.MAX_CHUNKS:
+                raise UploadTooLargeError(f"Lesson exceeds {cls.MAX_CHUNKS} chunks")
 
             # Filter chunks by size
             filtered_chunks = []
@@ -248,9 +264,10 @@ class TextChunker:
                     filtered_chunks.append(chunk_text.strip())
 
             return filtered_chunks
-
-        except Exception as e:
-            raise ValueError(f"Text chunking failed: {str(e)}")
+        except (ValueError, UploadTooLargeError):
+            raise
+        except Exception:
+            raise ValueError("Text chunking failed")
 
     @classmethod
     def create_chunk_metadata(
@@ -368,9 +385,10 @@ class LessonProcessor:
                 )
 
             return full_text, chunk_data_list, file_metadata
-
-        except Exception as e:
-            raise ValueError(f"Lesson processing failed: {str(e)}")
+        except (ValueError, UploadTooLargeError):
+            raise
+        except Exception:
+            raise ValueError("Lesson processing failed")
 
     @classmethod
     async def process_lesson_pdf(

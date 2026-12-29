@@ -18,16 +18,23 @@ class TokenBearer(HTTPBearer):
 
     async def __call__(self, request: Request) -> HTTPAuthorizationCredentials | None:
         creds = await super().__call__(request)
-        redis_client = request.app.state.redis
+        redis_client = getattr(request.app.state, "redis", None)
 
-        token = creds.credentials
+        token_data = JWTHandler.decode_token(creds.credentials)
 
-        token_data = JWTHandler.decode_token(token)
-
-        if not self.token_valid(token):
+        if (
+            not token_data
+            or not token_data.get("jti")
+            or "refresh" not in token_data
+            or not token_data.get("exp")
+        ):
             raise HTTPException(status_code=401, detail="Invalid or expired token")
 
         self.verify_token_data(token_data)
+
+        if redis_client is None:
+            # Fail closed: without Redis we cannot honour revocation.
+            raise HTTPException(status_code=503, detail="Authentication service unavailable")
 
         if await JWTHandler.is_token_in_blocklist(jti=token_data["jti"], redis_client=redis_client):
             raise HTTPException(
@@ -51,7 +58,7 @@ class TokenBearer(HTTPBearer):
 
 class AccessTokenBearer(TokenBearer):
     def verify_token_data(self, token_data: dict) -> None:
-        if token_data and token_data["refresh"]:
+        if token_data.get("refresh"):
             raise HTTPException(
                 status_code=401, detail="Expected access token but refresh token provided"
             )
@@ -59,10 +66,17 @@ class AccessTokenBearer(TokenBearer):
 
 class RefreshTokenBearer(TokenBearer):
     def verify_token_data(self, token_data: dict) -> None:
-        if token_data and not token_data["refresh"]:
+        if not token_data.get("refresh"):
             raise HTTPException(
                 status_code=401, detail="Expected refresh token but access token provided"
             )
+
+
+def _role_or_401(unique_id: str) -> str:
+    try:
+        return IDGenerationService.get_user_role_from_id(unique_id)
+    except ValueError:
+        raise HTTPException(status_code=401, detail="Invalid user data")
 
 
 async def get_current_user(
@@ -91,7 +105,7 @@ async def get_current_user(
                 "email": user.get("email"),
                 "name": user.get("name"),
                 "is_verified": user.get("is_verified", True),
-                "user_type": IDGenerationService.get_user_role_from_id(user.get("unique_id", "")),
+                "user_type": _role_or_401(user.get("unique_id", "")),
             }
 
     # Fallback: lookup by email across user repositories
@@ -122,9 +136,7 @@ async def get_current_user(
                     "email": getattr(candidate, "email", None),
                     "name": getattr(candidate, "name", None),
                     "is_verified": getattr(candidate, "is_verified", True),
-                    "user_type": IDGenerationService.get_user_role_from_id(
-                        getattr(candidate, "unique_id", "")
-                    ),
+                    "user_type": _role_or_401(getattr(candidate, "unique_id", "")),
                 }
 
     raise HTTPException(status_code=401, detail="Could not resolve user from token")
@@ -146,7 +158,10 @@ class RoleChecker:
         if not unique_id:
             raise HTTPException(status_code=401, detail="Invalid user data")
 
-        current_user_role = IDGenerationService.get_user_role_from_id(unique_id=unique_id)
+        try:
+            current_user_role = IDGenerationService.get_user_role_from_id(unique_id=unique_id)
+        except ValueError:
+            raise HTTPException(status_code=401, detail="Invalid user data")
 
         if current_user_role in [
             UserTypeEnum.STUDENT.value,

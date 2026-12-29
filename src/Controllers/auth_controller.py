@@ -30,6 +30,17 @@ from src.Tasks.sending_email import send_password_reset_email, send_verification
 settings = get_settings()
 logger = logging.getLogger("uvicorn.error")
 
+# Roles that must be provisioned by an admin (pending record + one-time
+# claim code) before signup. Students may self-register, but claiming an
+# admin-provisioned pending student record also requires its claim code.
+PROVISIONED_ROLES = {UserTypeEnum.TEACHER.value, UserTypeEnum.PARENT.value}
+
+
+def _is_pending(user) -> bool:
+    return (getattr(user, "email", "") or "").endswith("@learnova.pending") and getattr(
+        user, "name", ""
+    ) == "Pending Registration"
+
 
 class AuthController:
     """
@@ -169,10 +180,7 @@ class AuthController:
         existing_unique_id = await user_repo.get_by_unique_id(unique_id)
         if existing_unique_id:
             # Check if this is a partial record (placeholder email indicates partial)
-            if (
-                existing_unique_id.email.endswith("@learnova.pending")
-                and existing_unique_id.name == "Pending Registration"
-            ):
+            if _is_pending(existing_unique_id):
                 # This is a partial record - return it for completion
                 logger.info(f"Found partial record for unique_id: {unique_id}")
                 return existing_unique_id
@@ -211,7 +219,9 @@ class AuthController:
             "name": getattr(user, "name", None),
         }
 
-    def send_verification_email_async(self, user_email: str, user_name: str, unique_id: str) -> str:
+    def send_verification_email_async(
+        self, user_email: str, user_name: str, unique_id: str, password_hash: str = ""
+    ) -> str:
         """
         Queue verification email sending using Celery.
 
@@ -225,7 +235,9 @@ class AuthController:
         """
         try:
             # Queue the email sending task
-            task = send_verification_email.delay(user_email, user_name, unique_id)
+            task = send_verification_email.delay(
+                user_email, user_name, unique_id, PasswordHandler.fingerprint(password_hash)
+            )
             logger.info(f"Verification email task queued for {user_email}, task_id: {task.id}")
             return task.id
 
@@ -235,7 +247,7 @@ class AuthController:
             return None
 
     def send_password_reset_email_async(
-        self, user_email: str, user_name: str, unique_id: str
+        self, user_email: str, user_name: str, unique_id: str, password_hash: str = ""
     ) -> str:
         """
         Queue password reset email sending using Celery.
@@ -250,7 +262,9 @@ class AuthController:
         """
         try:
             # Queue the email sending task
-            task = send_password_reset_email.delay(user_email, user_name, unique_id)
+            task = send_password_reset_email.delay(
+                user_email, user_name, unique_id, PasswordHandler.fingerprint(password_hash)
+            )
             logger.info(f"Password reset email task queued for {user_email}, task_id: {task.id}")
             return task.id
 
@@ -273,7 +287,9 @@ class AuthController:
         """
         try:
             # Decode token
-            token_data = TokenSerializer.decode_url_safe_token(token)
+            token_data = TokenSerializer.decode_url_safe_token(
+                token, max_age=TokenSerializer.EMAIL_VERIFICATION_MAX_AGE
+            )
             if not token_data:
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST,
@@ -294,19 +310,29 @@ class AuthController:
                     status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid token data"
                 )
 
-            # Determine user type and get repository
-            user_type = IDGenerationService.get_user_role_from_id(unique_id)
-            user_repo = self._get_repository_by_user_type(user_type)
+            try:
+                user_type = IDGenerationService.get_user_role_from_id(unique_id)
+            except ValueError:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid token data"
+                )
+            user_repo = self._get_repository_by_user_type(user_type, allow_admin=True)
 
-            # Find user
             user = await user_repo.get_by_unique_id(unique_id)
-            if not user:
-                raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
-
-            # Check if email matches
+            if not user or _is_pending(user):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid token data"
+                )
             if user.email.lower() != email.lower():
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST, detail="Email mismatch"
+                )
+            # Token is bound to the password hash at issue time: changing
+            # the password invalidates outstanding verification links.
+            if token_data.get("pw") != PasswordHandler.fingerprint(user.password_hash):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Invalid or expired verification token",
                 )
 
             # Check if already verified
@@ -370,16 +396,19 @@ class AuthController:
                 except Exception:
                     continue
 
-            if not user:
-                raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
-
-            # Queue password reset email using Celery
-            task_id = self.send_password_reset_email_async(
-                user_email=email, user_name=user.name, unique_id=user.unique_id
-            )
+            # Always report success so the endpoint cannot be used to
+            # enumerate registered emails.
+            task_id = None
+            if user and not _is_pending(user):
+                task_id = self.send_password_reset_email_async(
+                    user_email=email,
+                    user_name=user.name,
+                    unique_id=user.unique_id,
+                    password_hash=user.password_hash,
+                )
 
             return {
-                "message": "Password reset email sent successfully",
+                "message": "If an account exists for that email, a reset link has been sent",
                 "email": email,
                 "task_id": task_id,
             }
@@ -417,9 +446,10 @@ class AuthController:
                     status_code=status.HTTP_400_BAD_REQUEST, detail="Passwords do not match"
                 )
 
-            # Decode token
-            token_data = TokenSerializer.decode_url_safe_token(token)
-            if not token_data:
+            token_data = TokenSerializer.decode_url_safe_token(
+                token, max_age=TokenSerializer.PASSWORD_RESET_MAX_AGE
+            )
+            if not token_data or token_data.get("purpose") != "password_reset":
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid or expired reset token"
                 )
@@ -432,19 +462,29 @@ class AuthController:
                     status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid token data"
                 )
 
-            # Determine user type and get repository
-            user_type = IDGenerationService.get_user_role_from_id(unique_id)
-            user_repo = self._get_repository_by_user_type(user_type)
+            try:
+                user_type = IDGenerationService.get_user_role_from_id(unique_id)
+            except ValueError:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid token data"
+                )
+            user_repo = self._get_repository_by_user_type(user_type, allow_admin=True)
 
-            # Find user
             user = await user_repo.get_by_unique_id(unique_id)
-            if not user:
-                raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="User not found")
-
-            # Check if email matches
+            if not user or _is_pending(user):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid token data"
+                )
             if user.email.lower() != email.lower():
                 raise HTTPException(
                     status_code=status.HTTP_400_BAD_REQUEST, detail="Email mismatch"
+                )
+            # Single use: the token carries a fingerprint of the password
+            # hash it was issued against; after a reset the hash changes
+            # and the same link no longer validates.
+            if token_data.get("pw") != PasswordHandler.fingerprint(user.password_hash):
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST, detail="Invalid or expired reset token"
                 )
 
             # Hash new password
@@ -501,6 +541,32 @@ class AuthController:
         existing_partial_user = await self._check_existing_user(
             user_repo, email, user_data.user_unique_id
         )
+
+        provided_type = (
+            user_data.user_type.value
+            if isinstance(user_data.user_type, UserTypeEnum)
+            else str(user_data.user_type)
+        )
+        if existing_partial_user is None and provided_type in PROVISIONED_ROLES:
+            # Teachers and parents are provisioned by an admin first
+            # (pending record + one-time claim code). Without that, anyone
+            # could self-register as a teacher or as another student's
+            # parent by guessing a sequential ID.
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN,
+                detail="This account type must be provisioned by an administrator",
+            )
+        if existing_partial_user is not None:
+            # Claiming a pending record requires the one-time claim code
+            # the admin issued with it. Only its bcrypt hash is stored
+            # (in password_hash, replaced below), so sequential IDs alone
+            # cannot be claimed by a stranger.
+            claim_code = getattr(user_data, "claim_code", None) or ""
+            if not PasswordHandler.verify_password(claim_code, existing_partial_user.password_hash):
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="Invalid claim code for this account",
+                )
 
         # Prepare user data
         combined_name = f"{user_data.first_name} {user_data.last_name}"
@@ -563,7 +629,10 @@ class AuthController:
 
             # Queue verification email using Celery
             task_id = self.send_verification_email_async(
-                user_email=email, user_name=combined_name, unique_id=user_data.user_unique_id
+                user_email=email,
+                user_name=combined_name,
+                unique_id=user_data.user_unique_id,
+                password_hash=hashed_password,
             )
 
             return {
@@ -574,8 +643,10 @@ class AuthController:
                 "signup_type": signup_type,
             }
 
-        except Exception as e:
-            logger.error(f"Error during user signup: {str(e)}")
+        except HTTPException:
+            raise
+        except Exception:
+            logger.exception("Error during user signup")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail="Failed to process user signup",
@@ -596,16 +667,20 @@ class AuthController:
             HTTPException: If login fails
         """
         try:
-            # Determine user type from unique ID
-            user_type = IDGenerationService.get_user_role_from_id(unique_id)
+            try:
+                user_type = IDGenerationService.get_user_role_from_id(unique_id)
+            except ValueError:
+                raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials"
+                )
 
             # Get appropriate repository (allow admin for login)
             user_repo = self._get_repository_by_user_type(user_type, allow_admin=True)
 
-            # Find user by unique ID
             user = await user_repo.get_by_unique_id(unique_id)
-            if not user:
-                logger.error(f"User not found: {unique_id}")
+            if not user or _is_pending(user):
+                # Pending records hold a claim-code hash, not a password;
+                # they must never be able to log in.
                 raise HTTPException(
                     status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid credentials"
                 )
@@ -632,8 +707,8 @@ class AuthController:
 
         except HTTPException:
             raise
-        except Exception as e:
-            logger.error(f"Login error: {str(e)}")
+        except Exception:
+            logger.exception("Login error")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Login failed"
             )

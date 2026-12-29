@@ -6,7 +6,7 @@ services:
       - postgres_data:/var/lib/postgresql/data/
       - ./init-pgvector.sql:/docker-entrypoint-initdb.d/init-pgvector.sql
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     environment:
       - POSTGRES_USER=${POSTGRES_USERNAME}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
@@ -24,7 +24,7 @@ services:
     volumes:
       - redis_data:/data
     ports:
-      - "6379:6379"
+      - "127.0.0.1:6379:6379"
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -92,7 +92,7 @@ services:
       dockerfile: Docker/Dockerfile
     container_name: learnova_flower
     ports:
-      - "5555:5555"
+      - "127.0.0.1:5555:5555"
     depends_on:
       - redis
       - celery-worker

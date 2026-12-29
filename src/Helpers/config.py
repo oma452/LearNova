@@ -76,6 +76,15 @@ class Settings(BaseSettings):
     RERANKER_MODEL_ID: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
     ADMIN_METRICS_TOKEN: str = ""
     CHECKPOINTER_BACKEND: str = "postgres"  # postgres|memory (memory only for tests)
+    # Secret used to HMAC user ids in chat_metrics. Empty falls back to
+    # JWT_SECRET; set a dedicated value so rotating JWTs does not change
+    # metric pseudonyms (and vice versa).
+    METRICS_HASH_SECRET: str = ""
+    # Per-IP, per-endpoint auth rate limit (in-process; see SECURITY.md).
+    RATE_LIMIT_PER_MINUTE: int = 10
+    # Interactive API docs (/docs, /redoc, /openapi.json). Disable in
+    # production deployments that do not want the schema public.
+    DOCS_ENABLED: bool = True
 
     class Config:
         env_file = ".env"

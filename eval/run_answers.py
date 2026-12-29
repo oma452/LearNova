@@ -23,6 +23,7 @@ from common import (
     make_backend,
     make_reranker,
     percentile,
+    stratified_sample,
 )
 
 from src.Chatbot.retrieval import (
@@ -55,19 +56,31 @@ def calibrate_threshold(scored: list[tuple[float, bool]]) -> dict:
     scored: (best_signal_score, answerable). Abstain when score < threshold.
     Same 0.01 grid for every signal so the comparison is fair.
     """
-    best = {"threshold": 0.0, "f1": -1.0}
+    n_answerable = sum(1 for _, a in scored if a)
+    n_unanswerable = len(scored) - n_answerable
+    if not n_answerable or not n_unanswerable:
+        # Degenerate set: Youden J is undefined. Report the skip instead
+        # of crashing (zero answerable) or inventing a threshold.
+        return {
+            "threshold": None,
+            "youden_j": None,
+            "skipped": "calibration needs both answerable and unanswerable questions",
+            "n_answerable": n_answerable,
+            "n_unanswerable": n_unanswerable,
+        }
+    best = {"threshold": 0.0, "youden_j": -1.0}
     for candidate in [i / 100 for i in range(0, 101)]:
         tp = sum(1 for s, a in scored if s < candidate and not a)
         fp = sum(1 for s, a in scored if s < candidate and a)
         fn = sum(1 for s, a in scored if s >= candidate and not a)
         precision = tp / (tp + fp) if tp + fp else 0.0
         recall = tp / (tp + fn) if tp + fn else 0.0
-        false_rate = fp / sum(1 for _, a in scored if a) if scored else 0.0
-        f1 = recall - false_rate  # Youden J
-        if f1 > best["f1"]:
+        false_rate = fp / n_answerable
+        youden_j = recall - false_rate
+        if youden_j > best["youden_j"]:
             best = {
                 "threshold": candidate,
-                "f1": round(f1, 4),
+                "youden_j": round(youden_j, 4),
                 "precision": round(precision, 4),
                 "recall": round(recall, 4),
                 "false_abstention_rate": round(false_rate, 4),
@@ -83,11 +96,12 @@ def run(
     limit_questions=None,
     mode="hybrid",
     threshold=None,
+    suffix="",
 ):
     corpus = load_jsonl("corpus.jsonl")
     questions = load_jsonl("questions.jsonl")
     if limit_questions:
-        questions = questions[:limit_questions]
+        questions = stratified_sample(questions, limit_questions)
     cost = enforce_caps(backend, len(questions), len(corpus), max_questions, max_cost_usd, yes)
     embed, generate, labels = make_backend(backend)
     reranker = make_reranker(backend)
@@ -120,20 +134,33 @@ def run(
         retrieved.append(pool[:5])
         for signal in signal_scores:
             signal_scores[signal].append((abstention_signal(pool, signal), question["answerable"]))
+    # Without a reranker there is no rerank/combined signal to compare;
+    # reporting the dense numbers under those names would be misleading.
+    available = signal_scores if reranker is not None else {"dense": signal_scores["dense"]}
     signal_comparison = {
-        signal: calibrate_threshold(scored) for signal, scored in signal_scores.items()
+        signal: calibrate_threshold(scored) for signal, scored in available.items()
     }
+
+    def _youden(cal: dict) -> float:
+        # Older results files called this "f1"; accept both when reading.
+        value = cal.get("youden_j", cal.get("f1"))
+        return value if value is not None else -1.0
+
     if reranker is None:
         chosen_signal = "dense"
     else:
-        chosen_signal = max(signal_comparison, key=lambda sig: signal_comparison[sig]["f1"])
+        chosen_signal = max(signal_comparison, key=lambda sig: _youden(signal_comparison[sig]))
     calibration = signal_comparison[chosen_signal]
     if threshold is None:
+        # Calibration skipped (degenerate sample): fall back to the
+        # configured defaults instead of a meaningless swept threshold.
         threshold = calibration["threshold"]
+        if threshold is None:
+            threshold = 0.32 if chosen_signal == "rerank" else 0.5
     for signal, cal in signal_comparison.items():
         print(
-            f"Signal {signal}: threshold {cal['threshold']} YoudenJ {cal['f1']} "
-            f"abstention {cal['recall']} false-abstention {cal['false_abstention_rate']}"
+            f"Signal {signal}: threshold {cal['threshold']} YoudenJ {cal.get('youden_j')} "
+            f"abstention {cal.get('recall')} false-abstention {cal.get('false_abstention_rate')}"
         )
     print(f"Chosen abstention signal: {chosen_signal} threshold {threshold}")
 
@@ -248,11 +275,13 @@ def run(
         "estimated_cost_usd": round(cost, 4),
         "cost_per_1000_questions_usd": round(estimate_cost(backend, 1000, len(corpus)), 4),
         "counts": stats,
+        "n_questions": len(questions),
+        "answered_answerable": answered,
         "judge": "llm-rubric" if backend == "openai" else "token-overlap (extractive generation)",
     }
     out_dir = Path(__file__).parent / "results" / summary["date"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / f"answers-{backend}.json").write_text(
+    (out_dir / f"answers-{backend}{suffix}.json").write_text(
         json.dumps({"summary": summary, "records": records}, indent=2, ensure_ascii=False)
     )
     print(json.dumps(summary, indent=2))
@@ -268,6 +297,7 @@ if __name__ == "__main__":
     parser.add_argument("--mode", default="hybrid")
     parser.add_argument("--threshold", type=float, default=None)
     parser.add_argument("--yes", action="store_true")
+    parser.add_argument("--suffix", default="", help="output filename suffix, e.g. -small")
     args = parser.parse_args()
     run(
         args.backend,
@@ -277,4 +307,5 @@ if __name__ == "__main__":
         args.limit_questions,
         args.mode,
         args.threshold,
+        args.suffix,
     )

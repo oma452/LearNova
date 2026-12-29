@@ -1,3 +1,4 @@
+import secrets
 from datetime import datetime
 from typing import Any, Dict, Optional
 from uuid import UUID, uuid4
@@ -132,24 +133,31 @@ class IDGenerationService:
             if not term_id:
                 term_id = await self._get_current_active_term()
 
-            # Generate UUID for the new user
             user_uuid = uuid4()
+            # One-time claim code: returned to the admin once, only its
+            # bcrypt hash is stored (in password_hash, replaced when the
+            # user completes signup). Knowing the sequential ID alone is
+            # not enough to claim the account.
+            from src.Api.utils import PasswordHandler
+
+            claim_code = secrets.token_hex(8)
+            claim_code_hash = PasswordHandler.hash_password(claim_code)
 
             # Create partial user record based on type
             if user_type == UserTypeEnum.STUDENT.value:
                 query = text("""
                     INSERT INTO students (student_id, unique_id, name, email, password_hash, is_verified, admin_id, term_id, created_at, updated_at)
-                    VALUES (:user_id, :unique_id, 'Pending Registration', :placeholder_email, 'pending', false, :admin_id, :term_id, :created_at, :updated_at)
+                    VALUES (:user_id, :unique_id, 'Pending Registration', :placeholder_email, :claim_code_hash, false, :admin_id, :term_id, :created_at, :updated_at)
                 """)
             elif user_type == UserTypeEnum.TEACHER.value:
                 query = text("""
                     INSERT INTO teachers (teacher_id, unique_id, name, email, password_hash, is_verified, admin_id, term_id, created_at, updated_at)
-                    VALUES (:user_id, :unique_id, 'Pending Registration', :placeholder_email, 'pending', false, :admin_id, :term_id, :created_at, :updated_at)
+                    VALUES (:user_id, :unique_id, 'Pending Registration', :placeholder_email, :claim_code_hash, false, :admin_id, :term_id, :created_at, :updated_at)
                 """)
             elif user_type == UserTypeEnum.PARENT.value:
                 query = text("""
                     INSERT INTO parents (parent_id, unique_id, name, email, password_hash, is_verified, admin_id, created_at, updated_at)
-                    VALUES (:user_id, :unique_id, 'Pending Registration', :placeholder_email, 'pending', false, :admin_id, :created_at, :updated_at)
+                    VALUES (:user_id, :unique_id, 'Pending Registration', :placeholder_email, :claim_code_hash, false, :admin_id, :created_at, :updated_at)
                 """)
             else:
                 raise ValueError(f"Invalid user type for partial record creation: {user_type}")
@@ -159,7 +167,8 @@ class IDGenerationService:
             params = {
                 "user_id": user_uuid,
                 "unique_id": unique_id,
-                "placeholder_email": f"pending_{unique_id}@learnova.pending",  # Unique placeholder email
+                "placeholder_email": f"pending_{unique_id}@learnova.pending",
+                "claim_code_hash": claim_code_hash,
                 "admin_id": admin_id,
                 "created_at": current_time,
                 "updated_at": current_time,
@@ -179,6 +188,8 @@ class IDGenerationService:
                 "admin_id": str(admin_id),
                 "term_id": str(term_id) if term_id else None,
                 "status": "partial_record_created",
+                # Shown to the admin once; give it to the account holder.
+                "claim_code": claim_code,
                 "created_at": current_time,
             }
 

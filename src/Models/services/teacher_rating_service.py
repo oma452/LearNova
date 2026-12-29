@@ -91,7 +91,7 @@ class TeacherRatingService:
                     "term_id": term_id,
                 }
                 logger.info(f"DEBUG SERVICE: Creating new rating with data: {rating_data}")
-                rating = await self.teacher_rating_repo.create(rating_data)
+                rating = await self.teacher_rating_repo.create(**rating_data)
 
             logger.info("DEBUG SERVICE: Rating operation completed successfully")
 
@@ -107,22 +107,6 @@ class TeacherRatingService:
 
             traceback.print_exc()
             raise
-        else:
-            # Create new rating
-            rating_data = {
-                "student_id": student_id,
-                "teacher_id": teacher_id,
-                "classroom_id": classroom_id,
-                "rating_points": rating_points,
-                "feedback_text": feedback_text,
-                "term_id": term_id,
-            }
-            rating = await self.teacher_rating_repo.create(rating_data)
-
-        # Update teacher's overall rating
-        await self._update_teacher_overall_rating(teacher_id)
-
-        return rating
 
     async def get_teacher_ratings(
         self, teacher_id: UUID, limit: int = 100, offset: int = 0
@@ -144,7 +128,7 @@ class TeacherRatingService:
         teacher = await self.teacher_repo.get_by_id(teacher_id)
         if teacher:
             teacher.rating = round(average_rating, 2)
-            await self.teacher_repo.update(teacher)
+            await self.teacher_repo.update(teacher_id, rating=teacher.rating)
 
     async def can_student_rate_teacher(
         self, student_id: UUID, teacher_id: UUID, classroom_id: UUID
@@ -199,10 +183,10 @@ class TeacherRatingService:
 
         except HTTPException:
             raise
-        except Exception as e:
+        except Exception:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to retrieve teacher profile: {str(e)}",
+                detail="Failed to retrieve teacher profile",
             )
 
     async def update_teacher_profile(
@@ -244,10 +228,10 @@ class TeacherRatingService:
 
         except HTTPException:
             raise
-        except Exception as e:
+        except Exception:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to update teacher profile: {str(e)}",
+                detail="Failed to update teacher profile",
             )
 
     async def get_teacher_classrooms(
@@ -312,8 +296,8 @@ class TeacherRatingService:
 
         except HTTPException:
             raise
-        except Exception as e:
+        except Exception:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to retrieve teacher classrooms: {str(e)}",
+                detail="Failed to retrieve teacher classrooms",
             )

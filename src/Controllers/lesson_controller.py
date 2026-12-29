@@ -248,11 +248,11 @@ class LessonController:
 
         except HTTPException:
             raise
-        except Exception as e:
-            logger.error(f"Lesson upload error: {str(e)}")
+        except Exception:
+            logger.exception("Lesson upload error")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Lesson upload failed: {str(e)}",
+                detail="Lesson upload failed",
             )
 
     async def search_lesson_content(
@@ -297,11 +297,11 @@ class LessonController:
 
         except HTTPException:
             raise
-        except Exception as e:
-            logger.error(f"Content search error: {str(e)}")
+        except Exception:
+            logger.exception("Content search error")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Content search failed: {str(e)}",
+                detail="Content search failed",
             )
 
     async def get_lesson_details(self, lesson_id: UUID, teacher_id: UUID) -> LessonDetailsResponse:
@@ -329,11 +329,11 @@ class LessonController:
 
         except HTTPException:
             raise
-        except Exception as e:
-            logger.error(f"Get lesson details error: {str(e)}")
+        except Exception:
+            logger.exception("Get lesson details error")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to get lesson details: {str(e)}",
+                detail="Failed to get lesson details",
             )
 
     async def delete_lesson(self, lesson_id: UUID, teacher_id: UUID) -> DeleteLessonResponse:
@@ -361,9 +361,9 @@ class LessonController:
 
         except HTTPException:
             raise
-        except Exception as e:
-            logger.error(f"Delete lesson error: {str(e)}")
+        except Exception:
+            logger.exception("Delete lesson error")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to delete lesson: {str(e)}",
+                detail="Failed to delete lesson",
             )

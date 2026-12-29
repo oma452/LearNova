@@ -186,3 +186,27 @@ def percentile(values, pct):
     ordered = sorted(values)
     idx = min(len(ordered) - 1, math.ceil(pct / 100 * len(ordered)) - 1)
     return ordered[max(idx, 0)]
+
+
+def stratified_sample(questions: list[dict], limit: int) -> list[dict]:
+    """Deterministic round-robin sample across (language, answerable)
+    strata, so a small run still contains Arabic and unanswerable
+    questions instead of only the first English answerable ones."""
+    if limit >= len(questions):
+        return list(questions)
+    strata: dict[tuple, list[dict]] = {}
+    for q in questions:
+        strata.setdefault((q.get("language"), q.get("answerable")), []).append(q)
+    keys = sorted(strata, key=lambda k: (str(k[0]), str(k[1])))
+    sampled, index = [], 0
+    while len(sampled) < limit:
+        progressed = False
+        for key in keys:
+            group = strata[key]
+            if index < len(group) and len(sampled) < limit:
+                sampled.append(group[index])
+                progressed = True
+        if not progressed:
+            break
+        index += 1
+    return sampled

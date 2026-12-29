@@ -45,6 +45,8 @@ def honest_notes(retrieval: dict) -> str:
         "7 fixed and 7 kept as trivially entailed; that audit is not "
         "an independent human review, and owner spot-check is still "
         "pending). "
+        "Recall@k in the table is hit-rate@k (any gold chunk in the "
+        "top k), not the fraction of all gold chunks retrieved. "
         "Mirrored EN/AR passages both count as gold, and the 30 "
         "unanswerable questions are on-topic near-misses; abstention "
         "uses the signal/threshold calibrated on this frozen set "
@@ -56,7 +58,18 @@ def honest_notes(retrieval: dict) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--backend", default="fake")
+    parser.add_argument(
+        "--allow-fake",
+        action="store_true",
+        help="allow replacing the README table with fake-backend numbers",
+    )
     args = parser.parse_args()
+    if args.backend == "fake" and not args.allow_fake:
+        raise SystemExit(
+            "Refusing to overwrite the README evaluation table with "
+            "fake-backend numbers. Use --backend local, or pass "
+            "--allow-fake if that is really intended."
+        )
     results_dirs = sorted((ROOT / "eval" / "results").glob("*/"))
     latest = results_dirs[-1]
     retrieval = json.loads((latest / f"retrieval-{args.backend}.json").read_text())
@@ -100,17 +113,40 @@ def main() -> None:
             f"| {m['all']['recall@10']:.3f} | {m['all']['mrr@10']:.3f} "
             f"| {m['all']['ndcg@10']:.3f} | {m['en']['recall@5']:.3f} | {m['ar']['recall@5']:.3f} |"
         )
+    counts = answers.get("counts", {})
+    answered = answers.get(
+        "answered_answerable",
+        counts.get("answerable", 0) - counts.get("false_abstentions", 0),
+    )
+    # Latency honesty: latency_*_ms in the answers file measures only the
+    # generation step (extractive here), not retrieval or rerank scoring.
+    # Report the rerank scoring latency separately when it was measured.
+    latency = (
+        f"generation-step latency p50 {answers['latency_p50_ms']} ms / "
+        f"p95 {answers['latency_p95_ms']} ms (extractive generation only, "
+        "excludes retrieval)"
+    )
+    if answers.get("rerank_latency_p50_ms") is not None:
+        latency += (
+            f"; cross-encoder abstention scoring of the top-20 pool "
+            f"p50 {answers['rerank_latency_p50_ms']} ms / "
+            f"p95 {answers['rerank_latency_p95_ms']} ms on the eval CPU, "
+            "which dominates end-to-end latency"
+        )
     lines += [
         "",
         f"Answers ({answers.get('mode', 'hybrid')}, "
         f"{answers.get('abstention_signal', 'dense')} signal, "
         f"threshold {answers['threshold']}): correctness "
-        f"{answers['answer_correctness']:.3f}, citation precision "
-        f"{answers['citation_precision']:.3f}, abstention on unanswerable "
-        f"{answers['abstention_rate_unanswerable']:.3f}, false abstention "
-        f"{answers['false_abstention_rate']:.3f}, latency p50 "
-        f"{answers['latency_p50_ms']} ms / p95 {answers['latency_p95_ms']} ms, "
-        f"cost per 1,000 questions ${answers['cost_per_1000_questions_usd']}.",
+        f"{answers['answer_correctness']:.3f} (correct / {answered} answered "
+        "answerable questions; falsely abstained questions are excluded "
+        "from that denominator), citation precision "
+        f"{answers['citation_precision']:.3f} (supported citations / all "
+        "citations emitted on answered answerable questions), abstention "
+        f"on unanswerable {answers['abstention_rate_unanswerable']:.3f}, "
+        f"false abstention {answers['false_abstention_rate']:.3f}, "
+        f"{latency}, cost per 1,000 questions "
+        f"${answers['cost_per_1000_questions_usd']}.",
         "",
         honest_notes(retrieval),
     ]

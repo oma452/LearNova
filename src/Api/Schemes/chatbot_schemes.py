@@ -8,16 +8,20 @@ from datetime import datetime
 from typing import Any, Dict, List, Optional
 from uuid import UUID
 
-from pydantic import BaseModel, validator
+from pydantic import BaseModel, Field, field_validator
+
+# Client-chosen session ids are capped and restricted to a safe alphabet.
+SESSION_ID_PATTERN = r"^[A-Za-z0-9_-]{1,128}$"
 
 
 class ChatRequest(BaseModel):
     """Request model for chatbot interaction"""
 
     message: str
-    session_id: Optional[str] = None
+    session_id: Optional[str] = Field(None, max_length=128, pattern=SESSION_ID_PATTERN)
 
-    @validator("message")
+    @field_validator("message")
+    @classmethod
     def validate_message(cls, v):
         if not v or len(v.strip()) < 1:
             raise ValueError("Message cannot be empty")
@@ -45,11 +49,12 @@ class ChatResponse(BaseModel):
 class ApprovalRequest(BaseModel):
     """Request model for human approval decisions"""
 
-    session_id: str
+    session_id: str = Field(..., max_length=128, pattern=SESSION_ID_PATTERN)
     approved: bool
     feedback: Optional[str] = None
 
-    @validator("feedback")
+    @field_validator("feedback")
+    @classmethod
     def validate_feedback(cls, v):
         if v and len(v.strip()) > 500:
             raise ValueError("Feedback too long (max 500 characters)")
@@ -71,7 +76,7 @@ class ApprovalResponse(BaseModel):
 class SessionRefreshRequest(BaseModel):
     """Request model for session refresh"""
 
-    session_id: Optional[str] = None
+    session_id: Optional[str] = Field(None, max_length=128, pattern=SESSION_ID_PATTERN)
 
 
 class SessionRefreshResponse(BaseModel):

@@ -10,7 +10,6 @@ import time
 import uuid
 from datetime import datetime
 from typing import Optional
-from uuid import UUID
 
 from redis import asyncio as aioredis
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -90,14 +89,15 @@ class ChatbotController:
             ChatResponse: Response from the chatbot
         """
         started = time.perf_counter()
+        session_id = chat_request.session_id or str(uuid.uuid4())
+        # Ownership: a client-chosen session_id may only be used by the
+        # student who claimed it. Roadmap approval is the student
+        # confirming their own roadmap (see README demo flow), so the
+        # owner check is also what stops approving someone else's.
+        owner = await self.session_manager.claim_session(session_id, student_unique_id)
+        if owner != student_unique_id:
+            raise PermissionError("Chat session belongs to another student")
         try:
-            # Generate or use existing session ID
-            session_id = chat_request.session_id or str(uuid.uuid4())
-
-            # Create session if it doesn't exist
-            if not await self.session_manager.session_exists(session_id):
-                await self.session_manager.create_session(session_id, student_unique_id)
-
             # Prepare initial state
             initial_state = {
                 "user_message": chat_request.message,
@@ -149,9 +149,11 @@ class ChatbotController:
                         "final_response", "I'm sorry, I couldn't process your request."
                     )
 
-            except Exception as graph_error:
-                logger.error(f"Graph execution error: {graph_error}", exc_info=True)
-                response_message = f"Graph execution failed: {str(graph_error)}"
+            except Exception:
+                logger.exception("Graph execution error")
+                response_message = (
+                    "I'm sorry, I encountered an error while processing your request."
+                )
                 needs_approval = False
                 result = {}
 
@@ -193,19 +195,23 @@ class ChatbotController:
                 timestamp=datetime.now(),
             )
 
-        except Exception as e:
-            logger.error(f"Error processing chat message: {e}")
-            # Return error response
+        except Exception:
+            logger.exception("Error processing chat message")
             return ChatResponse(
                 message="I'm sorry, I encountered an error while processing your message. Please try again.",
                 session_id=session_id,
                 request_type="error",
                 needs_approval=False,
-                metadata={"error": str(e)},
+                metadata={},
                 timestamp=datetime.now(),
             )
 
-    async def handle_approval_decision(self, approval_request: ApprovalRequest) -> ApprovalResponse:
+    async def handle_approval_decision(
+        self,
+        approval_request: ApprovalRequest,
+        current_unique_id: str = None,
+        is_admin: bool = False,
+    ) -> ApprovalResponse:
         """
         Handle human approval decision for roadmap generation.
 
@@ -215,9 +221,13 @@ class ChatbotController:
         Returns:
             ApprovalResponse: Response indicating approval processing status
         """
+        session_id = approval_request.session_id
+        owner = await self.session_manager.session_owner(session_id)
+        if owner is None:
+            raise ValueError("Unknown chat session")
+        if not is_admin and owner != current_unique_id:
+            raise PermissionError("Chat session belongs to another student")
         try:
-            session_id = approval_request.session_id
-
             # Prepare thread configuration
             thread_config = {"configurable": {"thread_id": session_id}}
 
@@ -253,8 +263,8 @@ class ChatbotController:
                     request_type="approval_response",
                 )
 
-            except Exception as graph_error:
-                logger.error(f"Graph resume error: {graph_error}")
+            except Exception:
+                logger.exception("Graph resume error")
                 message = "Error processing approval decision. Please try again."
                 status = "error"
 
@@ -272,7 +282,7 @@ class ChatbotController:
             )
 
     async def refresh_session(
-        self, session_id: Optional[str], student_id: UUID
+        self, session_id: Optional[str], student_id, is_admin: bool = False
     ) -> SessionRefreshResponse:
         """
         Refresh or create a new chat session for the student.
@@ -284,11 +294,13 @@ class ChatbotController:
         Returns:
             SessionRefreshResponse: Information about the refreshed session
         """
+        # Refreshing wipes history, so it is owner-only (or admin).
+        if session_id:
+            owner = await self.session_manager.session_owner(session_id)
+            if owner is not None and not is_admin and owner != str(student_id):
+                raise PermissionError("Chat session belongs to another student")
         try:
-            # Generate new session ID if not provided
             new_session_id = session_id or str(uuid.uuid4())
-
-            # Create or recreate the session
             await self.session_manager.create_session(new_session_id, str(student_id))
 
             # Clear any existing checkpoints for this session
@@ -305,8 +317,8 @@ class ChatbotController:
                 timestamp=datetime.now(),
             )
 
-        except Exception as e:
-            logger.error(f"Error refreshing session: {e}")
+        except Exception:
+            logger.exception("Error refreshing session")
             return SessionRefreshResponse(
                 session_id=session_id or "unknown",
                 status="error",

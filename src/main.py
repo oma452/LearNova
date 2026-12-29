@@ -1,3 +1,4 @@
+import hmac
 import logging
 from contextlib import asynccontextmanager
 
@@ -78,12 +79,27 @@ async def lifespan(app: FastAPI):
     logger.info("--- DB connection closed ---")
 
 
-app = FastAPI(title=settings.APP_NAME, version=settings.APP_VERSION, lifespan=lifespan)
+app = FastAPI(
+    title=settings.APP_NAME,
+    version=settings.APP_VERSION,
+    lifespan=lifespan,
+    docs_url="/docs" if settings.DOCS_ENABLED else None,
+    redoc_url="/redoc" if settings.DOCS_ENABLED else None,
+    openapi_url="/openapi.json" if settings.DOCS_ENABLED else None,
+)
 
+
+def cors_allow_credentials(origins) -> bool:
+    return "*" not in origins
+
+
+_cors_origins = [o.strip() for o in settings.CORS_ORIGINS.split(",") if o.strip()]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[o.strip() for o in settings.CORS_ORIGINS.split(",") if o.strip()],
-    allow_credentials=True,
+    allow_origins=_cors_origins,
+    # Credentialed CORS with a wildcard origin would let any site make
+    # authenticated requests; disable credentials in that case.
+    allow_credentials=cors_allow_credentials(_cors_origins),
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -97,7 +113,8 @@ _frontend = _Path(__file__).resolve().parents[1] / "frontend"
 if _frontend.is_dir():
     app.mount("/demo", _StaticFiles(directory=_frontend, html=True), name="demo")
 
-# Prometheus metrics, protected by ADMIN_METRICS_TOKEN when set.
+# Prometheus metrics: requires ADMIN_METRICS_TOKEN, or an admin JWT when
+# no token is configured. Never public.
 try:
     from prometheus_fastapi_instrumentator import Instrumentator
 
@@ -108,11 +125,39 @@ except ImportError:
 
 @app.middleware("http")
 async def _guard_metrics(request, call_next):
-    if request.url.path == "/metrics" and settings.ADMIN_METRICS_TOKEN:
-        if request.headers.get("x-admin-token") != settings.ADMIN_METRICS_TOKEN:
-            from fastapi.responses import JSONResponse
+    if request.url.path != "/metrics":
+        return await call_next(request)
+    from fastapi.responses import JSONResponse
 
-            return JSONResponse({"detail": "Forbidden"}, status_code=403)
+    if settings.ADMIN_METRICS_TOKEN:
+        provided = request.headers.get("x-admin-token", "")
+        if hmac.compare_digest(provided, settings.ADMIN_METRICS_TOKEN):
+            return await call_next(request)
+        return JSONResponse({"detail": "Forbidden"}, status_code=403)
+    # No metrics token configured: fall back to requiring an admin JWT.
+    from src.Api.utils import JWTHandler
+    from src.Enums.user_type_enums import UserTypeEnum
+    from src.Models.services.id_generation_service import IDGenerationService
+
+    auth = request.headers.get("authorization", "")
+    token_data = JWTHandler.decode_token(auth[7:]) if auth.startswith("Bearer ") else None
+    unique_id = (token_data or {}).get("user", {}).get("unique_id", "")
+    try:
+        is_admin = (
+            bool(token_data)
+            and not token_data.get("refresh")
+            and IDGenerationService.get_user_role_from_id(unique_id) == UserTypeEnum.ADMIN.value
+        )
+    except ValueError:
+        is_admin = False
+    if is_admin:
+        redis_client = getattr(request.app.state, "redis", None)
+        if redis_client is not None and await JWTHandler.is_token_in_blocklist(
+            token_data["jti"], redis_client
+        ):
+            is_admin = False
+    if not is_admin:
+        return JSONResponse({"detail": "Forbidden"}, status_code=403)
     return await call_next(request)
 
 

@@ -102,6 +102,35 @@ class ChatSessionManager:
             self.logger.error(f"Error creating session {session_id}: {e}")
             return False
 
+    async def claim_session(self, session_id: str, student_id: str) -> Optional[str]:
+        """Atomically claim a new session for student_id.
+
+        Returns the owner's student_id (the caller if the claim won, or
+        the existing owner). Callers must compare with their own id and
+        refuse to touch another student's session.
+        """
+        session_data = {
+            "student_id": student_id,
+            "created_at": datetime.utcnow().isoformat(),
+            "last_activity": datetime.utcnow().isoformat(),
+            "message_count": 0,
+        }
+        created = await self.redis_client.set(
+            name=self._get_session_key(session_id),
+            value=json.dumps(session_data),
+            ex=self.default_ttl,
+            nx=True,
+        )
+        if created:
+            await self.redis_client.delete(self._get_messages_key(session_id))
+            return student_id
+        info = await self.get_session_info(session_id)
+        return info.get("student_id") if info else None
+
+    async def session_owner(self, session_id: str) -> Optional[str]:
+        info = await self.get_session_info(session_id)
+        return info.get("student_id") if info else None
+
     async def add_message(
         self, session_id: str, message: Dict[str, Any], ttl: Optional[int] = None
     ) -> bool:

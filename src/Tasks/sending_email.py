@@ -17,11 +17,15 @@ settings = get_settings()
     autoretry_for=(Exception,),
     retry_kwargs={"max_retries": 3, "countdown": 60},
 )
-def send_verification_email(self, user_email: str, user_name: str, unique_id: str):
+def send_verification_email(
+    self, user_email: str, user_name: str, unique_id: str, pw_fingerprint: str = ""
+):
     """
     Celery task to send verification email.
     """
-    return asyncio.run(_send_verification_email(self, user_email, user_name, unique_id))
+    return asyncio.run(
+        _send_verification_email(self, user_email, user_name, unique_id, pw_fingerprint)
+    )
 
 
 @celery_app.task(
@@ -30,14 +34,20 @@ def send_verification_email(self, user_email: str, user_name: str, unique_id: st
     autoretry_for=(Exception,),
     retry_kwargs={"max_retries": 3, "countdown": 60},
 )
-def send_password_reset_email(self, user_email: str, user_name: str, unique_id: str):
+def send_password_reset_email(
+    self, user_email: str, user_name: str, unique_id: str, pw_fingerprint: str = ""
+):
     """
     Celery task to send password reset email.
     """
-    return asyncio.run(_send_password_reset_email(self, user_email, user_name, unique_id))
+    return asyncio.run(
+        _send_password_reset_email(self, user_email, user_name, unique_id, pw_fingerprint)
+    )
 
 
-async def _send_verification_email(task_instance, user_email: str, user_name: str, unique_id: str):
+async def _send_verification_email(
+    task_instance, user_email, user_name, unique_id, pw_fingerprint=""
+):
     """
     Internal async function to handle verification email sending.
     """
@@ -90,7 +100,12 @@ async def _send_verification_email(task_instance, user_email: str, user_name: st
         )
 
         # Create verification token
-        token_data = {"email": user_email, "unique_id": unique_id, "purpose": "email_verification"}
+        token_data = {
+            "email": user_email,
+            "unique_id": unique_id,
+            "purpose": "email_verification",
+            "pw": pw_fingerprint,
+        }
         verification_token = TokenSerializer.create_url_safe_token(token_data)
 
         # Create verification URL
@@ -151,7 +166,7 @@ async def _send_verification_email(task_instance, user_email: str, user_name: st
 
 
 async def _send_password_reset_email(
-    task_instance, user_email: str, user_name: str, unique_id: str
+    task_instance, user_email, user_name, unique_id, pw_fingerprint=""
 ):
     """
     Internal async function to handle password reset email sending.
@@ -205,7 +220,12 @@ async def _send_password_reset_email(
         )
 
         # Create reset token
-        token_data = {"email": user_email, "unique_id": unique_id, "purpose": "password_reset"}
+        token_data = {
+            "email": user_email,
+            "unique_id": unique_id,
+            "purpose": "password_reset",
+            "pw": pw_fingerprint,
+        }
         reset_token = TokenSerializer.create_url_safe_token(token_data)
 
         # Create reset URL

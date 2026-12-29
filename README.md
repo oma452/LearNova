@@ -5,7 +5,6 @@ teacher's lessons, with citations, abstention when the lessons do not cover
 the question, and measured retrieval quality in English and Arabic.
 
 [![CI](https://github.com/oma452/LearNova/actions/workflows/ci.yml/badge.svg)](https://github.com/oma452/LearNova/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/oma452/LearNova/branch/main/graph/badge.svg)](https://codecov.io/gh/oma452/LearNova)
 ![Python](https://img.shields.io/badge/python-3.10+-blue)
 ![FastAPI](https://img.shields.io/badge/FastAPI-async-009688)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-pgvector-336791)
@@ -15,7 +14,8 @@ the question, and measured retrieval quality in English and Arabic.
 
 Real capture of the seeded demo (fake generation, local MiniLM
 embeddings + cross-encoder abstention), recorded 2026-12-28 against
-Postgres/pgvector; no mock images. Screenshots:
+Postgres/pgvector with an in-memory fake Redis for that capture; no
+mock images. Screenshots:
 [student chat](docs/assets/student-chat.png),
 [teacher upload](docs/assets/teacher-upload.png),
 [analytics](docs/assets/analytics.png). Script: [docs/demo.md](docs/demo.md).
@@ -59,9 +59,9 @@ Measured 2026-12-28 with backend `local` (embedding `sentence-transformers/parap
 | 400/80 | hybrid | 0.920 | 0.990 | 1.000 | 0.952 | 0.964 | 0.987 | 1.000 |
 | 400/80 | hybrid_rerank | 0.865 | 0.960 | 0.985 | 0.903 | 0.923 | 0.953 | 0.980 |
 
-Answers (hybrid, rerank signal, threshold 0.32): correctness 0.386, citation precision 0.382, abstention on unanswerable 0.833, false abstention 0.105, latency p50 0.04 ms / p95 0.06 ms, cost per 1,000 questions $0.0.
+Answers (hybrid, rerank signal, threshold 0.32): correctness 0.386 (correct / 179 answered answerable questions; falsely abstained questions are excluded from that denominator), citation precision 0.382 (supported citations / all citations emitted on answered answerable questions), abstention on unanswerable 0.833, false abstention 0.105, generation-step latency p50 0.04 ms / p95 0.06 ms (extractive generation only, excludes retrieval); cross-encoder abstention scoring of the top-20 pool p50 2105.56 ms / p95 2810.32 ms on the eval CPU, which dominates end-to-end latency, cost per 1,000 questions $0.0.
 
-Honest notes: Hybrid (Recall@5 0.990) matches or beats BM25 (0.975) and dense (0.960) at 700/150 on this set, and both chunking settings score identically because passages are shorter than one chunk. Questions share vocabulary with gold passages, so scores are an upper bound, and all 230 questions were audited against the corpus on 2026-12-28 (13 fixed; the 14 flagged were adjudicated the same day, 7 fixed and 7 kept as trivially entailed; that audit is not an independent human review, and owner spot-check is still pending). Mirrored EN/AR passages both count as gold, and the 30 unanswerable questions are on-topic near-misses; abstention uses the signal/threshold calibrated on this frozen set (see eval/README.md). Method and reproduction: [eval/README.md](eval/README.md).
+Honest notes: Hybrid (Recall@5 0.990) matches or beats BM25 (0.975) and dense (0.960) at 700/150 on this set, and both chunking settings score identically because passages are shorter than one chunk. Questions share vocabulary with gold passages, so scores are an upper bound, and all 230 questions were audited against the corpus on 2026-12-28 (13 fixed; the 14 flagged were adjudicated the same day, 7 fixed and 7 kept as trivially entailed; that audit is not an independent human review, and owner spot-check is still pending). Recall@k in the table is hit-rate@k (any gold chunk in the top k), not the fraction of all gold chunks retrieved. Mirrored EN/AR passages both count as gold, and the 30 unanswerable questions are on-topic near-misses; abstention uses the signal/threshold calibrated on this frozen set (see eval/README.md). Method and reproduction: [eval/README.md](eval/README.md).
 <!-- EVAL-TABLE-END -->
 
 ## Architecture
@@ -138,7 +138,11 @@ uvicorn src.main:app --reload   # http://localhost:8000/docs, /demo
 
 Authentication is JWT access/refresh with email verification under
 `/api/v1/auth/`; users get role-based IDs (students `22xxx`, teachers
-`11xxx`, parents `P22xxx`, admins `ADMINxxx`).
+`11xxx`, parents `P22xxx`, admins `ADMINxxx`). Students may
+self-register; teacher and parent accounts must be provisioned by an
+admin first (pending record + one-time claim code), so nobody can
+self-register as a teacher or as another student's parent. See
+[SECURITY.md](SECURITY.md).
 
 ## Testing
 
@@ -148,9 +152,8 @@ make test    # pytest, fake LLM/embedder, zero paid API calls
 make eval-small
 ```
 
-CI (once the owner activates `docs/ci-workflow.yml` as
-`.github/workflows/ci.yml`, see ADR 0002) runs Python 3.10/3.12, ruff,
-pytest with coverage, Alembic upgrade on pgvector+Redis services, and a
+CI (`.github/workflows/ci.yml`) runs Python 3.10/3.12, ruff, pytest
+with coverage, Alembic upgrade on pgvector+Redis services, and a
 Docker build.
 
 ## Team and roles
@@ -168,8 +171,9 @@ commit history does not show who wrote which part.
 - [x] Tests + CI workflow, evaluation harness, demo seed + UI, usage metrics
 - [x] CI workflow active; demo GIF/screenshots recorded 2026-12-28
 - [ ] Owner: spot-check eval audit adjudications (2026-12-28),
-      create v1.0.0 release, repo settings (paid OpenAI eval optional;
-      free local-embeddings eval done 2026-12-28)
+      move the v1.0.0 tag/release to the current main (the existing tag
+      predates the merged upgrade), repo settings (paid OpenAI eval
+      optional; free local-embeddings eval done 2026-12-28)
 - [ ] Caching; background lesson upload; MCP server creation rework
 - [ ] Student to teacher rating endpoint; `back_populates` in academic_term
 

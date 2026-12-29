@@ -14,7 +14,14 @@ import time
 from datetime import date
 from pathlib import Path
 
-from common import chunk_corpus, enforce_caps, load_jsonl, make_backend, make_reranker
+from common import (
+    chunk_corpus,
+    enforce_caps,
+    load_jsonl,
+    make_backend,
+    make_reranker,
+    stratified_sample,
+)
 
 from src.Chatbot.retrieval import Chunk, search
 
@@ -32,17 +39,32 @@ def metrics(ranked_gold: list[bool]) -> dict:
     return out
 
 
-def run(backend="fake", max_questions=250, max_cost_usd=1.0, yes=False, limit_questions=None):
+def run(
+    backend="fake", max_questions=250, max_cost_usd=1.0, yes=False, limit_questions=None, suffix=""
+):
     corpus = load_jsonl("corpus.jsonl")
     questions = [q for q in load_jsonl("questions.jsonl") if q["answerable"]]
     if limit_questions:
-        questions = questions[:limit_questions]
+        questions = stratified_sample(questions, limit_questions)
     enforce_caps(backend, len(questions), len(corpus), max_questions, max_cost_usd, yes)
     embed, _generate, labels = make_backend(backend)
     reranker = make_reranker(backend)
     labels = {**labels, "reranker": reranker.model_id if reranker else None}
 
-    results = {"backend": backend, "models": labels, "date": str(date.today()), "runs": []}
+    results = {
+        "backend": backend,
+        "models": labels,
+        "date": str(date.today()),
+        "n_questions": len(questions),
+        "n_by_language": {
+            lang: sum(1 for q in questions if q["language"] == lang) for lang in ("en", "ar")
+        },
+        # recall@k here is hit-rate@k: 1 if any gold chunk is in the top
+        # k, averaged over questions. It is not the fraction of all gold
+        # chunks retrieved.
+        "recall_definition": "hit-rate@k (any gold in top k)",
+        "runs": [],
+    }
     for chunk_size, overlap in ((700, 150), (400, 80)):
         rows = chunk_corpus(corpus, chunk_size, overlap)
         embeddings = embed([r["text"] for r in rows])
@@ -88,10 +110,10 @@ def run(backend="fake", max_questions=250, max_cost_usd=1.0, yes=False, limit_qu
             )
     out_dir = Path(__file__).parent / "results" / results["date"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / f"retrieval-{backend}.json").write_text(json.dumps(results, indent=2))
+    (out_dir / f"retrieval-{backend}{suffix}.json").write_text(json.dumps(results, indent=2))
     table = render_table(results)
-    (out_dir / f"retrieval-{backend}.md").write_text(table)
-    print(f"\nWrote {out_dir}/retrieval-{backend}.json and .md")
+    (out_dir / f"retrieval-{backend}{suffix}.md").write_text(table)
+    print(f"\nWrote {out_dir}/retrieval-{backend}{suffix}.json and .md")
     return results
 
 
@@ -121,5 +143,13 @@ if __name__ == "__main__":
     parser.add_argument("--max-cost-usd", type=float, default=1.0)
     parser.add_argument("--limit-questions", type=int, default=None)
     parser.add_argument("--yes", action="store_true")
+    parser.add_argument("--suffix", default="", help="output filename suffix, e.g. -small")
     args = parser.parse_args()
-    run(args.backend, args.max_questions, args.max_cost_usd, args.yes, args.limit_questions)
+    run(
+        args.backend,
+        args.max_questions,
+        args.max_cost_usd,
+        args.yes,
+        args.limit_questions,
+        args.suffix,
+    )

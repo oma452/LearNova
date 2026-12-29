@@ -31,8 +31,10 @@ Reproducible measurement of the retrieval + answering pipeline.
 ## Running
 
 ```bash
-make eval-small            # 30 questions, fake backend, free, offline
-make eval-full             # full set, fake backend, regenerates README table
+make eval-small            # 30 stratified questions, fake backend, free;
+                           # writes *-small results, never overwrites full
+make eval-full             # full set; fake backend regenerates fake results
+                           # but will not replace the README local table
 # Free real-embeddings run (multilingual MiniLM on CPU, no key, no cost):
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r eval/requirements.txt
@@ -60,11 +62,17 @@ have no reranker and label it `null` in the results.
 
 ## What is measured
 
-- `run_retrieval.py`: Recall@1/5/10, MRR@10, nDCG@10 for dense, bm25,
+- `run_retrieval.py`: Recall@1/5/10 (hit-rate@k: 1 if any gold chunk
+  is in the top k, averaged over questions; not the fraction of all
+  gold chunks retrieved), MRR@10, nDCG@10 for dense, bm25,
   hybrid (RRF k=60) and hybrid_rerank, split by language, at two chunking
   settings (700/150 current, 400/80 alternative).
-- `run_answers.py`: answer correctness vs reference, citation precision
-  (cited chunk is the gold chunk), abstention rate on unanswerable
+- `run_answers.py`: answer correctness vs reference (denominator:
+  answered answerable questions only; falsely abstained questions are
+  excluded), citation precision (supported citations / all citations
+  emitted on answered answerable questions; a citation is supported
+  when the cited chunk is a gold chunk), abstention rate on
+  unanswerable
   questions, false-abstention rate, p50/p95 latency, cost per 1,000
   questions, and abstention-signal comparison (dense vs rerank vs
   combined, Youden J sweep over the hybrid top-20 candidate pool). With the fake backend the judge is token overlap; with

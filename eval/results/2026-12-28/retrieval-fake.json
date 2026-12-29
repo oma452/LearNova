@@ -2,37 +2,44 @@
   "backend": "fake",
   "models": {
     "generation": "fake-extractive",
-    "embedding": "fake-hashed-bow"
+    "embedding": "fake-hashed-bow",
+    "reranker": null
   },
   "date": "2026-12-28",
+  "n_questions": 200,
+  "n_by_language": {
+    "en": 150,
+    "ar": 50
+  },
+  "recall_definition": "hit-rate@k (any gold in top k)",
   "runs": [
     {
       "chunk_size": 700,
       "overlap": 150,
       "mode": "dense",
       "n_chunks": 40,
-      "latency_ms_per_question": 2.89,
+      "latency_ms_per_question": 3.12,
       "metrics": {
         "en": {
-          "recall@1": 0.5667,
-          "recall@5": 0.82,
-          "recall@10": 0.92,
-          "mrr@10": 0.6779,
-          "ndcg@10": 0.7358
+          "recall@1": 0.58,
+          "recall@5": 0.8333,
+          "recall@10": 0.9133,
+          "mrr@10": 0.6906,
+          "ndcg@10": 0.7444
         },
         "ar": {
           "recall@1": 0.48,
-          "recall@5": 0.84,
-          "recall@10": 0.92,
-          "mrr@10": 0.6357,
-          "ndcg@10": 0.7058
+          "recall@5": 0.86,
+          "recall@10": 0.96,
+          "mrr@10": 0.6474,
+          "ndcg@10": 0.7241
         },
         "all": {
-          "recall@1": 0.545,
-          "recall@5": 0.825,
-          "recall@10": 0.92,
-          "mrr@10": 0.6674,
-          "ndcg@10": 0.7283
+          "recall@1": 0.555,
+          "recall@5": 0.84,
+          "recall@10": 0.925,
+          "mrr@10": 0.6798,
+          "ndcg@10": 0.7393
         }
       }
     },
@@ -41,7 +48,7 @@
       "overlap": 150,
       "mode": "bm25",
       "n_chunks": 40,
-      "latency_ms_per_question": 2.82,
+      "latency_ms_per_question": 2.97,
       "metrics": {
         "en": {
           "recall@1": 0.8867,
@@ -52,17 +59,17 @@
         },
         "ar": {
           "recall@1": 0.92,
-          "recall@5": 0.94,
-          "recall@10": 0.94,
-          "mrr@10": 0.93,
-          "ndcg@10": 0.9326
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9567,
+          "ndcg@10": 0.9679
         },
         "all": {
           "recall@1": 0.895,
-          "recall@5": 0.96,
-          "recall@10": 0.965,
-          "mrr@10": 0.9245,
-          "ndcg@10": 0.9347
+          "recall@5": 0.975,
+          "recall@10": 0.98,
+          "mrr@10": 0.9311,
+          "ndcg@10": 0.9435
         }
       }
     },
@@ -71,28 +78,28 @@
       "overlap": 150,
       "mode": "hybrid",
       "n_chunks": 40,
-      "latency_ms_per_question": 2.9,
+      "latency_ms_per_question": 3.1,
       "metrics": {
         "en": {
-          "recall@1": 0.7333,
+          "recall@1": 0.74,
           "recall@5": 0.92,
           "recall@10": 0.98,
-          "mrr@10": 0.8185,
-          "ndcg@10": 0.8576
+          "mrr@10": 0.823,
+          "ndcg@10": 0.861
         },
         "ar": {
           "recall@1": 0.82,
-          "recall@5": 0.9,
-          "recall@10": 0.92,
-          "mrr@10": 0.852,
-          "ndcg@10": 0.8682
+          "recall@5": 0.96,
+          "recall@10": 0.98,
+          "mrr@10": 0.8753,
+          "ndcg@10": 0.9009
         },
         "all": {
-          "recall@1": 0.755,
-          "recall@5": 0.915,
-          "recall@10": 0.965,
-          "mrr@10": 0.8269,
-          "ndcg@10": 0.8603
+          "recall@1": 0.76,
+          "recall@5": 0.93,
+          "recall@10": 0.98,
+          "mrr@10": 0.8361,
+          "ndcg@10": 0.8709
         }
       }
     },
@@ -101,28 +108,28 @@
       "overlap": 150,
       "mode": "hybrid_rerank",
       "n_chunks": 40,
-      "latency_ms_per_question": 3.09,
+      "latency_ms_per_question": 3.19,
       "metrics": {
         "en": {
-          "recall@1": 0.7333,
+          "recall@1": 0.74,
           "recall@5": 0.92,
           "recall@10": 0.98,
-          "mrr@10": 0.8185,
-          "ndcg@10": 0.8576
+          "mrr@10": 0.823,
+          "ndcg@10": 0.861
         },
         "ar": {
           "recall@1": 0.82,
-          "recall@5": 0.9,
-          "recall@10": 0.92,
-          "mrr@10": 0.852,
-          "ndcg@10": 0.8682
+          "recall@5": 0.96,
+          "recall@10": 0.98,
+          "mrr@10": 0.8753,
+          "ndcg@10": 0.9009
         },
         "all": {
-          "recall@1": 0.755,
-          "recall@5": 0.915,
-          "recall@10": 0.965,
-          "mrr@10": 0.8269,
-          "ndcg@10": 0.8603
+          "recall@1": 0.76,
+          "recall@5": 0.93,
+          "recall@10": 0.98,
+          "mrr@10": 0.8361,
+          "ndcg@10": 0.8709
         }
       }
     },
@@ -131,28 +138,28 @@
       "overlap": 80,
       "mode": "dense",
       "n_chunks": 40,
-      "latency_ms_per_question": 2.98,
+      "latency_ms_per_question": 3.05,
       "metrics": {
         "en": {
-          "recall@1": 0.5667,
-          "recall@5": 0.82,
-          "recall@10": 0.92,
-          "mrr@10": 0.6779,
-          "ndcg@10": 0.7358
+          "recall@1": 0.58,
+          "recall@5": 0.8333,
+          "recall@10": 0.9133,
+          "mrr@10": 0.6906,
+          "ndcg@10": 0.7444
         },
         "ar": {
           "recall@1": 0.48,
-          "recall@5": 0.84,
-          "recall@10": 0.92,
-          "mrr@10": 0.6357,
-          "ndcg@10": 0.7058
+          "recall@5": 0.86,
+          "recall@10": 0.96,
+          "mrr@10": 0.6474,
+          "ndcg@10": 0.7241
         },
         "all": {
-          "recall@1": 0.545,
-          "recall@5": 0.825,
-          "recall@10": 0.92,
-          "mrr@10": 0.6674,
-          "ndcg@10": 0.7283
+          "recall@1": 0.555,
+          "recall@5": 0.84,
+          "recall@10": 0.925,
+          "mrr@10": 0.6798,
+          "ndcg@10": 0.7393
         }
       }
     },
@@ -161,7 +168,7 @@
       "overlap": 80,
       "mode": "bm25",
       "n_chunks": 40,
-      "latency_ms_per_question": 3.09,
+      "latency_ms_per_question": 3.02,
       "metrics": {
         "en": {
           "recall@1": 0.8867,
@@ -172,17 +179,17 @@
         },
         "ar": {
           "recall@1": 0.92,
-          "recall@5": 0.94,
-          "recall@10": 0.94,
-          "mrr@10": 0.93,
-          "ndcg@10": 0.9326
+          "recall@5": 1.0,
+          "recall@10": 1.0,
+          "mrr@10": 0.9567,
+          "ndcg@10": 0.9679
         },
         "all": {
           "recall@1": 0.895,
-          "recall@5": 0.96,
-          "recall@10": 0.965,
-          "mrr@10": 0.9245,
-          "ndcg@10": 0.9347
+          "recall@5": 0.975,
+          "recall@10": 0.98,
+          "mrr@10": 0.9311,
+          "ndcg@10": 0.9435
         }
       }
     },
@@ -191,28 +198,28 @@
       "overlap": 80,
       "mode": "hybrid",
       "n_chunks": 40,
-      "latency_ms_per_question": 3.16,
+      "latency_ms_per_question": 3.03,
       "metrics": {
         "en": {
-          "recall@1": 0.7333,
+          "recall@1": 0.74,
           "recall@5": 0.92,
           "recall@10": 0.98,
-          "mrr@10": 0.8185,
-          "ndcg@10": 0.8576
+          "mrr@10": 0.823,
+          "ndcg@10": 0.861
         },
         "ar": {
           "recall@1": 0.82,
-          "recall@5": 0.9,
-          "recall@10": 0.92,
-          "mrr@10": 0.852,
-          "ndcg@10": 0.8682
+          "recall@5": 0.96,
+          "recall@10": 0.98,
+          "mrr@10": 0.8753,
+          "ndcg@10": 0.9009
         },
         "all": {
-          "recall@1": 0.755,
-          "recall@5": 0.915,
-          "recall@10": 0.965,
-          "mrr@10": 0.8269,
-          "ndcg@10": 0.8603
+          "recall@1": 0.76,
+          "recall@5": 0.93,
+          "recall@10": 0.98,
+          "mrr@10": 0.8361,
+          "ndcg@10": 0.8709
         }
       }
     },
@@ -221,28 +228,28 @@
       "overlap": 80,
       "mode": "hybrid_rerank",
       "n_chunks": 40,
-      "latency_ms_per_question": 3.01,
+      "latency_ms_per_question": 3.06,
       "metrics": {
         "en": {
-          "recall@1": 0.7333,
+          "recall@1": 0.74,
           "recall@5": 0.92,
           "recall@10": 0.98,
-          "mrr@10": 0.8185,
-          "ndcg@10": 0.8576
+          "mrr@10": 0.823,
+          "ndcg@10": 0.861
         },
         "ar": {
           "recall@1": 0.82,
-          "recall@5": 0.9,
-          "recall@10": 0.92,
-          "mrr@10": 0.852,
-          "ndcg@10": 0.8682
+          "recall@5": 0.96,
+          "recall@10": 0.98,
+          "mrr@10": 0.8753,
+          "ndcg@10": 0.9009
         },
         "all": {
-          "recall@1": 0.755,
-          "recall@5": 0.915,
-          "recall@10": 0.965,
-          "mrr@10": 0.8269,
-          "ndcg@10": 0.8603
+          "recall@1": 0.76,
+          "recall@5": 0.93,
+          "recall@10": 0.98,
+          "mrr@10": 0.8361,
+          "ndcg@10": 0.8709
         }
       }
     }

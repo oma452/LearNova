@@ -1,5 +1,8 @@
 # ADR 0002: CI workflow file cannot be pushed by the GitHub App
 
+> **Superseded (2026-12-28):** the owner activated the workflow; CI now
+> runs from `.github/workflows/ci.yml` and is green. Kept for history.
+
 Pushing `.github/workflows/ci.yml` returns 403 "Resource not accessible by
 integration": the app installation lacks the workflows permission. The
 workflow is committed as `docs/ci-workflow.yml`; the owner moves it to

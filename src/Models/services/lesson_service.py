@@ -20,7 +20,7 @@ from src.utils.embeddings import LessonEmbeddingService
 
 # Utility imports (will be updated to use dependency injection)
 from src.utils.file_validation import FileValidator
-from src.utils.pdf_processor import LessonProcessor
+from src.utils.pdf_processor import LessonProcessor, UploadTooLargeError
 
 # Database scheme imports
 from ..DBSchemes.Schemes.lesson import Lesson, LessonChunk
@@ -47,8 +47,9 @@ class LessonService:
 
     # Processing constraints
     MAX_PROCESSING_TIME = 300  # 5 minutes
-    DEFAULT_CHUNK_SIZE = 1000
-    DEFAULT_CHUNK_OVERLAP = 200
+    # Matches the evaluated chunking (eval/README.md: 700/150).
+    DEFAULT_CHUNK_SIZE = 700
+    DEFAULT_CHUNK_OVERLAP = 150
 
     def __init__(self, session: AsyncSession, llm_client=None, vectordb_client=None):
         """
@@ -228,10 +229,10 @@ class LessonService:
 
         except HTTPException:
             raise
-        except Exception as e:
+        except Exception:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"File validation error: {str(e)}",
+                detail="File validation error",
             )
 
     async def create_lesson_record(
@@ -268,11 +269,11 @@ class LessonService:
 
             return lesson
 
-        except Exception as e:
+        except Exception:
             await self.session.rollback()
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to create lesson record: {str(e)}",
+                detail="Failed to create lesson record",
             )
 
     async def process_lesson_content(
@@ -374,14 +375,20 @@ class LessonService:
             }
 
             return True, processing_stats, chunks_for_embeddings
-
+        except UploadTooLargeError as e:
+            await self.session.rollback()
+            raise HTTPException(status_code=413, detail=str(e))
+        except ValueError as e:
+            await self.session.rollback()
+            raise HTTPException(status_code=400, detail=str(e))
         except HTTPException:
             raise
-        except Exception as e:
+        except Exception:
             await self.session.rollback()
+            logger.exception("Content processing failed")
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Content processing failed: {str(e)}",
+                detail="Content processing failed",
             )
 
     async def upload_lesson(
@@ -475,10 +482,8 @@ class LessonService:
                     else:
                         processing_stats["embeddings"] = {"error": "Failed to generate embeddings"}
 
-                except Exception as e:
-                    processing_stats["embeddings"] = {
-                        "error": f"Embedding processing failed: {str(e)}"
-                    }
+                except Exception:
+                    processing_stats["embeddings"] = {"error": "Embedding processing failed"}
             else:
                 # No embedding service available
                 processing_stats["embeddings"] = {"note": "No embedding service available"}
@@ -506,11 +511,11 @@ class LessonService:
         except HTTPException:
             await self.session.rollback()
             raise
-        except Exception as e:
+        except Exception:
             await self.session.rollback()
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Lesson upload failed: {str(e)}",
+                detail="Lesson upload failed",
             )
 
     async def search_lesson_content(
@@ -568,10 +573,10 @@ class LessonService:
 
         except HTTPException:
             raise
-        except Exception as e:
+        except Exception:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Content search failed: {str(e)}",
+                detail="Content search failed",
             )
 
     async def delete_lesson(self, lesson_id: UUID, teacher_id: UUID) -> Dict[str, Any]:
@@ -630,8 +635,8 @@ class LessonService:
                         f"DELETE FROM lesson_vectors WHERE chunk_id IN ('{chunk_ids_str}')"
                     )
                     await self.session.execute(delete_vectors_sql)
-            except Exception as e:
-                logger.info(f"Warning: Could not clean up vector table: {str(e)}")
+            except Exception:
+                logger.info("Warning: could not clean up vector table")
 
             # Now delete chunks
             for chunk in chunks:
@@ -654,11 +659,11 @@ class LessonService:
         except HTTPException:
             await self.session.rollback()
             raise
-        except Exception as e:
+        except Exception:
             await self.session.rollback()
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to delete lesson: {str(e)}",
+                detail="Failed to delete lesson",
             )
 
     async def get_lesson_details(self, lesson_id: UUID, teacher_id: UUID) -> Dict[str, Any]:
@@ -734,8 +739,8 @@ class LessonService:
 
         except HTTPException:
             raise
-        except Exception as e:
+        except Exception:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Failed to get lesson details: {str(e)}",
+                detail="Failed to get lesson details",
             )

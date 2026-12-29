@@ -20,7 +20,7 @@ sequenceDiagram
     R-->>G: ranked chunks
     G->>G: abstain if best score < threshold, else cited answer
     G-->>C: answer + sources + abstained
-    C->>DB: chat_metrics row (hashed user id)
+    C->>DB: chat_metrics row (pseudonymous user id)
     C-->>S: ChatResponse with sources
 ```
 
@@ -62,6 +62,9 @@ Roadmap approval interrupts before the gate node and resumes from the
 persistent Postgres checkpointer keyed by `session_id`, so approve/deny
 works across separate HTTP requests and restarts:
 `POST /api/v1/students/chatbot/roadmap/{session_id}/approve|deny`.
+Approval is the student confirming their own roadmap: chat sessions are
+claimed by their owner in Redis, and only the owner (or an admin) can
+chat into, refresh, approve or deny a session.
 
 ## Access control
 

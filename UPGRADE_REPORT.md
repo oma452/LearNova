@@ -1,9 +1,10 @@
 # LearNova upgrade report (2026-12-28)
 
-Seven stacked PRs, merge in order 1 → 7 (each targets the previous branch;
-retarget to `main` after each merge if GitHub does not do it automatically).
-Nothing was merged by the author of this report. No paid API calls were
-made; no hosting account was created.
+Seven stacked PRs (plus follow-up PR #8), merged to `main` on
+2026-12-28 with CI green. No paid API calls were made; no hosting
+account was created. A later adversarial-audit fix pass (security,
+Alembic downgrade chain, eval honesty) is recorded in CHANGELOG.md
+under Unreleased.
 
 | Phase | PR | Remote head | What |
 |---|---|---|---|
@@ -57,7 +58,7 @@ top-20 pool (Youden J): dense 0.358 (threshold 0.60, false abstention
 abstention 0.733 / false 0.290 at threshold 0.50. Config defaults:
 `ABSTENTION_SIGNAL=rerank`, `ABSTENTION_THRESHOLD=0.32`,
 `ABSTENTION_DENSE_THRESHOLD=0.50` fallback. Scoring 20 candidates per
-question cost p50 2,198 ms on the shared CPU of the eval run.
+question cost p50 2,106 ms on the shared CPU of the eval run.
 
 Honest negatives: chunking settings tie because passages fit in one
 chunk; questions share vocabulary with gold passages, so scores are an
@@ -70,7 +71,8 @@ question on the eval CPU.
 
 ## Tests and coverage (measured locally, 2026-12-28)
 
-- `pytest -q`: **44 passed**, zero OpenAI/network calls (fake backend).
+- `pytest -q`: **65 passed** (44 at the upgrade, +21 audit-fix
+  regression tests), zero OpenAI/network calls (fake backend).
   Includes cross-classroom access control, citation provenance, Arabic
   abstention, roadmap resume across graph instances, SQL identifier
   fuzzing, metrics privacy.
@@ -80,10 +82,9 @@ question on the eval CPU.
   Postgres/Redis integration tests.
 - `ruff check .` and `ruff format --check .`: pass (212 files).
 - Fresh local clone of the final branch: tests + ruff pass.
-- CI has **not run**: the GitHub App cannot push `.github/workflows/*`
-  (403). The workflow is `docs/ci-workflow.yml`; the owner moves it to
-  `.github/workflows/ci.yml`. Until then badges show no status, not green,
-  and the Codecov badge has no data.
+- CI runs from `.github/workflows/ci.yml` and is green on main. The
+  Codecov badge was removed in the audit fix pass because coverage
+  upload produced no badge data; coverage is measured in CI/locally.
 
 ## Checked vs unchecked
 
@@ -101,23 +102,25 @@ Checked:
 - Co-author work and team note intact; no history rewrite (stacked
   branches on top of `main` at `7d1b49b`).
 
-Unchecked / could not run here (no Docker, Postgres, Redis or browser in
-the working VM):
-- `docker compose --profile demo up`, seeded login end to end, GIF scenario.
-- Alembic `upgrade head` on fresh Postgres, tsvector query, AsyncPostgresSaver
-  against a real DB, Docker image build. CI runs these once activated:
-  exact commands are in `docs/ci-workflow.yml`.
+Checked later (2026-12-28): seeded demo login end to end and the GIF
+scenario (real capture in docs/assets, Redis was an in-memory fake for
+that capture); Alembic `upgrade head`, `alembic check`, `downgrade
+base` and re-upgrade on an empty Postgres (pgserver) in the audit fix
+pass.
+
+Unchecked / could not run here:
+- `docker compose --profile demo up` as a whole, AsyncPostgresSaver
+  against a real DB outside CI, Docker image build outside CI.
 - gitleaks/detect-secrets: not installed; manual greps above instead.
 - Mermaid rendering on GitHub (syntax follows GitHub-supported diagrams;
   verify visually after merge).
 
 ## Owner steps (not done for you)
 
-1. Merge PRs in order 1 → 7; ask ahmedwalid00 to review, especially the
-   phase-1 formatting diff over shared files (recommendation, not a block).
+1. ~~Merge PRs in order 1 → 7~~ Done 2026-12-28 (PRs #2-#8 merged).
 2. Confirm the deployment wording replacing the README TODO comment.
-3. Move `docs/ci-workflow.yml` to `.github/workflows/ci.yml`; confirm CI
-   green and coverage badge data.
+3. ~~Move `docs/ci-workflow.yml` to `.github/workflows/ci.yml`~~ Done;
+   CI is green. Coverage badge removed (no Codecov data).
 4. Spot-check the 2026-12-28 audit adjudications (14 flagged: 7 fixed,
    7 kept) and the 30-item citation audit (6 supported, 23 partially,
    1 unsupported); both are audits, not independent human review.
@@ -131,7 +134,9 @@ the working VM):
    `docs/assets/` (login, cited answer, abstention, upload, analytics),
    embedded in README; recording it exposed and fixed 10 demo-stack bugs
    (login field, upload params, retrieval wiring, metrics migration).
-7. Create GitHub release `v1.0.0` after merging (notes in CHANGELOG.md).
+7. Move the `v1.0.0` tag/release to current main: the existing tag
+   predates the merged upgrade, so the release does not contain it
+   (notes in CHANGELOG.md).
 8. Repo settings: description, topics `rag, langgraph, pgvector, fastapi,
    edtech, mcp, arabic-nlp`, website = demo URL, social preview image.
 9. Optional live demo deployment (demo data only, rate limit, spending cap).
@@ -141,7 +146,7 @@ the working VM):
 - Built a reproducible RAG evaluation harness (230 questions: 150 EN,
   50 AR, 30 unanswerable) with hard cost caps; hybrid dense+BM25 retrieval
   reached Recall@5 0.990 overall (EN 0.987, AR 1.000) with free local
-  multilingual MiniLM embeddings, ahead of BM25 (0.975) and dense (0.965);
+  multilingual MiniLM embeddings, ahead of BM25 (0.975) and dense (0.960);
   earlier fake-backend smoke run had BM25 beating the lexical fake
   embedder, reported honestly at the time.
 - Made a LangGraph tutor trustworthy: per-answer citations with lesson/page

@@ -1,7 +1,7 @@
 import uuid
 
-from sqlalchemy import DECIMAL, Column, ForeignKey, Index, Integer, String, Text
-from sqlalchemy.dialects.postgresql import JSONB, UUID
+from sqlalchemy import DECIMAL, Column, Computed, ForeignKey, Index, Integer, String, Text
+from sqlalchemy.dialects.postgresql import JSONB, TSVECTOR, UUID
 from sqlalchemy.orm import relationship
 
 from .base import BaseModel
@@ -62,6 +62,11 @@ class LessonChunk(BaseModel):
     chunk_number = Column(Integer, nullable=False)
     chunk_text = Column(Text, nullable=False)
     chunk_metadata = Column(JSONB, nullable=True)
+    # Generated full-text vector (migration a1b2c3d4e5f6); declared here
+    # so Alembic metadata matches the database.
+    search_vector = Column(
+        TSVECTOR, Computed("to_tsvector('simple', chunk_text)", persisted=True), nullable=True
+    )
 
     # Relationships
     lesson = relationship("Lesson", back_populates="chunks", lazy="select")
@@ -69,6 +74,7 @@ class LessonChunk(BaseModel):
     __table_args__ = (
         Index("ix_lesson_chunk_lesson_id", lesson_id),
         Index("ix_lesson_chunk_number", chunk_number),
+        Index("ix_lesson_chunks_search_vector", "search_vector", postgresql_using="gin"),
     )
 
     def __repr__(self):

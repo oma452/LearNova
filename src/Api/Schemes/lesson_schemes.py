@@ -50,11 +50,11 @@ class LessonUploadRequest(BaseModel):
         None,
         ge=100,
         le=2000,
-        example=1000,
+        example=700,
         description="Target chunk size in characters (100-2000)",
     )
     chunk_overlap: Optional[int] = Field(
-        None, ge=0, le=500, example=200, description="Overlap between chunks in characters (0-500)"
+        None, ge=0, le=500, example=150, description="Overlap between chunks in characters (0-500)"
     )
 
 

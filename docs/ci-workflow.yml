@@ -85,12 +85,8 @@ jobs:
         run: pytest -q --cov=src --cov-report=xml --cov-report=term
       - name: Alembic upgrade head on a fresh database
         run: alembic upgrade head
-      - name: Upload coverage
-        if: matrix.python-version == '3.12'
-        uses: codecov/codecov-action@v4
-        with:
-          files: coverage.xml
-          fail_ci_if_error: false
+      # No Codecov upload: it produced no badge data; coverage is
+      # reported in the test step output above.
 
   docker:
     runs-on: ubuntu-latest

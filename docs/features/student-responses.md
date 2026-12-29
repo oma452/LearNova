@@ -183,7 +183,7 @@ src/
 │   │   └── student_response_models.py      # Database models
 │   └── repositories/
 │       └── student_response_repository.py  # Data access layer
-├── Services/
+├── Models/services/
 │   └── student_response_service.py         # Business logic
 ├── Controllers/
 │   └── student_response_controller.py      # HTTP request handling

@@ -73,3 +73,7 @@ __pycache__/
 coverage.xml
 .coverage
 htmlcov/
+
+# Small eval runs are scratch, not committed results
+eval/results/**/*-small.json
+eval/results/**/*-small.md

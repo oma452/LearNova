@@ -56,12 +56,37 @@ class ParentRegistrationFlow:
         if not student:
             raise ValueError(f"Student with ID {student_unique_id} not found")
 
-        # Generate access code
-        access_code = ParentRegistrationFlow.generate_access_code()
+        access_code = ParentRegistrationFlow.generate_access_code(length=16)
         parent_unique_id = IDGenerationService.generate_parent_id(student_unique_id)
 
-        # Store access code in database (you might want to create a separate table for this)
-        # For now, we'll return the details
+        # Provision a pending parent record holding only the claim-code
+        # hash; signup/registration must present the code to claim it.
+        from src.Api.utils import PasswordHandler
+
+        existing = await session.execute(
+            text("SELECT parent_id FROM parents WHERE unique_id = :id"),
+            {"id": parent_unique_id},
+        )
+        if existing.fetchone():
+            raise ValueError("Parent account already provisioned or registered")
+        student_admin = await session.execute(
+            text("SELECT admin_id FROM students WHERE unique_id = :id"),
+            {"id": student_unique_id},
+        )
+        await session.execute(
+            text(
+                "INSERT INTO parents (parent_id, unique_id, name, email, password_hash,"
+                " is_verified, admin_id) VALUES (gen_random_uuid(), :unique_id,"
+                " 'Pending Registration', :email, :hash, false, :admin_id)"
+            ),
+            {
+                "unique_id": parent_unique_id,
+                "email": f"pending_{parent_unique_id}@learnova.pending",
+                "hash": PasswordHandler.hash_password(access_code),
+                "admin_id": student_admin.scalar_one(),
+            },
+        )
+        await session.commit()
 
         return {
             "access_code": access_code,
@@ -104,33 +129,43 @@ class ParentRegistrationFlow:
         if not student:
             raise ValueError(f"Student with ID {student_unique_id} not found")
 
-        # TODO: Verify access code (would need to check against stored codes)
-        # For now, we'll skip this verification
-
-        # Generate parent unique ID
         parent_unique_id = IDGenerationService.generate_parent_id(student_unique_id)
 
-        # Check if parent already exists
-        existing_parent = await session.execute(
-            text("SELECT parent_id FROM parents WHERE unique_id = :id OR email = :email"),
-            {"id": parent_unique_id, "email": parent_email},
-        )
-        if existing_parent.fetchone():
-            raise ValueError("Parent with this ID or email already exists")
+        # The parent must have been provisioned first; the access code
+        # is checked against the stored claim-code hash.
+        from src.Api.utils import PasswordHandler
 
-        # Create parent record
+        pending = await session.execute(
+            text(
+                "SELECT parent_id, password_hash FROM parents WHERE unique_id = :id"
+                " AND email LIKE '%@learnova.pending'"
+            ),
+            {"id": parent_unique_id},
+        )
+        pending_row = pending.fetchone()
+        if not pending_row or not PasswordHandler.verify_password(
+            access_code, pending_row.password_hash
+        ):
+            raise ValueError("Invalid parent access code")
+        email_clash = await session.execute(
+            text("SELECT parent_id FROM parents WHERE email = :email"),
+            {"email": parent_email},
+        )
+        if email_clash.fetchone():
+            raise ValueError("Parent with this email already exists")
+
         parent_insert = await session.execute(
             text("""
-                INSERT INTO parents (parent_id, unique_id, name, email, password_hash, is_verified, admin_id)
-                VALUES (gen_random_uuid(), :unique_id, :name, :email, :password_hash, false, :admin_id)
+                UPDATE parents SET name = :name, email = :email,
+                    password_hash = :password_hash, is_verified = false
+                WHERE parent_id = :parent_id
                 RETURNING parent_id
             """),
             {
-                "unique_id": parent_unique_id,
+                "parent_id": pending_row.parent_id,
                 "name": parent_name,
                 "email": parent_email,
                 "password_hash": password_hash,
-                "admin_id": student.admin_id,
             },
         )
         parent_id = parent_insert.scalar_one()

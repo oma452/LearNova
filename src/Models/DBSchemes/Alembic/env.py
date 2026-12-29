@@ -15,8 +15,16 @@ if config.config_file_name is not None:
 import os
 import sys
 
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "Schemes")))
-# Import all models so Alembic can detect them
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "..")))
+# Import every model module so target_metadata is complete; importing
+# only base left most tables invisible to autogenerate/check.
+import pkgutil
+
+import src.Models.DBSchemes.Schemes as _schemes
+
+for _module in pkgutil.iter_modules(_schemes.__path__):
+    __import__(f"src.Models.DBSchemes.Schemes.{_module.name}")
+
 from src.Models.DBSchemes.Schemes.base import BaseModel
 
 target_metadata = BaseModel.metadata

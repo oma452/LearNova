@@ -32,8 +32,8 @@ class FileValidator:
         "text/x-script.sh",
         "text/markdown",
         "text/x-markdown",
-        "text/html",
-        "text/xml",
+        # text/html and text/xml are deliberately not allowed: uploaded
+        # lessons are stored and shown as plain text, never as markup.
         "application/x-empty",  # For very small text files
     }
 
@@ -105,21 +105,21 @@ class FileValidator:
                     pdf_reader = PyPDF2.PdfReader(io.BytesIO(file_content))
                     if len(pdf_reader.pages) == 0:
                         return False, "PDF file appears to be empty"
-                except Exception as e:
-                    return False, f"Invalid PDF file: {str(e)}"
+                except Exception:
+                    return False, "Invalid PDF file"
             elif file_ext == ".txt":
                 # Check if TXT file has readable content
                 try:
                     text_content = file_content.decode("utf-8").strip()
                     if not text_content:
                         return False, "TXT file appears to be empty"
-                except UnicodeDecodeError as e:
-                    return False, f"Invalid TXT file encoding: {str(e)}"
+                except UnicodeDecodeError:
+                    return False, "Invalid TXT file encoding"
 
             return True, None
 
-        except Exception as e:
-            return False, f"File validation error: {str(e)}"
+        except Exception:
+            return False, "File validation error"
 
     @classmethod
     def generate_lesson_filename(cls, original_filename: str, lesson_id: str) -> str:
@@ -215,8 +215,8 @@ class FileValidator:
 
             return {"is_valid": True, "error": None, "content": file_content}
 
-        except Exception as e:
-            return {"is_valid": False, "error": f"File validation error: {str(e)}", "content": None}
+        except Exception:
+            return {"is_valid": False, "error": "File validation error", "content": None}
 
 
 async def validate_lesson_upload(file: UploadFile) -> bytes:
